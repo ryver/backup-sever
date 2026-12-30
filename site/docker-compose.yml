@@ -1,8 +1,8 @@
 services:
-  coruja-site:
-    image: ghcr.io/aprendendolinux/coruja-site:latest   # publicada pelo fluxo "Site"; o watchtower atualiza sozinho
+  britobackup-site:
+    image: ghcr.io/aprendendolinux/britobackup-site:latest   # publicada pelo fluxo "Site"; o watchtower atualiza sozinho
     pull_policy: always
-    container_name: coruja-site
+    container_name: britobackup-site
     restart: always
     read_only: true
     cap_drop: [ALL]

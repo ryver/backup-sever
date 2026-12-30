@@ -64,12 +64,12 @@ func TestParseReply(t *testing.T) {
 	}
 }
 
-// TestServer roda contra um servidor NFSv3 de verdade: CORUJA_TEST_NFS=host:porta:/exportação (porta do NFS e do MOUNT
+// TestServer roda contra um servidor NFSv3 de verdade: BRITOBACKUP_TEST_NFS=host:porta:/exportação (porta do NFS e do MOUNT
 // juntas, como no go-nfs) ou host::/exportação (portmapper).
 func TestServer(t *testing.T) {
-	spec := os.Getenv("CORUJA_TEST_NFS")
+	spec := os.Getenv("BRITOBACKUP_TEST_NFS")
 	if spec == "" {
-		t.Skip("CORUJA_TEST_NFS não definido")
+		t.Skip("BRITOBACKUP_TEST_NFS não definido")
 	}
 	parts := strings.SplitN(spec, ":", 3)
 	o := Options{Host: parts[0], Export: parts[2]}
@@ -77,7 +77,7 @@ func TestServer(t *testing.T) {
 		o.Port, _ = strconv.Atoi(parts[1])
 		o.MountPort = o.Port
 	}
-	if v := os.Getenv("CORUJA_TEST_NFS_UID"); v != "" { // com root_squash: o dono da pasta de teste
+	if v := os.Getenv("BRITOBACKUP_TEST_NFS_UID"); v != "" { // com root_squash: o dono da pasta de teste
 		n, _ := strconv.Atoi(v)
 		o.UID, o.GID = uint32(n), uint32(n)
 	}
@@ -88,7 +88,7 @@ func TestServer(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer c.Close()
-	base := path.Join(os.Getenv("CORUJA_TEST_NFS_BASE"), "coruja-teste-"+strconv.FormatInt(time.Now().UnixNano(), 36))
+	base := path.Join(os.Getenv("BRITOBACKUP_TEST_NFS_BASE"), "britobackup-teste-"+strconv.FormatInt(time.Now().UnixNano(), 36))
 	dir := base + "/a/b"
 	if err := c.MkdirAll(ctx, dir); err != nil {
 		t.Fatal("mkdir:", err)

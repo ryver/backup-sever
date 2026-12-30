@@ -4,7 +4,7 @@ package main
 
 import (
 	"context"
-	"github.com/AprendendoLinux/corujabackup/internal/agentcore"
+	"github.com/ryver/BritoBackup/internal/agentcore"
 	"io"
 	"log/slog"
 	"os"
@@ -14,8 +14,8 @@ import (
 const IsWindowsAgent = false
 
 const (
-	platformConfig    = "/etc/coruja-agent/coruja-agent.conf"
-	platformDataDir   = "/var/lib/coruja-agent"
+	platformConfig    = "/etc/britobackup-agent/britobackup-agent.conf"
+	platformDataDir   = "/var/lib/britobackup-agent"
 	platformBackupDir = "/backups"
 )
 

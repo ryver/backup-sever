@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // sizeOf é o tamanho conhecido de um arquivo da cadeia (0 = desconhecido).
@@ -58,7 +58,7 @@ func watchFetch(ctx context.Context, m *Meter, dst string, base int64) (stop fun
 			case <-ctx.Done():
 				return
 			case <-t.C:
-				for _, p := range []string{dst + ".baixando", dst + ".coruja-baixando", dst} {
+				for _, p := range []string{dst + ".baixando", dst + ".britobackup-baixando", dst} {
 					if st, err := os.Stat(p); err == nil {
 						m.Set(base + st.Size())
 						break

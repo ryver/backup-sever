@@ -1,4 +1,4 @@
--- Coruja Backup · migração 020: remetentes centralizados (SMTP e bot do Telegram, na configuração cifrada "notify.mail" e
+-- BritoBackup · migração 020: remetentes centralizados (SMTP e bot do Telegram, na configuração cifrada "notify.mail" e
 -- "notify.telegram") e 2FA por e-mail.
 -- users.email: endereço do usuário (locais informam em Minha conta; os do AD vêm do atributo mail).
 -- users.mfa_method: com o 2FA ativo (totp_enabled=1), qual método vale: totp (aplicativo) ou email (código por e-mail).

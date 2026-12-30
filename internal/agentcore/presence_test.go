@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 func TestBackupFilesListaLocalEStorage(t *testing.T) {

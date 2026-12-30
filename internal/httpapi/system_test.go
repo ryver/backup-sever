@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud"
 )
 
 // Página Sistema: o endereço de retorno do login das nuvens é configuração (nasce com o do projeto), vale na hora ao
@@ -16,10 +16,10 @@ func TestSistemaEnderecoDeRetorno(t *testing.T) {
 	defer cloud.SetBrokerURL(old)
 	e := newEnv(t)
 	adm := setupAdmin(e)
-	if m := adm.mustOK("GET", "/api/system/settings", nil); m["oauth_broker_url"] != "https://corujabackup.com.br" {
+	if m := adm.mustOK("GET", "/api/system/settings", nil); m["oauth_broker_url"] != "https://britobackup.com.br" {
 		t.Fatalf("a instalação nasce com o endereço do projeto: %v", m)
 	}
-	for _, bad := range []string{"corujabackup.com.br", "ftp://x.com", "https://x.com/oauth", "https://x.com/?a=1", "https://user@x.com"} {
+	for _, bad := range []string{"britobackup.com.br", "ftp://x.com", "https://x.com/oauth", "https://x.com/?a=1", "https://user@x.com"} {
 		if code, _ := adm.do("PUT", "/api/system/settings", map[string]any{"oauth_broker_url": bad}); code != 400 {
 			t.Errorf("%q deveria ser recusado: %d", bad, code)
 		}
@@ -40,7 +40,7 @@ func TestSistemaEnderecoDeRetorno(t *testing.T) {
 		t.Fatalf("sem endereço, sem login pelo botão: %v", d)
 	}
 
-	// teste do endereço: as três páginas de retorno precisam ser as do Coruja
+	// teste do endereço: as três páginas de retorno precisam ser as do BritoBackup
 	good := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasPrefix(r.URL.Path, "/oauth/") && strings.HasSuffix(r.URL.Path, "/callback") {
 			w.Write([]byte(`<html><script src="/oauth-callback.js"></script></html>`))
@@ -55,7 +55,7 @@ func TestSistemaEnderecoDeRetorno(t *testing.T) {
 	wrong := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("outro site")) }))
 	defer wrong.Close()
 	if m := adm.mustOK("POST", "/api/system/oauth-broker/test", map[string]any{"url": wrong.URL}); m["ok"] != false || !strings.Contains(m["detail"].(string), "não é a de retorno") {
-		t.Fatalf("site que não é o do Coruja: %v", m)
+		t.Fatalf("site que não é o do BritoBackup: %v", m)
 	}
 
 	// só administradores

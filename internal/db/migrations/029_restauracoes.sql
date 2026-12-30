@@ -1,4 +1,4 @@
--- Coruja Backup · migração 029: restaurações com registro próprio (0.0.65).
+-- BritoBackup · migração 029: restaurações com registro próprio (0.0.65).
 -- Cada restauração (arquivos, bancos, dumps, extração no agente, MikroTik no equipamento e downloads) tem quem pediu, o
 -- backup usado, onde foi feita, o andamento, o resultado e o log; até a 0.0.64, as linhas iam para o log do backup.
 -- run_id e job_id ficam nulos se o backup ou o job forem apagados: o registro continua, com os nomes guardados.

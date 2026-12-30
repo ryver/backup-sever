@@ -221,7 +221,7 @@ export default function Restore({ me, jobParam }: { me: User; jobParam: number }
   )
 }
 
-const SERVER_KEY = 'coruja.restaurar.servidor'
+const SERVER_KEY = 'britobackup.restaurar.servidor'
 function readServer() { try { return Number(localStorage.getItem(SERVER_KEY)) || 0 } catch { return 0 } }
 const restorable = (j: Job) => j.kind === 'files' || j.kind === 'database' || j.kind === 'mikrotik'
 const label = (j: Job) => j.step_label || j.name
@@ -708,7 +708,7 @@ function DbRestore({ me, run, agents, via }: { me: User; run: Run; agents: Agent
     const where = mode === 'job' ? 'no servidor de banco do job' : mode === 'existing' ? `no banco ${ex.kind === 'docker' ? `do contêiner ${ex.container}` : ex.kind === 'local' ? `da instância ${ex.host.trim() || 'padrão'} do SQL Server` : `de ${ex.host}`} (servidor ${toName})` : mode === 'new_container' ? `num servidor novo, o contêiner ${nc.name} em ${toName}` : `como arquivos, em ${dd.where === 'dir' ? dd.dir : `restores/${dd.folder}`} (servidor ${toName})`
     const msg = mode === 'dump_dir' ? `Os arquivos do dump de ${list.map((d) => d.source).join(', ')} vão ${where}. Nenhum banco é alterado.`
       : overwrite ? `Os bancos ${list.map((d) => d.target).join(', ')} serão APAGADOS ${where} e recriados como estavam neste backup. Tudo o que mudou neles depois do backup será perdido.`
-        : `Os bancos serão criados ${where}: ${list.map((d) => `${d.source} → ${d.target}`).join(', ')}.${mode === 'new_container' ? ` O contêiner fica rodando, com os dados no volume ${nc.name}-dados${nc.port ? ` e a porta ${nc.port} publicada` : ''}: a partir daí, ele é seu (o Coruja não o administra).` : ''}`
+        : `Os bancos serão criados ${where}: ${list.map((d) => `${d.source} → ${d.target}`).join(', ')}.${mode === 'new_container' ? ` O contêiner fica rodando, com os dados no volume ${nc.name}-dados${nc.port ? ` e a porta ${nc.port} publicada` : ''}: a partir daí, ele é seu (o BritoBackup não o administra).` : ''}`
     if (!(await confirmar({ title: mode === 'dump_dir' ? 'Gravar os arquivos do dump?' : overwrite ? 'Sobrescrever os bancos?' : 'Restaurar os bancos?', message: msg, confirmLabel: overwrite ? 'Apagar e restaurar' : 'Restaurar', danger: overwrite }))) return
     setErr(''); setBusy(true)
     const dest = mode === 'job' ? undefined : mode === 'existing' ? { mode, db: dbIn() } : mode === 'new_container' ? { mode, name: nc.name.trim(), port: Number(nc.port) || 0, image: nc.image.trim(), password: nc.password }
@@ -747,11 +747,11 @@ function DbRestore({ me, run, agents, via }: { me: User; run: Run; agents: Agent
           {!other && option('job', 'No servidor de banco do job', <>O contêiner ou servidor de onde o backup saiu, com as credenciais do job.</>)}
           {option('existing', mssql ? 'Em outra instância do SQL Server' : 'Em outro servidor de banco', mssql ? <>Uma instância do SQL Server instalada {other ? `em ${toName}` : 'nesta máquina'}, com o login do Windows ou um login SQL.</> : <>Um {vEngine} que já existe {other ? `em ${toName}` : 'neste servidor'} ({toWin ? 'num endereço, como localhost' : 'num contêiner ou num endereço'}), com usuário e senha.</>)}
           {option('new_container', `Num ${vEngine} novo (contêiner)`, mssql
-            ? <>O SQL Server não é criado em contêiner pelo Coruja: restaure numa instância existente.</>
+            ? <>O SQL Server não é criado em contêiner pelo BritoBackup: restaure numa instância existente.</>
             : toWin || toAgent?.docker_available === false
             ? <>{toName} não tem Docker: não dá para criar um servidor de banco nele.</>
             : !isAdmin ? <>Só administradores criam um servidor de banco novo.</>
-              : <>O Coruja cria um contêiner {defaultImage(engine, contents.version)} {other ? `em ${toName}` : 'neste servidor'}, com volume de dados e reinício automático, e restaura nele. Ele fica rodando: a partir daí, é seu.</>,
+              : <>O BritoBackup cria um contêiner {defaultImage(engine, contents.version)} {other ? `em ${toName}` : 'neste servidor'}, com volume de dados e reinício automático, e restaura nele. Ele fica rodando: a partir daí, é seu.</>,
           !noDocker && toAgent?.docker_available !== false && isAdmin)}
           {option('dump_dir', 'Só os arquivos do dump', <>Grava o dump de cada banco ({engine === 'postgres' ? '.dump' : engine === 'mongodb' ? '.archive.gz' : mssql ? '.bak' : '.sql'}) numa pasta, para importar onde quiser{mssql ? ' (o .bak abre no SQL Server Management Studio)' : ''}. Nenhum banco é tocado.</>)}
         </fieldset>
@@ -812,7 +812,7 @@ function DbRestore({ me, run, agents, via }: { me: User; run: Run; agents: Agent
               <Field label="Porta no servidor" hint="vazio = não publica (só outros contêineres alcançam)"><Input inputMode="numeric" value={nc.port} onChange={(e) => setNc({ ...nc, port: e.target.value.replace(/\D/g, '') })} placeholder={`ex.: ${(ENGINE_PORT[engine] ?? 3306) + 1}`} /></Field>
               <Field label="Imagem" hint="vazio = a mesma versão do backup"><Input value={nc.image} onChange={(e) => setNc({ ...nc, image: e.target.value })} placeholder={defaultImage(engine, contents.version)} /></Field>
             </div>
-            <Field label={`Senha do ${DEFAULT_USER[engine] ?? 'root'} (gerada agora)`} hint="Anote: ela não fica guardada no Coruja. As contas que eram donas de views e rotinas (DEFINER) são criadas com senhas aleatórias.">
+            <Field label={`Senha do ${DEFAULT_USER[engine] ?? 'root'} (gerada agora)`} hint="Anote: ela não fica guardada no BritoBackup. As contas que eram donas de views e rotinas (DEFINER) são criadas com senhas aleatórias.">
               <div className="flex gap-2"><div className="min-w-0 flex-1"><CopyBox text={nc.password} /></div><Button variant="ghost" onClick={() => setNc({ ...nc, password: randomPassword() })}>Gerar outra</Button></div>
             </Field>
           </fieldset>

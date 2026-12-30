@@ -3,12 +3,12 @@ package agentcore
 // Backup em pasta (0.0.29): em vez de um .tar.gz, cada execução vira uma pasta <job>-AAAAMMDD-HHMMSS com a árvore
 // original, arquivo por arquivo, gravada direto no destino (a pasta local do agente ou um storage de rede). Só vale fora
 // da nuvem.
-//   - A pasta é gravada com nome provisório (<nome>.coruja-part) e só ganha o nome final no fim, com tudo conferido:
+//   - A pasta é gravada com nome provisório (<nome>.britobackup-part) e só ganha o nome final no fim, com tudo conferido:
 //     uma execução que falha ou é cancelada não deixa nada que pareça um backup.
 //   - Cada arquivo tem o SHA-256 calculado na leitura da origem e é conferido depois de gravado (relido, na conferência
 //     completa do storage; senão, pelo tamanho).
-//   - O catálogo (.coruja-catalogo.json.gz, na raiz da pasta) guarda de cada item o SHA-256, permissões, dono, data e
-//     o destino dos links simbólicos, que SMB e FTP não guardam. A restauração pelo Coruja reaplica tudo.
+//   - O catálogo (.britobackup-catalogo.json.gz, na raiz da pasta) guarda de cada item o SHA-256, permissões, dono, data e
+//     o destino dos links simbólicos, que SMB e FTP não guardam. A restauração pelo BritoBackup reaplica tudo.
 //   - Incremental: o que não mudou desde a pasta anterior vira um link físico para o arquivo de lá, onde o storage
 //     permite (pasta local, NFS, SFTP). Cada pasta continua completa por si: dá para abrir qualquer uma, e apagar uma
 //     antiga não estraga as outras. Sem links físicos (SMB, FTP), cada pasta é uma cópia completa.
@@ -31,17 +31,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/diskspace"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
 	"github.com/klauspost/compress/gzip"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/diskspace"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 const (
 	FormatTar   = "tar"
 	FormatDir   = "dir"
-	dirManifest = ".coruja-catalogo.json.gz"
+	dirManifest = ".britobackup-catalogo.json.gz"
 )
 
 // isDirBackup diz se o nome é de um backup em pasta.
@@ -430,14 +430,14 @@ func RunDir(ctx context.Context, job FilesJob, dt dirTarget, hostRoot, backupDir
 				}
 			} else if !slInfoned {
 				slInfoned = true
-				h.log("info", "este storage não guarda links simbólicos: eles ficam no catálogo, e a restauração pelo Coruja os recria")
+				h.log("info", "este storage não guarda links simbólicos: eles ficam no catálogo, e a restauração pelo BritoBackup os recria")
 			}
 			record()
 		case mode&fs.ModeNamedPipe != 0:
-			// pipe (fifo): não tem conteúdo; fica no catálogo, e a restauração pelo Coruja o recria com dono e permissões
+			// pipe (fifo): não tem conteúdo; fica no catálogo, e a restauração pelo BritoBackup o recria com dono e permissões
 			if !pipeInfoned {
 				pipeInfoned = true
-				h.log("info", "pipes (fifo) ficam no catálogo, sem conteúdo: a restauração pelo Coruja os recria")
+				h.log("info", "pipes (fifo) ficam no catálogo, sem conteúdo: a restauração pelo BritoBackup os recria")
 			}
 			record()
 		default:

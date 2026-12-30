@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/slug"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/slug"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 var extractTargetRE = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`)

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Monta os repositórios APT e YUM do agente (0.0.37), assinados com GPG, a partir dos pacotes .deb/.rpm das releases.
-# O resultado é publicado no GitHub Pages pelo workflow "Repositório" (https://aprendendolinux.github.io/corujabackup/).
+# O resultado é publicado no GitHub Pages pelo workflow "Repositório" (https://ryver.github.io/BritoBackup/).
 #
 #   scripts/build-repo.sh <pasta-com-os-pacotes> <pasta-de-saida>
 #
@@ -9,7 +9,7 @@
 set -eu
 PKGS="${1:?pasta com os pacotes}"
 OUT="${2:?pasta de saída}"
-REPO_URL="${REPO_URL:-https://aprendendolinux.github.io/corujabackup}"
+REPO_URL="${REPO_URL:-https://ryver.github.io/BritoBackup}"
 : "${REPO_GPG_KEY:?defina REPO_GPG_KEY com a chave privada de assinatura}"
 
 export GNUPGHOME="$(mktemp -d)"
@@ -25,11 +25,11 @@ mkdir -p "$OUT/apt/pool/main" "$OUT/rpm/x86_64" "$OUT/rpm/aarch64"
 touch "$OUT/.nojekyll"
 
 # ---- chave pública (binária para o apt, armored para o yum)
-gpg --batch --export "$KEYID" > "$OUT/coruja-backup.gpg"
-gpg --batch --armor --export "$KEYID" > "$OUT/coruja-backup.asc"
+gpg --batch --export "$KEYID" > "$OUT/britobackup.gpg"
+gpg --batch --armor --export "$KEYID" > "$OUT/britobackup.asc"
 
 # ---- APT: pool + dists/stable/main/binary-<arch>, Release assinado (InRelease e Release.gpg)
-cp "$PKGS"/coruja-agent_*.deb "$OUT/apt/pool/main/"
+cp "$PKGS"/britobackup-agent_*.deb "$OUT/apt/pool/main/"
 cd "$OUT/apt"
 for arch in amd64 arm64; do
 	mkdir -p "dists/stable/main/binary-$arch"
@@ -37,13 +37,13 @@ for arch in amd64 arm64; do
 	gzip -9kn "dists/stable/main/binary-$arch/Packages"
 done
 apt-ftparchive \
-	-o APT::FTPArchive::Release::Origin="Coruja Backup" \
-	-o APT::FTPArchive::Release::Label="Coruja Backup" \
+	-o APT::FTPArchive::Release::Origin="BritoBackup" \
+	-o APT::FTPArchive::Release::Label="BritoBackup" \
 	-o APT::FTPArchive::Release::Suite=stable \
 	-o APT::FTPArchive::Release::Codename=stable \
 	-o APT::FTPArchive::Release::Architectures="amd64 arm64" \
 	-o APT::FTPArchive::Release::Components=main \
-	-o APT::FTPArchive::Release::Description="Coruja Backup: agente" \
+	-o APT::FTPArchive::Release::Description="BritoBackup: agente" \
 	release dists/stable > dists/stable/Release
 $SIGN --clearsign -o dists/stable/InRelease dists/stable/Release
 $SIGN --armor --detach-sign -o dists/stable/Release.gpg dists/stable/Release
@@ -60,10 +60,10 @@ EOF
 # ainda tem o índice anterior no cache do yum/dnf recebe "checksum doesn't match" ao atualizar. Só os novos são assinados.
 RPMDB="$(mktemp -d)"
 trap 'rm -rf "$GNUPGHOME" "$RPMDB"' EXIT
-rpmkeys --dbpath "$RPMDB" --import "$OUT/coruja-backup.asc"
+rpmkeys --dbpath "$RPMDB" --import "$OUT/britobackup.asc"
 digest() { rpm -qp --nosignature --qf '%{SHA256HEADER} %{PAYLOADDIGEST}' "$1" 2>/dev/null || true; }
 for arch in x86_64 aarch64; do
-	for f in "$PKGS"/coruja-agent-*."$arch".rpm; do
+	for f in "$PKGS"/britobackup-agent-*."$arch".rpm; do
 		[ -e "$f" ] && cp "$f" "$OUT/rpm/$arch/"
 	done
 	novos=""
@@ -90,14 +90,14 @@ for arch in x86_64 aarch64; do
 done
 
 # ---- configuração pronta para o yum/dnf
-cat > "$OUT/coruja-backup.repo" <<EOF
-[coruja-backup]
-name=Coruja Backup
+cat > "$OUT/britobackup.repo" <<EOF
+[britobackup]
+name=BritoBackup
 baseurl=$REPO_URL/rpm/\$basearch
 enabled=1
 gpgcheck=1
 repo_gpgcheck=1
-gpgkey=$REPO_URL/coruja-backup.asc
+gpgkey=$REPO_URL/britobackup.asc
 # a lista de pacotes é renovada a cada 5 minutos (o padrão do yum, de 6 a 48 horas, escondia as versões novas)
 metadata_expire=300
 EOF
@@ -106,20 +106,20 @@ EOF
 cat > "$OUT/index.html" <<EOF
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coruja Backup · Repositório de pacotes</title>
+<title>BritoBackup · Repositório de pacotes</title>
 <style>body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#000;color:#f4f4f5;color-scheme:dark}
 main{max-width:860px;margin:0 auto;padding:32px 16px}h1{font-size:26px}h2{font-size:19px;margin-top:28px}a{color:#e3b341}
 pre{background:#111114;border:1px solid #27272a;border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px}p{color:#a1a1aa}</style></head>
-<body><main><h1>Coruja Backup · repositório de pacotes</h1>
-<p>Repositório APT e YUM do agente do Coruja Backup (pacote <code>coruja-agent</code>), assinado com GPG. Guia completo: <a href="https://github.com/AprendendoLinux/corujabackup/blob/main/docs/INSTALACAO.md">docs/INSTALACAO.md</a>.</p>
+<body><main><h1>BritoBackup · repositório de pacotes</h1>
+<p>Repositório APT e YUM do agente do BritoBackup (pacote <code>britobackup-agent</code>), assinado com GPG. Guia completo: <a href="https://github.com/ryver/BritoBackup/blob/main/docs/INSTALACAO.md">docs/INSTALACAO.md</a>.</p>
 <h2>Debian, Ubuntu, Mint e derivados</h2>
-<pre>curl -fsSL $REPO_URL/coruja-backup.gpg | sudo tee /usr/share/keyrings/coruja-backup.gpg &gt;/dev/null
-echo "deb [signed-by=/usr/share/keyrings/coruja-backup.gpg] $REPO_URL/apt stable main" | sudo tee /etc/apt/sources.list.d/coruja-backup.list
-sudo apt-get update &amp;&amp; sudo apt-get install -y coruja-agent</pre>
+<pre>curl -fsSL $REPO_URL/britobackup.gpg | sudo tee /usr/share/keyrings/britobackup.gpg &gt;/dev/null
+echo "deb [signed-by=/usr/share/keyrings/britobackup.gpg] $REPO_URL/apt stable main" | sudo tee /etc/apt/sources.list.d/britobackup.list
+sudo apt-get update &amp;&amp; sudo apt-get install -y britobackup-agent</pre>
 <h2>Oracle Linux, AlmaLinux, Rocky, CentOS, RHEL e derivados</h2>
-<pre>sudo curl -fsSLo /etc/yum.repos.d/coruja-backup.repo $REPO_URL/coruja-backup.repo
-sudo yum install -y coruja-agent</pre>
-<p>Depois, coloque o token e a porta em <code>/etc/coruja-agent/coruja-agent.conf</code> e rode <code>sudo systemctl restart coruja-agent</code>.
+<pre>sudo curl -fsSLo /etc/yum.repos.d/britobackup.repo $REPO_URL/britobackup.repo
+sudo yum install -y britobackup-agent</pre>
+<p>Depois, coloque o token e a porta em <code>/etc/britobackup-agent/britobackup-agent.conf</code> e rode <code>sudo systemctl restart britobackup-agent</code>.
 Atualizações: <code>sudo apt-get upgrade</code> / <code>sudo yum update</code>.</p>
 <p>Impressão digital da chave: <code>$(gpg --batch --with-colons --fingerprint "$KEYID" | awk -F: '/^fpr/ {print $10; exit}')</code></p>
 </main></body></html>

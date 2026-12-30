@@ -9,14 +9,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/report"
-	"github.com/AprendendoLinux/corujabackup/internal/sched"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/report"
+	"github.com/ryver/BritoBackup/internal/sched"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/version"
 )
 
 var builtinColors = map[string]map[string]string{
-	"coruja":      {"bg": "#f5f5f4", "surface": "#ffffff", "text": "#0c0c0d", "muted": "#57575c", "border": "#e4e4e7", "primary": "#111113", "accent": "#9a7413", "ok": "#1a8a4c", "danger": "#c22f2f"},
+	"britobackup": {"bg": "#f5f5f4", "surface": "#ffffff", "text": "#0c0c0d", "muted": "#57575c", "border": "#e4e4e7", "primary": "#111113", "accent": "#9a7413", "ok": "#1a8a4c", "danger": "#c22f2f"},
 	"ametista":    {"bg": "#f6f5fb", "surface": "#ffffff", "text": "#1e1b2e", "muted": "#6b6784", "border": "#e3e0f0", "primary": "#3b2a6b", "accent": "#f5a524", "ok": "#1f9d55", "danger": "#d64545"},
 	"preto-verde": {"bg": "#f3f7f4", "surface": "#ffffff", "text": "#0c1410", "muted": "#536359", "border": "#dbe6df", "primary": "#15803d", "accent": "#a16207", "ok": "#1a8a4c", "danger": "#c22f2f"},
 	"noturno":     {"bg": "#f6f5fb", "surface": "#ffffff", "text": "#1e1b2e", "muted": "#6b6784", "border": "#e3e0f0", "primary": "#5b45b8", "accent": "#f5a524", "ok": "#1f9d55", "danger": "#d64545"},
@@ -47,9 +47,9 @@ func LoadBrand(ctx context.Context, st *store.Store) report.Brand {
 			b.CreditLabel, b.CreditName, b.CreditURL = c.Label, c.Name, c.URL
 		}
 	}
-	vars := builtinColors["coruja"]
+	vars := builtinColors["britobackup"]
 	theme := m["brand.theme"]
-	if theme == "" || theme == "coruja" || theme == "onix" { // o tema Coruja tem a coruja como logo (um logo próprio substitui)
+	if theme == "" || theme == "britobackup" || theme == "onix" { // o tema BritoBackup tem o logo do BritoBackup (um logo próprio substitui)
 		b.LogoPNG, b.LogoMIME = report.DefaultLogo, "image/png"
 	}
 	if c, ok := builtinColors[theme]; ok {

@@ -6,17 +6,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud/cloudtest"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud/cloudtest"
 )
 
 func checkFolders(t *testing.T, p cloud.Provider) {
 	t.Helper()
 	for parent, want := range map[string][]string{
-		"":                     {"Coruja Backup", "Outra"},
-		"Coruja Backup":        {"srv1", "srv2"},
-		"Coruja Backup/srv1":   {"etc"},
-		"Coruja Backup/srv2":   nil,
+		"":                     {"BritoBackup", "Outra"},
+		"BritoBackup":          {"srv1", "srv2"},
+		"BritoBackup/srv1":     {"etc"},
+		"BritoBackup/srv2":     nil,
 		"Pasta/que não existe": nil,
 	} {
 		got, err := p.Folders(context.Background(), parent)
@@ -27,7 +27,7 @@ func checkFolders(t *testing.T, p cloud.Provider) {
 	}
 }
 
-var folderSeed = []string{"Coruja Backup/srv1/etc", "Coruja Backup/srv2", "Outra"}
+var folderSeed = []string{"BritoBackup/srv1/etc", "BritoBackup/srv2", "Outra"}
 
 func TestListagemDePastasNasNuvens(t *testing.T) {
 	t.Run("gdrive", func(t *testing.T) {

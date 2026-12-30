@@ -26,7 +26,7 @@ export default function Appearance() {
 
   function remove(id: string) {
     setThemes(themes.filter((t) => t.id !== id))
-    if (theme === id) setTheme('coruja')
+    if (theme === id) setTheme('britobackup')
   }
   async function save() {
     setErr(''); setMsg(''); setBusy(true)
@@ -38,7 +38,7 @@ export default function Appearance() {
     if (!f) return
     setErr(''); setMsg('')
     try {
-      const res = await fetch('/api/branding/logo', { method: 'POST', headers: { 'X-Coruja-CSRF': '1', 'Content-Type': f.type || 'application/octet-stream' }, body: f })
+      const res = await fetch('/api/branding/logo', { method: 'POST', headers: { 'X-BritoBackup-CSRF': '1', 'Content-Type': f.type || 'application/octet-stream' }, body: f })
       if (!res.ok) throw new ApiError(res.status, (await res.json().catch(() => ({}))).error ?? 'Falha ao enviar a logo')
       setMsg('Logo atualizada.'); reload()
     } catch (x) { setErr((x as ApiError).message) }
@@ -48,7 +48,7 @@ export default function Appearance() {
     if (!f) return
     setErr(''); setMsg('')
     try {
-      const res = await fetch('/api/branding/themes/import', { method: 'POST', headers: { 'X-Coruja-CSRF': '1', 'Content-Type': 'application/zip' }, body: f })
+      const res = await fetch('/api/branding/themes/import', { method: 'POST', headers: { 'X-BritoBackup-CSRF': '1', 'Content-Type': 'application/zip' }, body: f })
       const j = await res.json().catch(() => ({}))
       if (!res.ok) throw new ApiError(res.status, j.error ?? 'Falha ao importar o pacote')
       const t = j.theme as CustomTheme
@@ -58,7 +58,7 @@ export default function Appearance() {
     } catch (x) { setErr((x as ApiError).message) }
   }
   async function removeLogo() {
-    try { await api('DELETE', '/api/branding/logo'); setMsg('Logo removida (volta a coruja padrão).'); reload() } catch (x) { setErr((x as ApiError).message) }
+    try { await api('DELETE', '/api/branding/logo'); setMsg('Logo removida (volta o logo padrão).'); reload() } catch (x) { setErr((x as ApiError).message) }
   }
 
   const m = effectiveMode(mode)
@@ -67,7 +67,7 @@ export default function Appearance() {
     return [v.bg, v.primary, v.accent]
   }
   const cards = [
-    ...THEMES.map((t) => ({ id: t.id, label: t.label, tag: 'Coruja', sw: BUILTIN_SWATCH[t.id], pkg: false, desc: '' })),
+    ...THEMES.map((t) => ({ id: t.id, label: t.label, tag: 'BritoBackup', sw: BUILTIN_SWATCH[t.id], pkg: false, desc: '' })),
     ...themes.map((t) => ({ id: t.id, label: t.label, tag: `pacote${t.pkg?.version ? ` ${t.pkg.version}` : ''}`, sw: { light: swatches(t, 'light'), dark: swatches(t, 'dark') }, pkg: true, desc: t.pkg?.description ?? '' })),
   ]
 
@@ -104,7 +104,7 @@ export default function Appearance() {
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-semibold">Tema</h2>
-            <p className="text-sm text-muted">Escolha um tema da Coruja ou instale um pacote. Ao clicar, a página mostra a prévia; vale para todos depois de salvar.</p>
+            <p className="text-sm text-muted">Escolha um tema da BritoBackup ou instale um pacote. Ao clicar, a página mostra a prévia; vale para todos depois de salvar.</p>
           </div>
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium hover:bg-bg">
             <Icon name="mais" size={16} /> Instalar pacote (.zip)

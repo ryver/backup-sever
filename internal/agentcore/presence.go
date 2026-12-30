@@ -11,9 +11,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // BackupFilesResult diz o que existe em cada lugar (só nomes de backup: .tar.gz e pastas do backup em pasta).

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // A conversão da 0.0.85: ninguém perde aviso, nada fica em dobro e roda uma vez só.

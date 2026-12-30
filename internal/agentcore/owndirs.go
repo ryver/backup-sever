@@ -1,8 +1,8 @@
 package agentcore
 
 // As pastas do próprio agente (backups, destinos locais e os dados dele) nunca entram na origem de um backup. Sem isso,
-// salvar uma pasta que as contém (ex.: /srv com os backups em /srv/coruja-backups) incluiria os backups anteriores e o que
-// está sendo gerado, e salvar o "/" levaria a credencial do agente e as senhas dos jobs para o destino. Dentro do contêiner os caminhos são outros (/backups na gravação, /host/srv/coruja-backups na leitura),
+// salvar uma pasta que as contém (ex.: /srv com os backups em /srv/britobackups) incluiria os backups anteriores e o que
+// está sendo gerado, e salvar o "/" levaria a credencial do agente e as senhas dos jobs para o destino. Dentro do contêiner os caminhos são outros (/backups na gravação, /host/srv/britobackups na leitura),
 // então a pasta é reconhecida pela identidade no disco (dispositivo e inode), e não pelo nome.
 
 import (
@@ -133,7 +133,7 @@ func under(p, dir string) (string, bool) {
 }
 
 // ownHostPaths descobre onde as pastas do agente ficam na máquina, como o usuário as vê no seletor de pastas (0.0.60):
-// no contêiner, a pasta de dados (/var/lib/coruja-agent) é, na máquina, algo como /srv/coruja-agente. Pela tabela de
+// no contêiner, a pasta de dados (/var/lib/britobackup-agent) é, na máquina, algo como /srv/britobackup-agente. Pela tabela de
 // montagens: acha o dispositivo e a pasta de origem de cada pasta do agente e procura essa mesma pasta na visão da
 // máquina (hostRoot), conferindo pela identidade no disco. Fora de contêiner (hostRoot "/"), os caminhos são os mesmos.
 func ownHostPaths(mounts []bindMount, hostRoot string, roots ...string) []string {

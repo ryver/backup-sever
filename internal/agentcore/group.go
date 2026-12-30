@@ -14,8 +14,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // KindGroup é o tipo do job principal de um job com várias etapas.

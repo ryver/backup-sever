@@ -8,10 +8,10 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/federation"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/federation"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/version"
 )
 
 var usernameRE = regexp.MustCompile(`^[a-z0-9._-]{3,64}$`)
@@ -269,7 +269,7 @@ func (s *Server) changePassword(w http.ResponseWriter, r *http.Request, cu *ctxU
 		return
 	}
 	if cu.User.Source == "oidc" {
-		writeErr(w, 409, "você entra pelo login da empresa: a senha é a do provedor, não do Coruja")
+		writeErr(w, 409, "você entra pelo login da empresa: a senha é a do provedor, não do BritoBackup")
 		return
 	}
 	if !auth.CheckPassword(in.Current, cu.User.PasswordHash) {
@@ -387,7 +387,7 @@ func (s *Server) twoFADisable(w http.ResponseWriter, r *http.Request, cu *ctxUse
 		writeErr(w, 409, "o 2FA não está ativo")
 		return
 	}
-	// quem entra pelo login federado não tem senha no Coruja: basta o código do 2FA
+	// quem entra pelo login federado não tem senha no BritoBackup: basta o código do 2FA
 	if (cu.User.Source != "oidc" && !s.checkUserPassword(r.Context(), cu.User, in.Password)) || !s.checkSecondFactor(r, cu.User, in.Code, "disable") {
 		writeErr(w, 400, "senha ou código incorretos")
 		return

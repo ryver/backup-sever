@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/netdest"
 )
 
 // Execução interrompida (0.0.72): o agente foi reiniciado no meio de um backup em pasta. A execução seguinte retoma a pasta

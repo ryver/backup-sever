@@ -11,15 +11,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
 )
 
 // Testes com contêineres REAIS (MySQL, MariaDB, PostgreSQL, MongoDB). Precisam do Docker e baixam imagens;
-// rodam só com CORUJA_TEST_DOCKER=1 (e o socket montado).
+// rodam só com BRITOBACKUP_TEST_DOCKER=1 (e o socket montado).
 func dockerOrSkip(t *testing.T) *dockerapi.Client {
 	t.Helper()
-	if os.Getenv("CORUJA_TEST_DOCKER") != "1" {
-		t.Skip("CORUJA_TEST_DOCKER=1 não definido")
+	if os.Getenv("BRITOBACKUP_TEST_DOCKER") != "1" {
+		t.Skip("BRITOBACKUP_TEST_DOCKER=1 não definido")
 	}
 	dk := dockerapi.New("")
 	if !dk.Available(context.Background()) {
@@ -35,7 +35,7 @@ func startSource(t *testing.T, dk *dockerapi.Client, image string, env []string,
 	if err := dk.Pull(ctx, image); err != nil {
 		t.Fatalf("pull %s: %v", image, err)
 	}
-	id, err := dk.Create(ctx, dockerapi.CreateOptions{Image: image, Env: env, Cmd: cmd, Memory: 2 << 30, Labels: map[string]string{"coruja.test": "1"}})
+	id, err := dk.Create(ctx, dockerapi.CreateOptions{Image: image, Env: env, Cmd: cmd, Memory: 2 << 30, Labels: map[string]string{"britobackup.test": "1"}})
 	if err != nil {
 		t.Fatal(err)
 	}

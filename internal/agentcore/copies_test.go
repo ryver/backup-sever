@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // O Server reconhece o aviso que é só das cópias pelo começo do erro: os dois lados usam o mesmo texto.

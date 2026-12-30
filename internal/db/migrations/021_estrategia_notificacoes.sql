@@ -1,4 +1,4 @@
--- Coruja Backup · migração 021: estratégia de notificação.
+-- BritoBackup · migração 021: estratégia de notificação.
 -- Regras "gerenciadas" (managed = job | summary | offline) são a estratégia global montada na tela Notificações ›
 -- Estratégia: a cada job, resumo consolidado e agente offline. As regras antigas (managed = '') continuam valendo.
 ALTER TABLE notification_rules ADD COLUMN managed VARCHAR(10) NOT NULL DEFAULT '';

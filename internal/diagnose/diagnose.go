@@ -36,7 +36,7 @@ var rules = []rule{
 		return "O servidor de origem usa GTID e cada dump traz a linha SET @@GLOBAL.GTID_PURGED, que conflita quando mais de um banco é restaurado no mesmo servidor. Os agentes 0.0.60+ ignoram essa linha na restauração (atualize o agente)."
 	}},
 	{regexp.MustCompile("(?i)Access denied for user|\\(1045\\)|password authentication failed|Authentication failed"), func(m []string) string {
-		return "O banco recusou o usuário ou a senha. Confira as credenciais no job (no modo contêiner, sem senha informada, o Coruja usa a do ambiente do contêiner, como MYSQL_ROOT_PASSWORD)."
+		return "O banco recusou o usuário ou a senha. Confira as credenciais no job (no modo contêiner, sem senha informada, o BritoBackup usa a do ambiente do contêiner, como MYSQL_ROOT_PASSWORD)."
 	}},
 	{regexp.MustCompile("(?i)contêiner \"?([^\" ]+)\"? não (encontrado|está em execução)"), func(m []string) string {
 		return fmt.Sprintf("O contêiner %s não estava rodando (ou mudou de nome) na hora do backup. Confira com docker ps no agente e, se ele mudou de nome, atualize o job.", q(m[1]))

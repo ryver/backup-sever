@@ -167,13 +167,13 @@ func (s *Store) DeleteFedMapping(ctx context.Context, providerID, id int64) erro
 	return nil
 }
 
-// UserByFedSubject devolve o usuário do provedor já criado no Coruja.
+// UserByFedSubject devolve o usuário do provedor já criado no BritoBackup.
 func (s *Store) UserByFedSubject(ctx context.Context, providerID int64, subject string) (*User, error) {
 	return scanUser(s.DB.QueryRowContext(ctx, "SELECT "+userCols+" FROM users WHERE fed_provider_id=? AND fed_subject=?", providerID, subject))
 }
 
 // UpsertFedUser cria (no primeiro login) ou atualiza o usuário do provedor: login, nome, e-mail e perfil vêm de lá. Não
-// mexe em "desativado" (um bloqueio feito no Coruja vale mesmo que o provedor libere) nem no 2FA. ErrDuplicate: o login
+// mexe em "desativado" (um bloqueio feito no BritoBackup vale mesmo que o provedor libere) nem no 2FA. ErrDuplicate: o login
 // já é de outro usuário (local, do AD ou de outro provedor).
 func (s *Store) UpsertFedUser(ctx context.Context, providerID int64, subject, username, first, last, email, role string) (*User, error) {
 	u, err := s.UserByFedSubject(ctx, providerID, subject)

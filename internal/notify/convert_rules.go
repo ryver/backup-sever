@@ -4,7 +4,7 @@ import (
 	"context"
 	"sort"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // ConvertLegacyRules passa as regras avulsas (de antes da estratégia) para a estratégia, uma vez: os avisos de

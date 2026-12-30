@@ -16,9 +16,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 const (

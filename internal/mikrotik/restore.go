@@ -3,7 +3,7 @@ package mikrotik
 // Restauração no equipamento (0.0.65): o arquivo do backup é enviado ao roteador por SFTP e aplicado.
 //   - .backup: /system backup load (só no mesmo modelo; traz usuários e senhas). O roteador reinicia.
 //   - .rsc "zerar e aplicar": /system reset-configuration no-defaults=yes run-after-reset=<arquivo>. O export não tem
-//     os usuários, então o script recria antes de tudo o usuário que o Coruja usa (com a mesma senha ou chave): sem isso,
+//     os usuários, então o script recria antes de tudo o usuário que o BritoBackup usa (com a mesma senha ou chave): sem isso,
 //     o roteador voltaria sem o acesso do backup.
 //   - .rsc "importar": /import num roteador que já está sem configuração.
 // Sem terminal (SSH com comando), o RouterOS não pede confirmação: aplica na hora.
@@ -139,7 +139,7 @@ func isDrop(err error) bool {
 }
 
 // ScriptLogTag marca no log do roteador os comandos do export que falharam na restauração.
-const ScriptLogTag = "coruja-restaurar"
+const ScriptLogTag = "britobackup-restaurar"
 
 // exportCommands devolve os comandos de um /export, cada um com o caminho do menu (ex.: "/ip address add ..."), já
 // juntando as linhas quebradas ("\" no fim e 4 espaços na seguinte).
@@ -246,13 +246,13 @@ func (r *Router) ScriptDone(ctx context.Context, name string, limit time.Duratio
 
 // AccessScript monta o script do "zerar e aplicar" (o run-after-reset). Ele é mínimo e só ASCII de propósito: o RouterOS
 // analisa o arquivo inteiro antes de rodar, e um erro de sintaxe impediria tudo, inclusive recriar o acesso. Então ele
-// recria o usuário do Coruja (com a senha ou a chave do job) no grupo full, aplica o export (outro arquivo, montado por
+// recria o usuário do BritoBackup (com a senha ou a chave do job) no grupo full, aplica o export (outro arquivo, montado por
 // ExportScript) com /import, devolve o usuário ao grupo original e, no fim, apaga os dois arquivos (o sinal de fim que
 // ScriptDone espera). Se o export falhar por inteiro, o acesso continua garantido e o erro vai para o log.
 func AccessScript(c Config, group, pubKeyFile, exportFile, self string, extra ...Config) []byte {
 	var b strings.Builder
 	nl := "\r\n"
-	b.WriteString("# Coruja Backup: restauracao (zerar e aplicar)" + nl)
+	b.WriteString("# BritoBackup: restauracao (zerar e aplicar)" + nl)
 	b.WriteString(":delay 10s" + nl) // as interfaces podem ainda não existir no boot
 	u := quote(c.User)
 	if c.Password != "" {

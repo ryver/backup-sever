@@ -1,4 +1,4 @@
--- Coruja Backup · migração 038: notificações por equipe (0.0.90).
+-- BritoBackup · migração 038: notificações por equipe (0.0.90).
 -- Destinatários, remetentes e resumos passam a ter equipe: team_id 0 = do sistema (do administrador, como tudo era até
 -- aqui); > 0 = da equipe, que só ela (e o administrador) vê. Os nomes ficam únicos dentro de cada equipe. Sem chave
 -- estrangeira para teams: ao excluir uma equipe, o Server apaga os itens dela (em Go). O remetente padrão passa a ser

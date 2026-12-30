@@ -13,21 +13,21 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/mikrotik"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/mikrotik"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
-// Restauração no equipamento pelo agente (0.0.65), num RouterOS de verdade (CORUJA_TEST_MIKROTIK=host, com o usuário
-// "coruja"/Senha-Coruja-123 num grupo próprio e o admin com Admin-Teste-123): o agente lista os arquivos do backup,
+// Restauração no equipamento pelo agente (0.0.65), num RouterOS de verdade (BRITOBACKUP_TEST_MIKROTIK=host, com o usuário
+// "britobackup"/Senha-BritoBackup-123 num grupo próprio e o admin com Admin-Teste-123): o agente lista os arquivos do backup,
 // aplica o .backup (o roteador reinicia e volta) e o "zerar e aplicar" do export com o admin, e o job continua entrando.
 func TestRestaurarNoRoteadorPeloAgente(t *testing.T) {
-	host := os.Getenv("CORUJA_TEST_MIKROTIK")
+	host := os.Getenv("BRITOBACKUP_TEST_MIKROTIK")
 	if host == "" {
-		t.Skip("CORUJA_TEST_MIKROTIK não definido")
+		t.Skip("BRITOBACKUP_TEST_MIKROTIK não definido")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Minute)
 	defer cancel()
-	jc := mikrotik.Config{Host: host, User: "coruja", Password: "Senha-Coruja-123", BackupPassword: "Backup-Senha-1"}
+	jc := mikrotik.Config{Host: host, User: "britobackup", Password: "Senha-BritoBackup-123", BackupPassword: "Backup-Senha-1"}
 	r, err := mikrotik.Dial(ctx, jc)
 	if err != nil {
 		t.Fatal(err)
@@ -103,7 +103,7 @@ func TestRestaurarNoRoteadorPeloAgente(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer r.Close()
-	if g := r.UserGroup("coruja"); g != "coruja-backup" {
+	if g := r.UserGroup("britobackup"); g != "britobackup" {
 		t.Fatalf("o usuário do job deveria voltar ao grupo dele: %q", g)
 	}
 	if id, _ := r.Info(); id.Identity != info.Identity {

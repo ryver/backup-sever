@@ -25,7 +25,7 @@ import (
 const (
 	ModeFull        = "full"
 	ModeIncremental = "incremental"
-	manifestName    = ".coruja-manifest.json"
+	manifestName    = ".britobackup-manifest.json"
 	snapshotVersion = 2 // 2: cada item sabe em qual arquivo da cadeia está o conteúdo (catálogo)
 )
 

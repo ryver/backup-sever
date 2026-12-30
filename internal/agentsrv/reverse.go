@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // LinkState é a situação da conexão com um endereço.

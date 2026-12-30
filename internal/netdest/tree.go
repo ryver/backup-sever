@@ -1,7 +1,7 @@
 package netdest
 
 // Backups em pasta (0.0.29): cada execução vira uma pasta com a árvore original, arquivo por arquivo, gravada com nome
-// provisório (<nome>.coruja-part) e renomeada só no fim, depois de tudo conferido. O que não mudou desde a pasta
+// provisório (<nome>.britobackup-part) e renomeada só no fim, depois de tudo conferido. O que não mudou desde a pasta
 // anterior vira um link físico para o arquivo dela, onde o storage permite (pasta local, NFS, SFTP com OpenSSH).
 
 import (
@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/bkname"
 )
 
 // PartSuffix marca o que ainda está sendo gravado (arquivo ou pasta).

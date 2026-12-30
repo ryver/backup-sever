@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/federation/fedtest"
+	"github.com/ryver/BritoBackup/internal/federation/fedtest"
 )
 
 func newIdP(t *testing.T) *fedtest.IdP { return fedtest.New(t) }
@@ -20,7 +20,7 @@ func login(t *testing.T, f *fedtest.IdP, authURL string) string {
 }
 
 func provider(f *fedtest.IdP) Provider {
-	p, _ := Normalize(Provider{Name: "Teste", Kind: KindKeycloak, Issuer: f.Issuer() + "/", ClientID: "coruja", ClientSecret: "segredo", Scopes: []string{"profile email"}, GroupsClaim: "groups"})
+	p, _ := Normalize(Provider{Name: "Teste", Kind: KindKeycloak, Issuer: f.Issuer() + "/", ClientID: "britobackup", ClientSecret: "segredo", Scopes: []string{"profile email"}, GroupsClaim: "groups"})
 	return p
 }
 
@@ -34,8 +34,8 @@ func run(t *testing.T, f *fedtest.IdP, c *Client, p Provider) (*Identity, error)
 		t.Fatal(err)
 	}
 	fl := flow()
-	code := login(t, f, AuthURL(e, p, "https://coruja/auth/oidc/callback", fl))
-	return c.Exchange(ctx, p, "https://coruja/auth/oidc/callback", code, fl)
+	code := login(t, f, AuthURL(e, p, "https://britobackup/auth/oidc/callback", fl))
+	return c.Exchange(ctx, p, "https://britobackup/auth/oidc/callback", code, fl)
 }
 
 func TestLoginCompleto(t *testing.T) {
@@ -93,7 +93,7 @@ func TestTokenRecusado(t *testing.T) {
 		{"alg none", "none", nil, "algoritmo"},
 		{"HMAC com chave publicada", "HS256", nil, "algoritmo"},
 		{"outro público", "RS256", map[string]any{"aud": "outro-cliente"}, "outro cliente"},
-		{"vários públicos com azp de outro", "RS256", map[string]any{"aud": []any{"coruja", "x"}, "azp": "x"}, "azp"},
+		{"vários públicos com azp de outro", "RS256", map[string]any{"aud": []any{"britobackup", "x"}, "azp": "x"}, "azp"},
 		{"outro emissor", "RS256", map[string]any{"iss": "https://mal.example"}, "outro emissor"},
 		{"expirado", "RS256", map[string]any{"exp": time.Now().Add(-10 * time.Minute).Unix()}, "expirou"},
 		{"futuro", "RS256", map[string]any{"iat": time.Now().Add(time.Hour).Unix()}, "futuro"},
@@ -126,10 +126,10 @@ func TestTokenRecusado(t *testing.T) {
 	ctx := context.Background()
 	e, _ := c.Discover(ctx, p.Issuer)
 	fl := flow()
-	code := login(t, f, AuthURL(e, p, "https://coruja/cb", fl))
+	code := login(t, f, AuthURL(e, p, "https://britobackup/cb", fl))
 	fl2 := fl
 	fl2.Verifier = strings.Repeat("x", 50)
-	if _, err := c.Exchange(ctx, p, "https://coruja/cb", code, fl2); err == nil || !strings.Contains(err.Error(), "expirou ou já foi usado") {
+	if _, err := c.Exchange(ctx, p, "https://britobackup/cb", code, fl2); err == nil || !strings.Contains(err.Error(), "expirou ou já foi usado") {
 		t.Fatalf("PKCE trocado: %v", err)
 	}
 }
@@ -141,7 +141,7 @@ func TestRotacaoDeChave(t *testing.T) {
 	if _, err := run(t, f, c, p); err != nil {
 		t.Fatal(err)
 	}
-	// o provedor troca a chave (kid novo): o Coruja relê as chaves e aceita
+	// o provedor troca a chave (kid novo): o BritoBackup relê as chaves e aceita
 	f.Mu.Lock()
 	f.RSA, _ = rsa.GenerateKey(rand.Reader, 2048)
 	f.Kid = "k2"
@@ -155,28 +155,28 @@ func TestTesteDeConexao(t *testing.T) {
 	f := newIdP(t)
 	c := NewClient()
 	p := provider(f)
-	steps, ok := c.Test(context.Background(), p, "https://coruja/cb")
+	steps, ok := c.Test(context.Background(), p, "https://britobackup/cb")
 	if !ok || len(steps) != 3 || !strings.Contains(steps[2].Detail, "aceitas") {
 		t.Fatalf("teste ok: %+v", steps)
 	}
 	p.ClientSecret = "errado"
-	steps, ok = c.Test(context.Background(), p, "https://coruja/cb")
+	steps, ok = c.Test(context.Background(), p, "https://britobackup/cb")
 	if ok || !strings.Contains(steps[len(steps)-1].Detail, "segredo") {
 		t.Fatalf("segredo errado: %+v", steps)
 	}
-	// só client_secret_basic: o Coruja tenta o outro jeito sozinho
+	// só client_secret_basic: o BritoBackup tenta o outro jeito sozinho
 	p.ClientSecret, f.Basic = "segredo", true
-	if steps, ok = c.Test(context.Background(), p, "https://coruja/cb"); !ok {
+	if steps, ok = c.Test(context.Background(), p, "https://britobackup/cb"); !ok {
 		t.Fatalf("basic: %+v", steps)
 	}
 	f.Basic = false
 	p.Issuer = f.Srv.URL + "/realms/nao-existe"
-	steps, ok = c.Test(context.Background(), p, "https://coruja/cb")
+	steps, ok = c.Test(context.Background(), p, "https://britobackup/cb")
 	if ok || !strings.Contains(steps[0].Detail, "HTTP 404") {
 		t.Fatalf("emissor errado: %+v", steps)
 	}
 	p.Issuer = "http://127.0.0.1:1"
-	if steps, ok = c.Test(context.Background(), p, "https://coruja/cb"); ok || !strings.Contains(steps[0].Detail, "recusou") {
+	if steps, ok = c.Test(context.Background(), p, "https://britobackup/cb"); ok || !strings.Contains(steps[0].Detail, "recusou") {
 		t.Fatalf("porta fechada: %+v", steps)
 	}
 }

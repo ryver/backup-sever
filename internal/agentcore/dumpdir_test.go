@@ -13,9 +13,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/dbdump"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/dbdump"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // Só os arquivos do dump (0.0.65): o agente de outro servidor busca o backup de banco no storage, confere e grava o

@@ -10,12 +10,12 @@ jobs:
     services:
       mysql:
         image: mysql:8.4
-        env: { MYSQL_ROOT_PASSWORD: ci, MYSQL_DATABASE: coruja_test }
+        env: { MYSQL_ROOT_PASSWORD: ci, MYSQL_DATABASE: britobackup_test }
         ports: ["3306:3306"]
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 --silent" --health-interval=5s --health-timeout=5s --health-retries=20
     env:
-      CORUJA_TEST_DSN: "root:ci@tcp(127.0.0.1:3306)/coruja_test?parseTime=true&loc=UTC&charset=utf8mb4&time_zone=%27%2B00%3A00%27"
+      BRITOBACKUP_TEST_DSN: "root:ci@tcp(127.0.0.1:3306)/britobackup_test?parseTime=true&loc=UTC&charset=utf8mb4&time_zone=%27%2B00%3A00%27"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -66,12 +66,12 @@ jobs:
       - name: Pacotes .deb e .rpm do agente
         run: |
           mkdir -p dist/pkg
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/pkg/coruja-agent ./cmd/agent
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/pkg/britobackup-agent ./cmd/agent
           for fmt in deb rpm; do
             docker run --rm -v "$PWD":/src -w /src -u "$(id -u):$(id -g)" -e VERSION=0.0.0 -e ARCH=amd64 \
               goreleaser/nfpm:v2.49.0 package -f packaging/agent/nfpm.yaml -p "$fmt" -t dist/
           done
       - name: Instalar e remover (Debian e AlmaLinux)
         run: |
-          docker run --rm -v "$PWD/dist":/p:ro debian:12 sh -ec 'dpkg -i /p/*.deb; coruja-agent -version; grep -q ^PORTA= /etc/coruja-agent/coruja-agent.conf; dpkg --purge coruja-agent'
-          docker run --rm -v "$PWD/dist":/p:ro almalinux:9 sh -ec 'rpm -i /p/*.rpm; coruja-agent -version; grep -q ^PORTA= /etc/coruja-agent/coruja-agent.conf; rpm -e coruja-agent'
+          docker run --rm -v "$PWD/dist":/p:ro debian:12 sh -ec 'dpkg -i /p/*.deb; britobackup-agent -version; grep -q ^PORTA= /etc/britobackup-agent/britobackup-agent.conf; dpkg --purge britobackup-agent'
+          docker run --rm -v "$PWD/dist":/p:ro almalinux:9 sh -ec 'rpm -i /p/*.rpm; britobackup-agent -version; grep -q ^PORTA= /etc/britobackup-agent/britobackup-agent.conf; rpm -e britobackup-agent'

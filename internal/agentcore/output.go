@@ -17,9 +17,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
 	"github.com/klauspost/compress/gzip"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/netdest"
 )
 
 type archiveOut interface {

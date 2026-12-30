@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // Restaurar em outro servidor (0.0.65): o agente B não conhece o job do agente A; com a spec do job na ação, lê o

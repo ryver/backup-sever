@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Um destinatário com e-mail e Telegram recebe pelos dois, com o remetente e o bot centrais.

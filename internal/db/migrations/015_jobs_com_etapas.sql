@@ -1,4 +1,4 @@
--- Coruja Backup · migração 015: jobs com várias etapas (arquivos, bancos e MikroTik no mesmo job).
+-- BritoBackup · migração 015: jobs com várias etapas (arquivos, bancos e MikroTik no mesmo job).
 -- Cada etapa é um job "filho" (parent_id = job principal), com o próprio arquivo de backup, cadeia, catálogo e restauração;
 -- só o principal tem agenda. As execuções das etapas apontam para a execução do principal (group_uid).
 ALTER TABLE jobs

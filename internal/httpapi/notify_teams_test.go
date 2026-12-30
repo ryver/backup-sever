@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/notify"
 )
 
 // Notificações por equipe (0.0.90): cada equipe cadastra os próprios destinatários, remetentes e resumos; o

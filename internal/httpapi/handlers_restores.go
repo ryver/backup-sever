@@ -14,10 +14,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // newRestore prepara o registro de uma restauração e marca a ação com o uid dele (e com o tamanho de cada arquivo da

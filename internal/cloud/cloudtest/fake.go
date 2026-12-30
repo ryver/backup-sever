@@ -1,5 +1,5 @@
 // Package cloudtest traz servidores HTTP falsos que imitam, com fidelidade, os trechos das APIs do OneDrive (Microsoft
-// Graph) e do Google Drive usados pelo Coruja Backup: OAuth device code, sessões de upload retomáveis (com as regras
+// Graph) e do Google Drive usados pelo BritoBackup: OAuth device code, sessões de upload retomáveis (com as regras
 // de tamanho de bloco e Content-Range), hashes, listagem e exclusão. Só para testes.
 package cloudtest
 
@@ -18,7 +18,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud"
 )
 
 type File struct {
@@ -92,7 +92,7 @@ func (c *Common) ensure(folder string) {
 	}
 }
 
-// Remove apaga um arquivo diretamente (para simular uma remoção fora do Coruja).
+// Remove apaga um arquivo diretamente (para simular uma remoção fora do BritoBackup).
 func (c *Common) Remove(folder, name string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()

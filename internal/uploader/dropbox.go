@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud"
 )
 
 // uploadDropbox envia em partes por uma sessão de upload do Dropbox (start, append_v2, finish). Retoma pelo

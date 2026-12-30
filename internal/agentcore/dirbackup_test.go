@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // Backup em pasta numa pasta local: a pasta fica igual à origem (com permissões, link simbólico e pasta vazia), o

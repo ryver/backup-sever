@@ -11,12 +11,12 @@ import (
 	"testing"
 )
 
-// TestWindowsSQLServer precisa de uma instância local com os bancos loja e financeiro (CORUJA_TEST_MSSQL=SQLEXPRESS;
-// CORUJA_TEST_MSSQL_USER e _PASS para testar também o login SQL). Sem a variável, é pulado.
+// TestWindowsSQLServer precisa de uma instância local com os bancos loja e financeiro (BRITOBACKUP_TEST_MSSQL=SQLEXPRESS;
+// BRITOBACKUP_TEST_MSSQL_USER e _PASS para testar também o login SQL). Sem a variável, é pulado.
 func TestWindowsSQLServer(t *testing.T) {
-	inst, ok := os.LookupEnv("CORUJA_TEST_MSSQL")
+	inst, ok := os.LookupEnv("BRITOBACKUP_TEST_MSSQL")
 	if !ok {
-		t.Skip("sem CORUJA_TEST_MSSQL")
+		t.Skip("sem BRITOBACKUP_TEST_MSSQL")
 	}
 	ctx := context.Background()
 	logs := []string{}
@@ -24,7 +24,7 @@ func TestWindowsSQLServer(t *testing.T) {
 	for _, auth := range []string{"integrado", "sql"} {
 		cfg := Config{Engine: EngineSQLServer, Mode: ModeLocal, Host: inst, RestoreTest: RestoreFull}
 		if auth == "sql" {
-			cfg.User, cfg.Password = os.Getenv("CORUJA_TEST_MSSQL_USER"), os.Getenv("CORUJA_TEST_MSSQL_PASS")
+			cfg.User, cfg.Password = os.Getenv("BRITOBACKUP_TEST_MSSQL_USER"), os.Getenv("BRITOBACKUP_TEST_MSSQL_PASS")
 			if cfg.User == "" {
 				continue
 			}
@@ -65,7 +65,7 @@ func TestWindowsSQLServer(t *testing.T) {
 			}
 			all, _, _ := ListDatabases(ctx, Config{Engine: EngineSQLServer, Mode: ModeLocal, Host: inst, User: cfg.User, Password: cfg.Password}, r)
 			for _, d := range all {
-				if strings.HasPrefix(d, "coruja_teste_") {
+				if strings.HasPrefix(d, "britobackup_teste_") {
 					t.Fatalf("o banco temporário ficou: %s", d)
 				}
 			}
@@ -96,20 +96,20 @@ func TestWindowsSQLServer(t *testing.T) {
 		t.Fatalf("instância inexistente: %v", err)
 	}
 	// login sem permissão de backup: o Testar conexão avisa antes, com o que fazer
-	if sa := os.Getenv("CORUJA_TEST_MSSQL_USER"); sa != "" {
-		admin := Config{Engine: EngineSQLServer, Mode: ModeLocal, Host: inst, User: sa, Password: os.Getenv("CORUJA_TEST_MSSQL_PASS")}
+	if sa := os.Getenv("BRITOBACKUP_TEST_MSSQL_USER"); sa != "" {
+		admin := Config{Engine: EngineSQLServer, Mode: ModeLocal, Host: inst, User: sa, Password: os.Getenv("BRITOBACKUP_TEST_MSSQL_PASS")}
 		db, err := mssqlOpen(ctx, admin)
 		if err != nil {
 			t.Fatal(err)
 		}
 		defer db.Close()
 		pass := "Lim1t@do-" + fmt.Sprint(os.Getpid())
-		_, _ = db.ExecContext(ctx, "IF SUSER_ID('coruja_limitado') IS NOT NULL DROP LOGIN coruja_limitado")
-		if _, err := db.ExecContext(ctx, "CREATE LOGIN coruja_limitado WITH PASSWORD = '"+pass+"', CHECK_POLICY = OFF"); err != nil {
+		_, _ = db.ExecContext(ctx, "IF SUSER_ID('britobackup_limitado') IS NOT NULL DROP LOGIN britobackup_limitado")
+		if _, err := db.ExecContext(ctx, "CREATE LOGIN britobackup_limitado WITH PASSWORD = '"+pass+"', CHECK_POLICY = OFF"); err != nil {
 			t.Fatal(err)
 		}
-		defer db.ExecContext(ctx, "DROP LOGIN coruja_limitado")
-		lim := Config{Engine: EngineSQLServer, Mode: ModeLocal, Host: inst, User: "coruja_limitado", Password: pass, Databases: []string{"loja"}}
+		defer db.ExecContext(ctx, "DROP LOGIN britobackup_limitado")
+		lim := Config{Engine: EngineSQLServer, Mode: ModeLocal, Host: inst, User: "britobackup_limitado", Password: pass, Databases: []string{"loja"}}
 		if _, _, err := ListDatabases(ctx, lim, r); err == nil || !strings.Contains(err.Error(), "sem permissão de backup em: loja") || !strings.Contains(err.Error(), "db_backupoperator") {
 			t.Fatalf("login sem permissão: %v", err)
 		}
@@ -125,12 +125,12 @@ func TestWindowsSQLServer(t *testing.T) {
 }
 
 // TestWindowsClientesNativos: MySQL/MariaDB e PostgreSQL instalados na máquina, pelo modo rede em localhost, com os
-// clientes achados nas pastas de instalação (CORUJA_TEST_MARIA_PASS e CORUJA_TEST_PG_PASS; sem elas, pula).
+// clientes achados nas pastas de instalação (BRITOBACKUP_TEST_MARIA_PASS e BRITOBACKUP_TEST_PG_PASS; sem elas, pula).
 func TestWindowsClientesNativos(t *testing.T) {
 	ctx := context.Background()
 	cases := []struct{ engine, user, env, db string }{
-		{EngineMariaDB, "root", "CORUJA_TEST_MARIA_PASS", "loja_maria"},
-		{EnginePostgres, "postgres", "CORUJA_TEST_PG_PASS", "loja_pg"},
+		{EngineMariaDB, "root", "BRITOBACKUP_TEST_MARIA_PASS", "loja_maria"},
+		{EnginePostgres, "postgres", "BRITOBACKUP_TEST_PG_PASS", "loja_pg"},
 	}
 	for _, c := range cases {
 		pass, ok := os.LookupEnv(c.env)
@@ -170,7 +170,7 @@ func TestWindowsClientesNativos(t *testing.T) {
 			}
 			all, _, _ := ListDatabases(ctx, Config{Engine: c.engine, Mode: ModeNetwork, Host: "localhost", User: c.user, Password: pass}, r)
 			for _, d := range all {
-				if strings.HasPrefix(d, "coruja_teste_") || d == c.db+"_copia" {
+				if strings.HasPrefix(d, "britobackup_teste_") || d == c.db+"_copia" {
 					t.Fatalf("sobrou o banco %s", d)
 				}
 			}

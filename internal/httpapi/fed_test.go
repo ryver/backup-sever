@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/federation/fedtest"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/federation/fedtest"
 )
 
 // browser é um navegador que não segue redirecionamentos (o teste faz o papel do provedor no meio do caminho).
@@ -69,7 +69,7 @@ func TestLoginFederado(t *testing.T) {
 	idp := fedtest.New(t)
 	adm := setupAdmin(e)
 	ctx := context.Background()
-	prov := map[string]any{"name": "Keycloak da empresa", "kind": "keycloak", "enabled": true, "issuer": idp.Issuer(), "client_id": "coruja",
+	prov := map[string]any{"name": "Keycloak da empresa", "kind": "keycloak", "enabled": true, "issuer": idp.Issuer(), "client_id": "britobackup",
 		"client_secret": "segredo", "scopes": "profile email", "groups_claim": "groups", "login": "redirect"}
 
 	// sem o endereço público, não liga (o endereço de retorno sai dele)
@@ -104,10 +104,10 @@ func TestLoginFederado(t *testing.T) {
 	}
 
 	// teste de conexão: com o segredo gravado (campo vazio) e com um segredo errado
-	if m := adm.mustOK("POST", "/api/fed/test", map[string]any{"id": id, "name": "x", "kind": "keycloak", "issuer": idp.Issuer(), "client_id": "coruja"}); m["ok"] != true {
+	if m := adm.mustOK("POST", "/api/fed/test", map[string]any{"id": id, "name": "x", "kind": "keycloak", "issuer": idp.Issuer(), "client_id": "britobackup"}); m["ok"] != true {
 		t.Fatalf("teste: %v", m)
 	}
-	if m := adm.mustOK("POST", "/api/fed/test", map[string]any{"id": id, "name": "x", "kind": "keycloak", "issuer": idp.Issuer(), "client_id": "coruja", "client_secret": "errado"}); m["ok"] != false {
+	if m := adm.mustOK("POST", "/api/fed/test", map[string]any{"id": id, "name": "x", "kind": "keycloak", "issuer": idp.Issuer(), "client_id": "britobackup", "client_secret": "errado"}); m["ok"] != false {
 		t.Fatalf("teste com segredo errado: %v", m)
 	}
 
@@ -155,7 +155,7 @@ func TestLoginFederado(t *testing.T) {
 	}
 	idp.Claims["email_verified"] = true
 
-	// o usuário federado não entra com senha local, nem troca senha ou nome no Coruja
+	// o usuário federado não entra com senha local, nem troca senha ou nome no BritoBackup
 	if code, _ := e.client().do("POST", "/api/login", map[string]string{"username": "maria", "password": ""}); code != 401 {
 		t.Fatalf("login com senha de usuário federado: %d", code)
 	}
@@ -226,7 +226,7 @@ func TestLoginFederado(t *testing.T) {
 	}
 	adm.c.CheckRedirect = nil
 
-	// 2FA do Coruja continua valendo para o usuário federado
+	// 2FA do BritoBackup continua valendo para o usuário federado
 	u, _ := e.api.Store.UserByFedSubject(ctx, int64(id), "u-123")
 	secret, _ := auth.NewTOTPSecret()
 	_ = e.api.Store.SetTOTP(ctx, u.ID, secret, true, "")
@@ -243,7 +243,7 @@ func TestLoginFederado(t *testing.T) {
 	if me := b.mustOK("GET", "/api/me", nil)["user"].(map[string]any); me["username"] != "maria" {
 		t.Fatalf("depois do 2FA: %v", me)
 	}
-	// desativar o 2FA não pede senha (não há senha no Coruja), só o código
+	// desativar o 2FA não pede senha (não há senha no BritoBackup), só o código
 	e.now = e.now.Add(2 * 60e9)
 	c3, _ := auth.TOTPCode(secret, e.now)
 	b.mustOK("POST", "/api/me/2fa/disable", map[string]string{"code": c3})
@@ -272,14 +272,14 @@ func TestLoginFederado(t *testing.T) {
 	}
 }
 
-// Modo senha: a tela de login do Coruja manda usuário e senha ao provedor (sem botão, sem endereço público).
+// Modo senha: a tela de login do BritoBackup manda usuário e senha ao provedor (sem botão, sem endereço público).
 func TestLoginFederadoComSenha(t *testing.T) {
 	e := newEnv(t)
 	idp := fedtest.New(t)
 	idp.Users = map[string]string{"maria@empresa.com": "Senha-da-Maria1"}
 	idp.Claims = map[string]any{"groups": []any{"TI"}, "email": "maria@empresa.com", "upn": "maria@empresa.com"}
 	adm := setupAdmin(e)
-	prov := map[string]any{"name": "Clube", "kind": "adfs", "enabled": true, "issuer": idp.Issuer(), "client_id": "coruja", "client_secret": "segredo",
+	prov := map[string]any{"name": "Clube", "kind": "adfs", "enabled": true, "issuer": idp.Issuer(), "client_id": "britobackup", "client_secret": "segredo",
 		"scopes": "profile email", "username_claim": "upn", "groups_claim": "groups", "login_domain": "@Empresa.com"}
 	// sem endereço público: liga mesmo assim (não há retorno de navegador)
 	p := adm.mustOK("POST", "/api/fed/providers", prov)["provider"].(map[string]any)

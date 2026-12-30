@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v6.31.1
-// source: coruja/v1/agent.proto
+// source: britobackup/v1/agent.proto
 
 package pb
 
@@ -19,10 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AgentService_Enroll_FullMethodName      = "/coruja.v1.AgentService/Enroll"
-	AgentService_Connect_FullMethodName     = "/coruja.v1.AgentService/Connect"
-	AgentService_Download_FullMethodName    = "/coruja.v1.AgentService/Download"
-	AgentService_FetchBackup_FullMethodName = "/coruja.v1.AgentService/FetchBackup"
+	AgentService_Enroll_FullMethodName      = "/britobackup.v1.AgentService/Enroll"
+	AgentService_Connect_FullMethodName     = "/britobackup.v1.AgentService/Connect"
+	AgentService_Download_FullMethodName    = "/britobackup.v1.AgentService/Download"
+	AgentService_FetchBackup_FullMethodName = "/britobackup.v1.AgentService/FetchBackup"
 )
 
 // AgentServiceClient is the client API for AgentService service.
@@ -212,7 +212,7 @@ type AgentService_FetchBackupServer = grpc.ServerStreamingServer[FetchChunk]
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var AgentService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "coruja.v1.AgentService",
+	ServiceName: "britobackup.v1.AgentService",
 	HandlerType: (*AgentServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
@@ -238,5 +238,5 @@ var AgentService_ServiceDesc = grpc.ServiceDesc{
 			ServerStreams: true,
 		},
 	},
-	Metadata: "coruja/v1/agent.proto",
+	Metadata: "britobackup/v1/agent.proto",
 }

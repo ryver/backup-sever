@@ -1,4 +1,4 @@
-// Package cloud define os conectores de nuvem do Coruja Backup. Cada provedor implementa Provider; as credenciais
+// Package cloud define os conectores de nuvem do BritoBackup. Cada provedor implementa Provider; as credenciais
 // ficam só no Server. O arquivo de backup vai do agente direto para a nuvem por uma sessão de upload emitida aqui.
 package cloud
 
@@ -6,7 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/bkname"
 	"io"
 	"net/http"
 	"net/url"

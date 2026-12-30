@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/enroll"
+	"github.com/ryver/BritoBackup/internal/enroll"
 )
 
 type fakeStore struct {
@@ -32,7 +32,7 @@ func TestAgenteLocal(t *testing.T) {
 	fp := strings.Repeat("ab", 32)
 	file := filepath.Join(t.TempDir(), "token")
 	st := &fakeStore{agents: map[string]bool{}, pending: map[string]string{}}
-	c := Config{Address: "corujabackup-agent:23847", Name: "coruja-server", TokenFile: file}
+	c := Config{Address: "britobackup-agent:23847", Name: "britobackup-server", TokenFile: file}
 
 	if ok, err := Ensure(ctx, st, fp, Config{}); ok || err != nil {
 		t.Fatalf("sem endereço deveria ficar desligado: %v %v", ok, err)
@@ -43,7 +43,7 @@ func TestAgenteLocal(t *testing.T) {
 	}
 	b, _ := os.ReadFile(file)
 	tk, err := enroll.Parse(string(b))
-	if err != nil || tk.Fingerprint != fp[:32] || st.pending["coruja-server"] != tk.Hash() || st.addr != c.Address {
+	if err != nil || tk.Fingerprint != fp[:32] || st.pending["britobackup-server"] != tk.Hash() || st.addr != c.Address {
 		t.Fatalf("token entregue: %v %+v %+v", err, tk, st)
 	}
 	if fi, _ := os.Stat(file); fi.Mode().Perm() != 0o640 {
@@ -53,12 +53,12 @@ func TestAgenteLocal(t *testing.T) {
 		t.Fatalf("sobrou temporário: %v", ents)
 	}
 	// nova subida antes de matricular: token trocado (o antigo deixa de valer)
-	old := st.pending["coruja-server"]
-	if ok, _ := Ensure(ctx, st, fp, c); !ok || st.pending["coruja-server"] == old {
+	old := st.pending["britobackup-server"]
+	if ok, _ := Ensure(ctx, st, fp, c); !ok || st.pending["britobackup-server"] == old {
 		t.Fatal("cada subida sem matrícula renova o token")
 	}
 	// matriculado: não gera token e apaga o arquivo
-	st.agents["coruja-server"] = true
+	st.agents["britobackup-server"] = true
 	if ok, err := Ensure(ctx, st, fp, c); ok || err != nil {
 		t.Fatalf("já matriculado: %v %v", ok, err)
 	}

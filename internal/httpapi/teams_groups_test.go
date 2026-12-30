@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/federation"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/federation"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Equipes pelos grupos (0.0.88): cada permissão do AD diz, além do perfil, que equipes a pessoa vê; a cada login, as

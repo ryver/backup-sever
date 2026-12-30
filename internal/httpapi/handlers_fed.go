@@ -19,15 +19,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/federation"
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/federation"
+	"github.com/ryver/BritoBackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 const (
 	fedCallbackPath = "/auth/oidc/callback"
-	fedCookie       = "coruja_oidc"
+	fedCookie       = "britobackup_oidc"
 	fedFlowTTL      = 10 * time.Minute
 	fedResultTTL    = 10 * time.Minute
 	fedMaxFlows     = 5000
@@ -567,7 +567,7 @@ func fedForLogin(provs []federation.Provider, login string) []federation.Provide
 }
 
 // fedPasswordLogin confere usuário e senha nos provedores (na ordem; o primeiro que aceitar vale) e conclui o login
-// como no botão: domínio, permissões, usuário, 2FA do Coruja e sessão. Responde em JSON (é o POST /api/login).
+// como no botão: domínio, permissões, usuário, 2FA do BritoBackup e sessão. Responde em JSON (é o POST /api/login).
 func (s *Server) fedPasswordLogin(w http.ResponseWriter, r *http.Request, provs []federation.Provider, login, password, key string) {
 	ip := s.clientIP(r)
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
@@ -901,7 +901,7 @@ func (s *Server) fedAdmit(r *http.Request, p federation.Provider, id *federation
 	ip := s.clientIP(r)
 	if !fedDomainOK(p, id) {
 		s.Store.Audit(r.Context(), 0, who, "login.denied", "OIDC "+p.Name+": e-mail fora dos domínios permitidos", ip)
-		return nil, 403, "sua conta (" + firstNonEmpty(id.Email, who) + ") não é de um domínio liberado para entrar no Coruja"
+		return nil, 403, "sua conta (" + firstNonEmpty(id.Email, who) + ") não é de um domínio liberado para entrar no BritoBackup"
 	}
 	ms, err := s.Store.ListFedMappings(r.Context(), p.ID)
 	if err != nil {
@@ -909,8 +909,8 @@ func (s *Server) fedAdmit(r *http.Request, p federation.Provider, id *federation
 	}
 	role, matched := fedRole(ms, id)
 	if role == "" {
-		s.Store.Audit(r.Context(), 0, who, "login.denied", "OIDC "+p.Name+": sem permissão no Coruja", ip)
-		return nil, 403, "sua conta (" + who + ") não tem acesso ao Coruja Backup; peça a um administrador"
+		s.Store.Audit(r.Context(), 0, who, "login.denied", "OIDC "+p.Name+": sem permissão no BritoBackup", ip)
+		return nil, 403, "sua conta (" + who + ") não tem acesso ao BritoBackup; peça a um administrador"
 	}
 	username := strings.ToLower(clip(id.Username, 64))
 	if username == "" {
@@ -942,15 +942,15 @@ func (s *Server) fedAdmit(r *http.Request, p federation.Provider, id *federation
 	}
 	u, err := s.Store.UpsertFedUser(r.Context(), p.ID, clip(id.Subject, 255), username, clip(first, 60), clip(last, 60), mail, role)
 	if errors.Is(err, store.ErrDuplicate) {
-		s.Store.Audit(r.Context(), 0, username, "login.denied", "OIDC "+p.Name+": o login já é de outro usuário do Coruja", ip)
-		return nil, 409, "já existe outro usuário \"" + username + "\" no Coruja (local, do AD ou de outro provedor); peça a um administrador"
+		s.Store.Audit(r.Context(), 0, username, "login.denied", "OIDC "+p.Name+": o login já é de outro usuário do BritoBackup", ip)
+		return nil, 409, "já existe outro usuário \"" + username + "\" no BritoBackup (local, do AD ou de outro provedor); peça a um administrador"
 	}
 	if err != nil {
 		return nil, 500, "erro interno; tente de novo"
 	}
 	if u.Disabled {
-		s.Store.Audit(r.Context(), u.ID, u.Username, "login.failed", "OIDC "+p.Name+": usuário desativado no Coruja", ip)
-		return nil, 401, "seu usuário está desativado no Coruja Backup; fale com um administrador"
+		s.Store.Audit(r.Context(), u.ID, u.Username, "login.failed", "OIDC "+p.Name+": usuário desativado no BritoBackup", ip)
+		return nil, 401, "seu usuário está desativado no BritoBackup; fale com um administrador"
 	}
 	// equipes (0.0.88): as das permissões que casaram, como o perfil
 	all, teams := make([]bool, len(matched)), make([][]int64, len(matched))
@@ -971,7 +971,7 @@ func (s *Server) fedLogin(w http.ResponseWriter, r *http.Request, p federation.P
 		return
 	}
 	w.Header().Set("Cache-Control", "no-store")
-	if s.needSecondFactor(r, u) { // o 2FA do Coruja continua valendo para quem o ativou (menos num dispositivo confiável)
+	if s.needSecondFactor(r, u) { // o 2FA do BritoBackup continua valendo para quem o ativou (menos num dispositivo confiável)
 		out, err := s.pending2FA(w, r, u)
 		if err != nil {
 			s.fedFail(w, r, "erro interno; tente de novo")

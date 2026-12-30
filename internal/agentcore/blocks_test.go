@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // conteúdo pouco compressível (para os blocos encherem com poucos arquivos)

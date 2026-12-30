@@ -14,17 +14,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
-// Medição de desempenho com uma massa real (CORUJA_PERF_SRC = pasta com as origens /logs, /midia e /docs). Não roda
+// Medição de desempenho com uma massa real (BRITOBACKUP_PERF_SRC = pasta com as origens /logs, /midia e /docs). Não roda
 // na suíte normal.
 func TestDesempenhoVolume(t *testing.T) {
-	src := os.Getenv("CORUJA_PERF_SRC")
+	src := os.Getenv("BRITOBACKUP_PERF_SRC")
 	if src == "" {
-		t.Skip("CORUJA_PERF_SRC não definido")
+		t.Skip("BRITOBACKUP_PERF_SRC não definido")
 	}
-	bk := os.Getenv("CORUJA_PERF_OUT")
+	bk := os.Getenv("BRITOBACKUP_PERF_OUT")
 	if bk == "" {
 		bk = t.TempDir()
 	}
@@ -42,8 +42,8 @@ func TestDesempenhoVolume(t *testing.T) {
 			}
 			runtime.ReadMemStats(&m)
 			if m.HeapInuse > peak.Load() {
-				// CORUJA_PERF_HEAP: grava o perfil de memória a cada novo pico (10% acima do anterior)
-				if hp := os.Getenv("CORUJA_PERF_HEAP"); hp != "" && float64(m.HeapInuse) > 1.1*float64(peak.Load()) {
+				// BRITOBACKUP_PERF_HEAP: grava o perfil de memória a cada novo pico (10% acima do anterior)
+				if hp := os.Getenv("BRITOBACKUP_PERF_HEAP"); hp != "" && float64(m.HeapInuse) > 1.1*float64(peak.Load()) {
 					if f, err := os.Create(hp); err == nil {
 						_ = pprof.Lookup("heap").WriteTo(f, 0)
 						f.Close()
@@ -119,7 +119,7 @@ func cpuTimes() (float64, float64) {
 }
 
 func perfPaths() []string {
-	if p := os.Getenv("CORUJA_PERF_PATHS"); p != "" {
+	if p := os.Getenv("BRITOBACKUP_PERF_PATHS"); p != "" {
 		return strings.Split(p, ",")
 	}
 	return []string{"/logs", "/midia", "/docs"}

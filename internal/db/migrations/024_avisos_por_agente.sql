@@ -1,4 +1,4 @@
--- Coruja Backup · migração 024: destinatários por agente.
+-- BritoBackup · migração 024: destinatários por agente.
 -- As listas de destinatários de um agente recebem, além das da estratégia (ou do job), os avisos a cada job dos jobs
 -- desse agente e o aviso de agente offline dele. Excluir o agente ou a lista apaga a ligação.
 CREATE TABLE agent_notify (

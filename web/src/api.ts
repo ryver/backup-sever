@@ -12,7 +12,7 @@ export const flags = { needs2FA: false }
 export async function api<T = any>(method: string, path: string, body?: unknown): Promise<T> {
   const res = await fetch(path, {
     method,
-    headers: { 'Content-Type': 'application/json', 'X-Coruja-CSRF': '1' },
+    headers: { 'Content-Type': 'application/json', 'X-BritoBackup-CSRF': '1' },
     body: body === undefined ? undefined : JSON.stringify(body),
     credentials: 'same-origin',
   })

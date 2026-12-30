@@ -5,9 +5,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/sched"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/sched"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 const (

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/notify"
 )
 
 // fakeMsg captura os e-mails e mensagens do Telegram mandados na hora.
@@ -35,7 +35,7 @@ func (f *fakeMsg) TelegramMe(_ context.Context, token string) (string, error) {
 	if token == "123456:TOKEN-RECUSADO-XXXXXXXXXXX" {
 		return "", errors.New("o Telegram recusou o token do bot (confira com o @BotFather)")
 	}
-	return "coruja_bot", nil
+	return "britobackup_bot", nil
 }
 func (f *fakeMsg) TelegramSend(_ context.Context, _, chat, _ string) error {
 	if f.tgErr != nil {
@@ -46,7 +46,7 @@ func (f *fakeMsg) TelegramSend(_ context.Context, _, chat, _ string) error {
 }
 
 var smtpOK = map[string]any{"host": "smtp.exemplo.com", "port": 587, "security": "starttls", "auth": "login", "user": "backup@exemplo.com", "password": "senha-smtp-secreta",
-	"from": "backup@exemplo.com", "from_name": "Coruja Backup", "reply_to": "ti@exemplo.com"}
+	"from": "backup@exemplo.com", "from_name": "BritoBackup", "reply_to": "ti@exemplo.com"}
 
 func TestRemetentesECanais(t *testing.T) {
 	e := newEnv(t)
@@ -132,7 +132,7 @@ func TestRemetentesECanais(t *testing.T) {
 		t.Fatalf("token mantido: %+v", bot)
 	}
 	// teste do bot: confere o token e manda a um chat
-	if r := adm.mustOK("POST", "/api/notify/senders/telegram/test", map[string]any{"chat_id": "87646403"}); r["ok"] != true || r["bot"] != "coruja_bot" || len(fm.tg) != 1 {
+	if r := adm.mustOK("POST", "/api/notify/senders/telegram/test", map[string]any{"chat_id": "87646403"}); r["ok"] != true || r["bot"] != "britobackup_bot" || len(fm.tg) != 1 {
 		t.Fatalf("teste do bot: %v %v", r, fm.tg)
 	}
 	if code, _ := adm.do("POST", "/api/notify/senders/telegram/test", map[string]any{"chat_id": "abc def"}); code != 400 {

@@ -2,7 +2,7 @@
 // provedor OIDC): descoberta, fluxo de código de autorização com PKCE, troca do código e conferência do ID token
 // (assinatura pelas chaves públicas do provedor, emissor, público, validade e nonce). Só biblioteca padrão.
 //
-// Dois jeitos de entrar: pela própria tela de login do Coruja (o usuário e a senha digitados vão ao endpoint de token do
+// Dois jeitos de entrar: pela própria tela de login do BritoBackup (o usuário e a senha digitados vão ao endpoint de token do
 // provedor, o "password grant", e o provedor confere) ou pelo site do provedor (botão; permite MFA do provedor e é o
 // único jeito com o Google).
 package federation
@@ -46,7 +46,7 @@ type Provider struct {
 	GroupsClaim   string   `json:"groups_claim"`
 	// Domains limita quem pode entrar aos e-mails desses domínios (vazio = qualquer um com permissão).
 	Domains []string `json:"domains"`
-	// Login: "password" = a tela de login do Coruja manda usuário e senha ao provedor; "redirect" = botão que leva ao
+	// Login: "password" = a tela de login do BritoBackup manda usuário e senha ao provedor; "redirect" = botão que leva ao
 	// site do provedor. Vazio (configurações antigas) = "password", menos no Google (só "redirect").
 	Login string `json:"login,omitempty"`
 	// LoginDomain completa o login digitado sem domínio (henrique → henrique@empresa.com.br), como o AD FS espera.
@@ -58,7 +58,7 @@ const (
 	LoginRedirect = "redirect"
 )
 
-// PasswordMode diz se o provedor confere usuário e senha digitados na tela de login do Coruja.
+// PasswordMode diz se o provedor confere usuário e senha digitados na tela de login do BritoBackup.
 func (p Provider) PasswordMode() bool { return p.Kind != KindGoogle && p.Login != LoginRedirect }
 
 // Endpoints vêm da descoberta (/.well-known/openid-configuration).
@@ -220,7 +220,7 @@ func netMsg(err error) string {
 	case strings.Contains(m, "Client.Timeout") || strings.Contains(m, "deadline") || strings.Contains(m, "i/o timeout"):
 		return "o servidor não respondeu a tempo (firewall ou endereço errado)"
 	case strings.Contains(m, "x509") || strings.Contains(m, "certificate"):
-		return "o certificado HTTPS do servidor não é confiável para o Coruja: " + m
+		return "o certificado HTTPS do servidor não é confiável para o BritoBackup: " + m
 	}
 	return m
 }
@@ -656,7 +656,7 @@ func (c *Client) Test(ctx context.Context, p Provider, redirect string) ([]TestS
 		return append(steps, TestStep{"Chaves de assinatura", false, msgOf(err)}), false
 	}
 	steps = append(steps, TestStep{"Chaves de assinatura", true, fmt.Sprintf("%d chave(s) válida(s)", len(keys))})
-	t, status, err := c.postToken(ctx, e, p, url.Values{"grant_type": {"authorization_code"}, "code": {"coruja-teste-codigo-invalido"}, "redirect_uri": {redirect}, "code_verifier": {strings.Repeat("a", 43)}})
+	t, status, err := c.postToken(ctx, e, p, url.Values{"grant_type": {"authorization_code"}, "code": {"britobackup-teste-codigo-invalido"}, "redirect_uri": {redirect}, "code_verifier": {strings.Repeat("a", 43)}})
 	switch {
 	case err != nil:
 		return append(steps, TestStep{"Credenciais do cliente", false, msgOf(err)}), false

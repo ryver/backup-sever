@@ -159,8 +159,8 @@ func CleanupShadows(dir string, log *slog.Logger) {
 // as apaga. Sem nenhuma cópia, devolve a máquina ("/"), e o backup lê direto do disco.
 func (c *Core) sourceBase(ctx context.Context, paths []string, h Hooks) (string, func()) {
 	base := c.cfg.HostRoot
-	if os.Getenv("CORUJA_VSS") == "0" { // desligada no arquivo de configuração
-		h.log("info", "cópia de sombra (VSS) desligada (CORUJA_VSS=0): os arquivos são lidos direto do disco, e os que estiverem em uso ficam de fora")
+	if os.Getenv("BRITOBACKUP_VSS") == "0" { // desligada no arquivo de configuração
+		h.log("info", "cópia de sombra (VSS) desligada (BRITOBACKUP_VSS=0): os arquivos são lidos direto do disco, e os que estiverem em uso ficam de fora")
 		return base, func() {}
 	}
 	seen := map[string]bool{}

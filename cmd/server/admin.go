@@ -9,18 +9,18 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/adminops"
-	"github.com/AprendendoLinux/corujabackup/internal/config"
-	"github.com/AprendendoLinux/corujabackup/internal/db"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/adminops"
+	"github.com/ryver/BritoBackup/internal/config"
+	"github.com/ryver/BritoBackup/internal/db"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 const adminHelp = `Uso:
-  coruja-server admin reset-password -user NOME [-disable-2fa]   define nova senha (e opcionalmente desativa o 2FA)
-  coruja-server admin create-admin   -user NOME                  cria um administrador
+  britobackup-server admin reset-password -user NOME [-disable-2fa]   define nova senha (e opcionalmente desativa o 2FA)
+  britobackup-server admin create-admin   -user NOME                  cria um administrador
 
-A nova senha é lida da variável CORUJA_NEW_PASSWORD ou, se ela não existir, da entrada padrão (uma linha).
-Exemplo (dentro do contêiner):  docker exec -it corujabackup-server coruja-server admin reset-password -user henrique -disable-2fa
+A nova senha é lida da variável BRITOBACKUP_NEW_PASSWORD ou, se ela não existir, da entrada padrão (uma linha).
+Exemplo (dentro do contêiner):  docker exec -it britobackup-server britobackup-server admin reset-password -user henrique -disable-2fa
 `
 
 func adminCmd(args []string) int {
@@ -40,7 +40,7 @@ func adminCmd(args []string) int {
 		fmt.Fprintln(os.Stderr, "configuração inválida:", err)
 		return 2
 	}
-	pass := os.Getenv("CORUJA_NEW_PASSWORD")
+	pass := os.Getenv("BRITOBACKUP_NEW_PASSWORD")
 	if pass == "" {
 		fmt.Fprint(os.Stderr, "Nova senha (mínimo 10 caracteres): ")
 		line, _ := bufio.NewReader(os.Stdin).ReadString('\n')

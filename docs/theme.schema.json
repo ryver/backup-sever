@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/AprendendoLinux/corujabackup/blob/main/docs/theme.schema.json",
-  "title": "Coruja Backup · theme.json (schema 1)",
+  "$id": "https://github.com/ryver/BritoBackup/blob/main/docs/theme.schema.json",
+  "title": "BritoBackup · theme.json (schema 1)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -19,7 +19,7 @@
       "pattern": "^[a-z0-9][a-z0-9-]{1,29}$",
       "not": {
         "enum": [
-          "coruja",
+          "britobackup",
           "noturno",
           "floresta",
           "floresta-escuro"
@@ -108,7 +108,7 @@
           "$ref": "#/$defs/color"
         }
       },
-      "description": "Modo escuro, com as mesmas 10 cores. Opcional: sem ele, o Coruja Backup gera um modo escuro a partir de \"colors\"."
+      "description": "Modo escuro, com as mesmas 10 cores. Opcional: sem ele, o BritoBackup gera um modo escuro a partir de \"colors\"."
     }
   },
   "$defs": {

@@ -1,4 +1,4 @@
-// Package testutil prepara um banco MySQL limpo para os testes de integração (CORUJA_TEST_DSN).
+// Package testutil prepara um banco MySQL limpo para os testes de integração (BRITOBACKUP_TEST_DSN).
 // Rode com `go test -p 1 ./...`: os pacotes compartilham o mesmo banco de testes.
 package testutil
 
@@ -9,14 +9,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/db"
+	"github.com/ryver/BritoBackup/internal/db"
 )
 
 func DB(t *testing.T) *sql.DB {
 	t.Helper()
-	dsn := os.Getenv("CORUJA_TEST_DSN")
+	dsn := os.Getenv("BRITOBACKUP_TEST_DSN")
 	if dsn == "" {
-		t.Skip("CORUJA_TEST_DSN não definido (teste de integração)")
+		t.Skip("BRITOBACKUP_TEST_DSN não definido (teste de integração)")
 	}
 	ctx := context.Background()
 	d, err := db.Open(ctx, dsn, 30*time.Second)

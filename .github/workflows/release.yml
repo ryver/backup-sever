@@ -1,7 +1,7 @@
 name: Release
 # Ao criar uma tag vX.Y.Z: publica as imagens multi-arquitetura no GitHub Packages (com SBOM e proveniência) e anexa
 # os binários (linux amd64/arm64), os pacotes .deb/.rpm do agente, o instalador do agente para Windows
-# (coruja-agent-setup.exe, nome fixo: …/releases/latest/download/coruja-agent-setup.exe) e as somas de verificação à release.
+# (britobackup-agent-setup.exe, nome fixo: …/releases/latest/download/britobackup-agent-setup.exe) e as somas de verificação à release.
 on:
   push:
     tags: ["v*"]
@@ -41,8 +41,8 @@ jobs:
             google_client_secret=${{ secrets.GOOGLE_CLIENT_SECRET }}
             google_web_client_secret=${{ secrets.GOOGLE_WEB_CLIENT_SECRET }}
           tags: |
-            ghcr.io/${{ steps.v.outputs.owner }}/corujabackup-server:${{ steps.v.outputs.version }}
-            ghcr.io/${{ steps.v.outputs.owner }}/corujabackup-server:latest
+            ghcr.io/${{ steps.v.outputs.owner }}/britobackup-server:${{ steps.v.outputs.version }}
+            ghcr.io/${{ steps.v.outputs.owner }}/britobackup-server:latest
       - name: Agente
         uses: docker/build-push-action@v6
         with:
@@ -54,8 +54,8 @@ jobs:
           sbom: true
           build-args: VERSION=${{ steps.v.outputs.version }}
           tags: |
-            ghcr.io/${{ steps.v.outputs.owner }}/corujabackup-agent:${{ steps.v.outputs.version }}
-            ghcr.io/${{ steps.v.outputs.owner }}/corujabackup-agent:latest
+            ghcr.io/${{ steps.v.outputs.owner }}/britobackup-agent:${{ steps.v.outputs.version }}
+            ghcr.io/${{ steps.v.outputs.owner }}/britobackup-agent:latest
   windows:
     runs-on: windows-latest
     steps:
@@ -66,13 +66,13 @@ jobs:
         shell: pwsh
         run: |
           ./packaging/windows/build.ps1 -Version ("$env:GITHUB_REF_NAME" -replace '^v','')
-          Copy-Item dist\windows\coruja-agent.exe dist\coruja-agent-windows-amd64.exe
+          Copy-Item dist\windows\britobackup-agent.exe dist\britobackup-agent-windows-amd64.exe
       - uses: actions/upload-artifact@v4
         with:
           name: windows
           path: |
-            dist/coruja-agent-setup.exe
-            dist/coruja-agent-windows-amd64.exe
+            dist/britobackup-agent-setup.exe
+            dist/britobackup-agent-windows-amd64.exe
   binaries:
     needs: windows
     runs-on: ubuntu-latest
@@ -93,37 +93,37 @@ jobs:
           mkdir -p dist
           for arch in amd64 arm64; do
             for bin in server agent; do
-              LDF="-s -w -X github.com/AprendendoLinux/corujabackup/internal/version.Version=${VERSION}"
-              if [ "$bin" = server ] && [ -n "$GOOGLE_CLIENT_SECRET" ]; then LDF="$LDF -X github.com/AprendendoLinux/corujabackup/internal/cloud.DefaultGoogleClientSecret=${GOOGLE_CLIENT_SECRET}"; fi
-              if [ "$bin" = server ] && [ -n "$GOOGLE_WEB_CLIENT_SECRET" ]; then LDF="$LDF -X github.com/AprendendoLinux/corujabackup/internal/cloud.DefaultGoogleWebClientSecret=${GOOGLE_WEB_CLIENT_SECRET}"; fi
+              LDF="-s -w -X github.com/ryver/BritoBackup/internal/version.Version=${VERSION}"
+              if [ "$bin" = server ] && [ -n "$GOOGLE_CLIENT_SECRET" ]; then LDF="$LDF -X github.com/ryver/BritoBackup/internal/cloud.DefaultGoogleClientSecret=${GOOGLE_CLIENT_SECRET}"; fi
+              if [ "$bin" = server ] && [ -n "$GOOGLE_WEB_CLIENT_SECRET" ]; then LDF="$LDF -X github.com/ryver/BritoBackup/internal/cloud.DefaultGoogleWebClientSecret=${GOOGLE_WEB_CLIENT_SECRET}"; fi
               CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath \
                 -ldflags "$LDF" \
-                -o "dist/coruja-${bin}-linux-${arch}" "./cmd/${bin}"
+                -o "dist/britobackup-${bin}-linux-${arch}" "./cmd/${bin}"
             done
           done
       - name: Pacotes .deb e .rpm do agente (para máquinas sem Docker)
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           for arch in amd64 arm64; do
-            mkdir -p dist/pkg && cp "dist/coruja-agent-linux-$arch" dist/pkg/coruja-agent
+            mkdir -p dist/pkg && cp "dist/britobackup-agent-linux-$arch" dist/pkg/britobackup-agent
             for fmt in deb rpm; do
               docker run --rm -v "$PWD":/src -w /src -u "$(id -u):$(id -g)" -e VERSION="$VERSION" -e ARCH="$arch" \
                 goreleaser/nfpm:v2.49.0 package -f packaging/agent/nfpm.yaml -p "$fmt" -t dist/
             done
           done
           rm -rf dist/pkg
-          # cópias com nome fixo: link estável para a release mais nova (…/releases/latest/download/coruja-agent_amd64.deb),
+          # cópias com nome fixo: link estável para a release mais nova (…/releases/latest/download/britobackup-agent_amd64.deb),
           # usado pelo assistente de instalação do painel
-          for arch in amd64 arm64; do cp dist/coruja-agent_*_${arch}.deb "dist/coruja-agent_${arch}.deb"; done
-          for arch in x86_64 aarch64; do cp dist/coruja-agent-*.${arch}.rpm "dist/coruja-agent.${arch}.rpm"; done
+          for arch in amd64 arm64; do cp dist/britobackup-agent_*_${arch}.deb "dist/britobackup-agent_${arch}.deb"; done
+          for arch in x86_64 aarch64; do cp dist/britobackup-agent-*.${arch}.rpm "dist/britobackup-agent.${arch}.rpm"; done
       - uses: actions/download-artifact@v4
         with: { name: windows, path: dist }
       - name: Somas de verificação
-        run: cd dist && sha256sum coruja-* > SHA256SUMS
+        run: cd dist && sha256sum britobackup-* > SHA256SUMS
       - name: Anexar à release (cria a release se ainda não existir)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
-            gh release create "$GITHUB_REF_NAME" --title "Coruja Backup ${GITHUB_REF_NAME#v}" --notes "Veja o CHANGELOG.md do repositório."
+            gh release create "$GITHUB_REF_NAME" --title "BritoBackup ${GITHUB_REF_NAME#v}" --notes "Veja o CHANGELOG.md do repositório."
           gh release upload "$GITHUB_REF_NAME" dist/* --clobber

@@ -10,19 +10,19 @@ import (
 
 // Teste contra um AD de verdade (ex.: Samba AD DC em contêiner). Só roda com as variáveis:
 //
-//	CORUJA_TEST_AD_HOST  endereço do controlador de domínio
-//	CORUJA_TEST_AD_PASS  senha da conta de consulta (svc-coruja) e dos usuários de teste
+//	BRITOBACKUP_TEST_AD_HOST  endereço do controlador de domínio
+//	BRITOBACKUP_TEST_AD_PASS  senha da conta de consulta (svc-britobackup) e dos usuários de teste
 //
-// O diretório esperado: domínio empresa.local; OUs Empresa/{TI,Financeiro,Grupos}; usuários svc-coruja, ana.souza (TI),
+// O diretório esperado: domínio empresa.local; OUs Empresa/{TI,Financeiro,Grupos}; usuários svc-britobackup, ana.souza (TI),
 // bruno.lima, carla.dias (desativada), davi.rocha (troca de senha obrigatória); grupos TI ⊂ "Backup Operadores" e
 // "Backup Leitura" (bruno, carla).
 func TestADReal(t *testing.T) {
-	host, pass := os.Getenv("CORUJA_TEST_AD_HOST"), os.Getenv("CORUJA_TEST_AD_PASS")
+	host, pass := os.Getenv("BRITOBACKUP_TEST_AD_HOST"), os.Getenv("BRITOBACKUP_TEST_AD_PASS")
 	if host == "" || pass == "" {
-		t.Skip("sem AD de teste (CORUJA_TEST_AD_HOST/CORUJA_TEST_AD_PASS)")
+		t.Skip("sem AD de teste (BRITOBACKUP_TEST_AD_HOST/BRITOBACKUP_TEST_AD_PASS)")
 	}
 	ctx := context.Background()
-	base := Config{Host: host, Domain: "empresa.local", BindUser: "svc-coruja", BindPassword: pass, Security: SecLDAPS, SkipVerify: true}
+	base := Config{Host: host, Domain: "empresa.local", BindUser: "svc-britobackup", BindPassword: pass, Security: SecLDAPS, SkipVerify: true}
 	cfg, err := base.Normalize()
 	if err != nil {
 		t.Fatal(err)

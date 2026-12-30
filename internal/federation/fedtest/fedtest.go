@@ -50,7 +50,7 @@ type code struct{ challenge, nonce, redirect string }
 func New(t testing.TB) *IdP {
 	k, _ := rsa.GenerateKey(rand.Reader, 2048)
 	ek, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	f := &IdP{RSA: k, EC: ek, Kid: "k1", Alg: "RS256", ClientID: "coruja", Secret: "segredo", codes: map[string]code{}}
+	f := &IdP{RSA: k, EC: ek, Kid: "k1", Alg: "RS256", ClientID: "britobackup", Secret: "segredo", codes: map[string]code{}}
 	mux := http.NewServeMux()
 	f.Srv = httptest.NewServer(mux)
 	t.Cleanup(f.Srv.Close)

@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
-	"github.com/AprendendoLinux/corujabackup/internal/report"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/report"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Messenger manda e-mail e mensagens do Telegram na hora (testes e códigos do 2FA). nil = os de verdade.

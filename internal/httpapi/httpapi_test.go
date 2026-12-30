@@ -14,19 +14,19 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/adminops"
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloudmgr"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/ratelimit"
-	"github.com/AprendendoLinux/corujabackup/internal/report"
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/testutil"
+	"github.com/ryver/BritoBackup/internal/adminops"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloudmgr"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/ratelimit"
+	"github.com/ryver/BritoBackup/internal/report"
+	"github.com/ryver/BritoBackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/testutil"
 )
 
 type fakePing struct{ err error }
@@ -148,7 +148,7 @@ func TestCSRFeOrigem(t *testing.T) {
 		t.Fatalf("POST sem cabeçalho CSRF deveria dar 403, deu %d", rec.Code)
 	}
 	req := httptest.NewRequest("POST", "/api/login", strings.NewReader(`{}`))
-	req.Header.Set("X-Coruja-CSRF", "1")
+	req.Header.Set("X-BritoBackup-CSRF", "1")
 	req.Header.Set("Origin", "https://evil.example")
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
@@ -199,7 +199,7 @@ func (c *client) do(method, path string, body any) (int, map[string]any) {
 		rd = bytes.NewReader(nil)
 	}
 	req, _ := http.NewRequest(method, c.e.srv.URL+path, rd)
-	req.Header.Set("X-Coruja-CSRF", "1")
+	req.Header.Set("X-BritoBackup-CSRF", "1")
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := c.c.Do(req)
 	if err != nil {
@@ -880,7 +880,7 @@ func TestNuvemPermissoesSegredosEJobs(t *testing.T) {
 	id := int(adm.mustOK("POST", "/api/jobs", with(map[string]any{"cloud_account_id": cid, "cloud_keep": 3, "cloud_keep_days": 30, "keep": 0}))["id"].(float64))
 	jobs := adm.mustOK("GET", "/api/jobs", nil)["jobs"].([]any)
 	j := jobs[0].(map[string]any)
-	if j["cloud_folder"] != "Coruja Backup/srv-n/nuvem-job" || j["keep"] != float64(0) || j["cloud_keep"] != float64(3) || j["cloud_account_id"] != float64(cid) {
+	if j["cloud_folder"] != "BritoBackup/srv-n/nuvem-job" || j["keep"] != float64(0) || j["cloud_keep"] != float64(3) || j["cloud_account_id"] != float64(cid) {
 		t.Fatalf("job com nuvem: %v", j)
 	}
 	if code, _ := adm.do("DELETE", "/api/clouds/"+itoa(int(cid)), nil); code != 409 {
@@ -1042,7 +1042,7 @@ func TestSeletorDePastasEEnderecoDosAgentes(t *testing.T) {
 
 	// nuvem: o Server lista e só devolve nomes utilizáveis, ordenados
 	e.api.Clouds = &fakeClouds{}
-	r = adm.mustOK("GET", "/api/clouds/1/folders?path=Coruja%20Backup", nil)
+	r = adm.mustOK("GET", "/api/clouds/1/folders?path=BritoBackup%20Backup", nil)
 	if got := fmt.Sprint(r["folders"]); got != "[Alfa zeta]" {
 		t.Fatalf("%s", got)
 	}
@@ -1076,7 +1076,7 @@ func TestSeletorDePastasEEnderecoDosAgentes(t *testing.T) {
 func (c *client) raw(method, path string, body []byte, ctype string) (int, []byte, http.Header) {
 	c.e.t.Helper()
 	req, _ := http.NewRequest(method, c.e.srv.URL+path, bytes.NewReader(body))
-	req.Header.Set("X-Coruja-CSRF", "1")
+	req.Header.Set("X-BritoBackup-CSRF", "1")
 	if ctype != "" {
 		req.Header.Set("Content-Type", ctype)
 	}
@@ -1093,7 +1093,7 @@ func TestIdentidadeVisualTemasELogo(t *testing.T) {
 	e := newEnv(t)
 	adm := setupAdmin(e)
 	pub := e.client()
-	if _, m := pub.do("GET", "/api/branding", nil); m["name"] != "Coruja Backup" || m["has_logo"] != false {
+	if _, m := pub.do("GET", "/api/branding", nil); m["name"] != "BritoBackup" || m["has_logo"] != false {
 		t.Fatalf("padrão: %v", m)
 	}
 	cores := map[string]string{"bg": "#101010", "surface": "#1a1a1a", "text": "#eeeeee", "muted": "#999999", "border": "#333333", "primary": "#0ea5e9", "primary_contrast": "#001018", "accent": "#f59e0b", "ok": "#22c55e", "danger": "#ef4444"}
@@ -1113,16 +1113,16 @@ func TestIdentidadeVisualTemasELogo(t *testing.T) {
 	}
 	// temas só entram por pacote: qualquer tema que o cliente tente criar é recusado
 	for name, c := range map[string]int{
-		"tema criado na tela":  save([]any{tema("acme", nil)}, "coruja"),
-		"id de tema embutido":  save([]any{tema("coruja", nil)}, "coruja"),
-		"id inválido":          save([]any{tema("A cme!", nil)}, "coruja"),
+		"tema criado na tela":  save([]any{tema("acme", nil)}, "britobackup"),
+		"id de tema embutido":  save([]any{tema("britobackup", nil)}, "britobackup"),
+		"id inválido":          save([]any{tema("A cme!", nil)}, "britobackup"),
 		"tema padrão inexiste": save([]any{}, "outro"),
 	} {
 		if c != 400 {
 			t.Errorf("%s: esperava 400, veio %d", name, c)
 		}
 	}
-	if code, _ := adm.do("PUT", "/api/branding", map[string]any{"name": "", "theme": "coruja", "themes": []any{}}); code != 400 {
+	if code, _ := adm.do("PUT", "/api/branding", map[string]any{"name": "", "theme": "britobackup", "themes": []any{}}); code != 400 {
 		t.Fatalf("nome vazio: %d", code)
 	}
 	if save([]any{}, "floresta") != 200 {
@@ -1136,7 +1136,7 @@ func TestIdentidadeVisualTemasELogo(t *testing.T) {
 	adm.mustOK("POST", "/api/users", map[string]string{"username": "operador2", "password": pw, "role": "operator"})
 	op := e.client()
 	op.mustOK("POST", "/api/login", map[string]string{"username": "operador2", "password": pw})
-	if code, _ := op.do("PUT", "/api/branding", map[string]any{"name": "x", "theme": "coruja", "themes": []any{}}); code != 403 {
+	if code, _ := op.do("PUT", "/api/branding", map[string]any{"name": "x", "theme": "britobackup", "themes": []any{}}); code != 403 {
 		t.Fatalf("operador não altera a identidade: %d", code)
 	}
 	png := append([]byte("\x89PNG\r\n\x1a\n"), bytes.Repeat([]byte{0}, 64)...)
@@ -1238,7 +1238,7 @@ func TestRestauracaoDownloadReenvioEExtracao(t *testing.T) {
 	st := e.api.Store
 	// execução 1: concluída e na nuvem; execução 2: o envio falhou
 	st.ApplyReport(ctx, store.Report{UID: "ok1", JobID: int64(jid), AgentID: a.ID, Final: true, Status: "ok", StartedAt: now, FinishedAt: now, OutputName: "j-rs-20261126-001000.tar.gz",
-		CloudStatus: "ok", CloudPath: "Coruja Backup/srv-rs/j-rs/j-rs-20261126-001000.tar.gz", CloudVerifiedBy: "quickxor", CloudHash: "x"})
+		CloudStatus: "ok", CloudPath: "BritoBackup/srv-rs/j-rs/j-rs-20261126-001000.tar.gz", CloudVerifiedBy: "quickxor", CloudHash: "x"})
 	st.ApplyReport(ctx, store.Report{UID: "falhou2", JobID: int64(jid), AgentID: a.ID, Final: true, Status: "failed", StartedAt: now, FinishedAt: now, OutputName: "j-rs-20261126-001100.tar.gz",
 		CloudStatus: "failed", Error: "o backup local foi concluído e conferido, mas o envio para a nuvem falhou: x"})
 	r1, _ := st.RunByUID(ctx, "ok1")
@@ -1599,8 +1599,8 @@ func TestMetricasPrometheusComToken(t *testing.T) {
 	}
 	b, _ := io.ReadAll(resp.Body)
 	body := string(b)
-	for _, want := range []string{`coruja_info{version=`, `coruja_agents{state="offline"} 1`, `coruja_job_last_run_ok{job="Job (a&b)",agent="srv-m",status="ok"} 1`,
-		`coruja_job_last_run_bytes{job="Job (a&b)",agent="srv-m"} 1234`, `coruja_cloud_quota_bytes{account="Nuvem M",kind="used"} 250`, `coruja_cloud_up{account="Nuvem M",type="onedrive"} 1`, `coruja_runs_24h{status="ok"} 1`} {
+	for _, want := range []string{`britobackup_info{version=`, `britobackup_agents{state="offline"} 1`, `britobackup_job_last_run_ok{job="Job (a&b)",agent="srv-m",status="ok"} 1`,
+		`britobackup_job_last_run_bytes{job="Job (a&b)",agent="srv-m"} 1234`, `britobackup_cloud_quota_bytes{account="Nuvem M",kind="used"} 250`, `britobackup_cloud_up{account="Nuvem M",type="onedrive"} 1`, `britobackup_runs_24h{status="ok"} 1`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("métricas sem %q", want)
 		}
@@ -1891,7 +1891,7 @@ func TestJobMikrotik(t *testing.T) {
 	e := newEnv(t)
 	adm := setupAdmin(e)
 	ag := newAgent(t, e, "srv-mt")
-	rt := map[string]any{"host": "10.0.0.1", "user": "coruja", "password": "s3nha", "export": true, "binary": true, "backup_password": "senha-backup-1", "host_key": "SHA256:abc"}
+	rt := map[string]any{"host": "10.0.0.1", "user": "britobackup", "password": "s3nha", "export": true, "binary": true, "backup_password": "senha-backup-1", "host_key": "SHA256:abc"}
 	job := func(name string, m map[string]any) map[string]any {
 		return map[string]any{"name": name, "agent_id": ag.ID, "kind": "mikrotik", "mikrotik": m}
 	}
@@ -1919,7 +1919,7 @@ func TestJobMikrotik(t *testing.T) {
 		t.Fatalf("a visão não pode expor senhas: %v", mt)
 	}
 	// editar sem reenviar as senhas mantém as salvas
-	edit := map[string]any{"host": "10.0.0.1", "user": "coruja", "export": true, "export_sensitive": true, "binary": true, "host_key": "SHA256:abc"}
+	edit := map[string]any{"host": "10.0.0.1", "user": "britobackup", "export": true, "export_sensitive": true, "binary": true, "host_key": "SHA256:abc"}
 	adm.mustOK("PATCH", "/api/jobs/"+itoa(int(id)), map[string]any{"mikrotik": edit})
 	j, _ := e.api.Store.GetJob(context.Background(), id)
 	c, err := j.OpenMikrotik(e.api.Box)

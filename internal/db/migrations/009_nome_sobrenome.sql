@@ -1,4 +1,4 @@
--- Coruja Backup · migração 009: nome e sobrenome de cada usuário.
+-- BritoBackup · migração 009: nome e sobrenome de cada usuário.
 -- display_name continua existindo (e-mails, auditoria), sempre igual a "nome sobrenome".
 ALTER TABLE users
   ADD COLUMN first_name VARCHAR(60) NOT NULL DEFAULT '',

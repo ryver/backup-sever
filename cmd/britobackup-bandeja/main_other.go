@@ -1,6 +1,6 @@
 //go:build !windows
 
-// Command coruja-bandeja é o ícone do agente na bandeja do Windows (perto do relógio). Só existe no Windows.
+// Command britobackup-bandeja é o ícone do agente na bandeja do Windows (perto do relógio). Só existe no Windows.
 package main
 
 import "fmt"

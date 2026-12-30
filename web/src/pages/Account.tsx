@@ -20,7 +20,7 @@ export default function Account({ me, recoveryLeft, reload }: { me: User; recove
           <h2 className="mb-1 font-semibold">Seus dados e senha</h2>
           {me.source === 'ad'
             ? <p className="text-sm text-muted">Você entra pelo Active Directory com <b className="font-mono">{me.username}</b>. Nome, e-mail, perfil e senha vêm do AD e são atualizados a cada login: para trocar a senha, use o Windows (Ctrl+Alt+Del) ou fale com o suporte de TI.</p>
-            : <p className="text-sm text-muted">Você entra pelo login da empresa (OAuth / OpenID Connect) como <b className="font-mono">{me.username}</b>. Nome, e-mail e perfil vêm do provedor (o nome e o e-mail que ele não mandar vêm do AD, se a conexão estiver configurada) e são atualizados a cada login; a senha é a do provedor, nunca do Coruja.</p>}
+            : <p className="text-sm text-muted">Você entra pelo login da empresa (OAuth / OpenID Connect) como <b className="font-mono">{me.username}</b>. Nome, e-mail e perfil vêm do provedor (o nome e o e-mail que ele não mandar vêm do AD, se a conexão estiver configurada) e são atualizados a cada login; a senha é a do provedor, nunca do BritoBackup.</p>}
           {me.email && <p className="mt-2 text-sm">E-mail: <b>{me.email}</b></p>}
         </Card>
       ) : (<>
@@ -46,7 +46,7 @@ function Photo({ me, reload }: { me: User; reload: () => void }) {
     if (!f) return
     setErr(''); setBusy(true)
     try {
-      const res = await fetch('/api/me/avatar', { method: 'POST', headers: { 'X-Coruja-CSRF': '1', 'Content-Type': f.type || 'application/octet-stream' }, body: f })
+      const res = await fetch('/api/me/avatar', { method: 'POST', headers: { 'X-BritoBackup-CSRF': '1', 'Content-Type': f.type || 'application/octet-stream' }, body: f })
       if (!res.ok) throw new ApiError(res.status, (await res.json().catch(() => ({}))).error ?? 'Falha ao enviar a foto')
       reload()
     } catch (x) { setErr((x as ApiError).message) } finally { setBusy(false) }

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // Os catálogos e o retrato de um job excluído saem do disco do agente 7 dias depois de ele sumir da lista do Server;

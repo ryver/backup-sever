@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// ADMapping associa um grupo ou usuário do AD (pelo objectGUID) a um perfil do Coruja.
+// ADMapping associa um grupo ou usuário do AD (pelo objectGUID) a um perfil do BritoBackup.
 type ADMapping struct {
 	ID        int64     `json:"id"`
 	GUID      string    `json:"guid"`
@@ -81,13 +81,13 @@ func (s *Store) DeleteADMapping(ctx context.Context, id int64) error {
 	return nil
 }
 
-// UserByADGUID devolve o usuário do AD já criado no Coruja.
+// UserByADGUID devolve o usuário do AD já criado no BritoBackup.
 func (s *Store) UserByADGUID(ctx context.Context, guid string) (*User, error) {
 	return scanUser(s.DB.QueryRowContext(ctx, "SELECT "+userCols+" FROM users WHERE ad_guid=?", guid))
 }
 
 // UpsertADUser cria (no primeiro login) ou atualiza o usuário do AD: login, nome e perfil vêm do AD. Não mexe em
-// "desativado" (um bloqueio feito no Coruja vale mesmo que o AD libere) nem no 2FA.
+// "desativado" (um bloqueio feito no BritoBackup vale mesmo que o AD libere) nem no 2FA.
 func (s *Store) UpsertADUser(ctx context.Context, guid, username, first, last, email, role string) (*User, error) {
 	u, err := s.UserByADGUID(ctx, guid)
 	switch {

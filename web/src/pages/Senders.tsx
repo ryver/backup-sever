@@ -188,7 +188,7 @@ function MailForm({ item, first, onCancel, onDone }: { item: SenderItem | null; 
   const v = item?.mail
   const [f, setF] = useState(() => ({
     name: item?.name ?? (first ? 'SMTP principal' : ''), host: v?.host ?? '', port: v?.port ?? 587, security: v?.security ?? 'starttls', auth: v?.auth ?? 'login', user: v?.user ?? '', password: '',
-    from: v?.from ?? '', from_name: v?.from_name || 'Coruja Backup', reply_to: v?.reply_to ?? '', skip_verify: v?.skip_verify ?? false,
+    from: v?.from ?? '', from_name: v?.from_name || 'BritoBackup', reply_to: v?.reply_to ?? '', skip_verify: v?.skip_verify ?? false,
   }))
   const [testTo, setTestTo] = useState('')
   const [res, setRes] = useState<Res>(null)
@@ -222,7 +222,7 @@ function MailForm({ item, first, onCancel, onDone }: { item: SenderItem | null; 
       <form onSubmit={save} className="space-y-4">
         <h3 className="font-semibold">{item ? `Editar "${item.name}"` : first ? 'Configurar o envio de e-mail' : 'Novo servidor SMTP'}</h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2"><Field label="Nome do remetente" hint="Para identificar no Coruja. Ex.: SMTP principal, SMTP do Cliente A."><Input value={f.name} onChange={(e) => set({ name: e.target.value })} maxLength={100} required /></Field></div>
+          <div className="sm:col-span-2"><Field label="Nome do remetente" hint="Para identificar no BritoBackup. Ex.: SMTP principal, SMTP do Cliente A."><Input value={f.name} onChange={(e) => set({ name: e.target.value })} maxLength={100} required /></Field></div>
           {!item && <div className="sm:col-span-2"><TeamPick value={team} onChange={setTeam} what="o remetente (e os destinatários dela mandam por ele)" /></div>}
           <div className="sm:col-span-2"><Field label="Servidor SMTP (nome ou IP)"><Input value={f.host} onChange={(e) => set({ host: e.target.value })} placeholder="smtp.suaempresa.com.br" required /></Field></div>
           <Field label="Porta">
@@ -337,7 +337,7 @@ function BotForm({ item, first, onCancel, onDone }: { item: SenderItem | null; f
       <form onSubmit={save} className="space-y-4">
         <h3 className="font-semibold">{item ? `Editar "${item.name}"` : first ? 'Configurar o bot do Telegram' : 'Novo bot'}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Nome do bot" hint="Para identificar no Coruja. Ex.: Bot principal, Bot do Cliente A."><Input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} required /></Field>
+          <Field label="Nome do bot" hint="Para identificar no BritoBackup. Ex.: Bot principal, Bot do Cliente A."><Input value={name} onChange={(e) => setName(e.target.value)} maxLength={100} required /></Field>
           {!item && <div className="sm:col-span-2"><TeamPick value={team} onChange={setTeam} what="o bot (e os destinatários dela mandam por ele)" /></div>}
           <div className="flex flex-wrap items-end gap-2">
             <div className="min-w-0 flex-1 basis-48"><Field label="Token do bot" hint={hasToken ? 'Token salvo. Deixe vazio para manter.' : 'Ex.: 123456789:AAH…'}><Input type="password" autoComplete="off" value={token} placeholder={hasToken ? '••••••••' : ''} onChange={(e) => { setToken(e.target.value); setRes(null) }} /></Field></div>

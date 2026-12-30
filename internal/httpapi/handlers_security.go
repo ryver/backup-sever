@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/version"
 )
 
 type secPolicy struct {
@@ -152,15 +152,15 @@ func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if subtle.ConstantTimeCompare([]byte(auth.SHA256Hex(tok)), []byte(p.MetricsHash)) != 1 {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="coruja"`)
+		w.Header().Set("WWW-Authenticate", `Bearer realm="britobackup"`)
 		writeErr(w, 401, "token inválido")
 		return
 	}
 	ctx := r.Context()
 	var b strings.Builder
 	line := func(f string, a ...any) { fmt.Fprintf(&b, f+"\n", a...) }
-	line("# HELP coruja_info Versão do Coruja Backup.\n# TYPE coruja_info gauge")
-	line(`coruja_info{version="%s"} 1`, esc(version.Version))
+	line("# HELP britobackup_info Versão do BritoBackup.\n# TYPE britobackup_info gauge")
+	line(`britobackup_info{version="%s"} 1`, esc(version.Version))
 
 	agents, _ := s.Store.ListAgents(ctx)
 	online := map[int64]time.Time{}
@@ -178,10 +178,10 @@ func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
 			off++
 		}
 	}
-	line("# HELP coruja_agents Agentes por estado.\n# TYPE coruja_agents gauge")
-	line(`coruja_agents{state="online"} %d`, on)
-	line(`coruja_agents{state="offline"} %d`, off)
-	line(`coruja_agents{state="revoked"} %d`, rev)
+	line("# HELP britobackup_agents Agentes por estado.\n# TYPE britobackup_agents gauge")
+	line(`britobackup_agents{state="online"} %d`, on)
+	line(`britobackup_agents{state="offline"} %d`, off)
+	line(`britobackup_agents{state="revoked"} %d`, rev)
 
 	jobs, _ := s.Store.ListJobs(ctx)
 	jobs = store.TopLevel(jobs)
@@ -191,7 +191,7 @@ func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
 	for _, a := range agents {
 		names[a.ID] = a.Name
 	}
-	line("# HELP coruja_job_last_run_timestamp_seconds Início da última execução do job.\n# TYPE coruja_job_last_run_timestamp_seconds gauge")
+	line("# HELP britobackup_job_last_run_timestamp_seconds Início da última execução do job.\n# TYPE britobackup_job_last_run_timestamp_seconds gauge")
 	for _, j := range jobs {
 		if lr, ok := last[j.ID]; ok {
 			t := lr.StartedAt
@@ -199,50 +199,50 @@ func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
 				t = lr.ScheduledFor
 			}
 			if t != nil {
-				line(`coruja_job_last_run_timestamp_seconds{job="%s",agent="%s"} %d`, esc(j.Name), esc(names[j.AgentID]), t.Unix())
+				line(`britobackup_job_last_run_timestamp_seconds{job="%s",agent="%s"} %d`, esc(j.Name), esc(names[j.AgentID]), t.Unix())
 			}
 		}
 	}
-	line("# HELP coruja_job_last_run_ok 1 se a última execução do job foi bem-sucedida (ok ou com avisos).\n# TYPE coruja_job_last_run_ok gauge")
-	line("# HELP coruja_job_last_run_bytes Tamanho do arquivo gerado pela última execução.\n# TYPE coruja_job_last_run_bytes gauge")
+	line("# HELP britobackup_job_last_run_ok 1 se a última execução do job foi bem-sucedida (ok ou com avisos).\n# TYPE britobackup_job_last_run_ok gauge")
+	line("# HELP britobackup_job_last_run_bytes Tamanho do arquivo gerado pela última execução.\n# TYPE britobackup_job_last_run_bytes gauge")
 	for _, j := range jobs {
 		if lr, ok := last[j.ID]; ok {
 			v := 0
 			if lr.Status == "ok" || lr.Status == "warning" {
 				v = 1
 			}
-			line(`coruja_job_last_run_ok{job="%s",agent="%s",status="%s"} %d`, esc(j.Name), esc(names[j.AgentID]), esc(lr.Status), v)
-			line(`coruja_job_last_run_bytes{job="%s",agent="%s"} %d`, esc(j.Name), esc(names[j.AgentID]), lr.BytesOutput)
+			line(`britobackup_job_last_run_ok{job="%s",agent="%s",status="%s"} %d`, esc(j.Name), esc(names[j.AgentID]), esc(lr.Status), v)
+			line(`britobackup_job_last_run_bytes{job="%s",agent="%s"} %d`, esc(j.Name), esc(names[j.AgentID]), lr.BytesOutput)
 		}
 	}
 	if st, err := s.Store.StatsSince(ctx, s.clock().Add(-24*time.Hour)); err == nil {
-		line("# HELP coruja_runs_24h Execuções nas últimas 24 horas, por estado.\n# TYPE coruja_runs_24h gauge")
-		line(`coruja_runs_24h{status="ok"} %d`, st.OK)
-		line(`coruja_runs_24h{status="warning"} %d`, st.Warning)
-		line(`coruja_runs_24h{status="failed"} %d`, st.Failed)
-		line(`coruja_runs_24h{status="missed"} %d`, st.Missed)
-		line(`coruja_runs_24h{status="running"} %d`, st.Running)
+		line("# HELP britobackup_runs_24h Execuções nas últimas 24 horas, por estado.\n# TYPE britobackup_runs_24h gauge")
+		line(`britobackup_runs_24h{status="ok"} %d`, st.OK)
+		line(`britobackup_runs_24h{status="warning"} %d`, st.Warning)
+		line(`britobackup_runs_24h{status="failed"} %d`, st.Failed)
+		line(`britobackup_runs_24h{status="missed"} %d`, st.Missed)
+		line(`britobackup_runs_24h{status="running"} %d`, st.Running)
 	}
 	clouds, _ := s.Store.ListClouds(ctx)
-	line("# HELP coruja_cloud_up 1 se a conta de nuvem está conectada.\n# TYPE coruja_cloud_up gauge")
-	line("# HELP coruja_cloud_quota_bytes Cota da conta de nuvem.\n# TYPE coruja_cloud_quota_bytes gauge")
+	line("# HELP britobackup_cloud_up 1 se a conta de nuvem está conectada.\n# TYPE britobackup_cloud_up gauge")
+	line("# HELP britobackup_cloud_quota_bytes Cota da conta de nuvem.\n# TYPE britobackup_cloud_quota_bytes gauge")
 	for _, c := range clouds {
 		up := 0
 		if c.Status == "connected" {
 			up = 1
 		}
-		line(`coruja_cloud_up{account="%s",type="%s"} %d`, esc(c.Name), esc(c.Type), up)
-		line(`coruja_cloud_quota_bytes{account="%s",kind="used"} %d`, esc(c.Name), c.QuotaUsed)
-		line(`coruja_cloud_quota_bytes{account="%s",kind="total"} %d`, esc(c.Name), c.QuotaTotal)
+		line(`britobackup_cloud_up{account="%s",type="%s"} %d`, esc(c.Name), esc(c.Type), up)
+		line(`britobackup_cloud_quota_bytes{account="%s",kind="used"} %d`, esc(c.Name), c.QuotaUsed)
+		line(`britobackup_cloud_quota_bytes{account="%s",kind="total"} %d`, esc(c.Name), c.QuotaTotal)
 	}
 	if ns, err := s.Store.ListNotifications(ctx, 500); err == nil {
 		cnt := map[string]int{}
 		for _, n := range ns {
 			cnt[n.Status]++
 		}
-		line("# HELP coruja_notifications Envios recentes (últimos 500), por estado.\n# TYPE coruja_notifications gauge")
+		line("# HELP britobackup_notifications Envios recentes (últimos 500), por estado.\n# TYPE britobackup_notifications gauge")
 		for _, k := range []string{"pending", "sent", "failed"} {
-			line(`coruja_notifications{status="%s"} %d`, k, cnt[k])
+			line(`britobackup_notifications{status="%s"} %d`, k, cnt[k])
 		}
 	}
 	w.Header().Set("Content-Type", "text/plain; version=0.0.4; charset=utf-8")

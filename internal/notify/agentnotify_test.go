@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // queued devolve, por tipo de aviso, as listas que receberam a notificação de ref (ordenadas).

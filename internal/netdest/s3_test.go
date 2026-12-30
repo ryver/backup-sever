@@ -72,7 +72,7 @@ func TestS3Configuracao(t *testing.T) {
 	if err := e.NormalizeNoLocation(); err != nil {
 		t.Fatalf("storage sem bucket: %v", err)
 	}
-	if j := Join(e, a, Location{Share: "outro-bucket", Base: "coruja"}); j.Bucket != "outro-bucket" || j.User != "AKIA123" || j.BasePath != "coruja" {
+	if j := Join(e, a, Location{Share: "outro-bucket", Base: "britobackup"}); j.Bucket != "outro-bucket" || j.User != "AKIA123" || j.BasePath != "britobackup" {
 		t.Fatalf("join: %+v", j)
 	}
 	if s := (Access{User: "AKIATIP3SHGBX6TGDRXG"}).Summary(TypeS3); s != "AKIA…DRXG" {

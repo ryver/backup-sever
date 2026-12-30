@@ -45,7 +45,7 @@ func mssqlOpen(ctx context.Context, c Config) (*sql.DB, error) {
 	u := url.URL{Scheme: "sqlserver", Host: "localhost"}
 	q := url.Values{}
 	q.Set("database", "master")
-	q.Set("app name", "Coruja Backup")
+	q.Set("app name", "BritoBackup")
 	q.Set("dial timeout", "10")
 	if c.Port > 0 {
 		u.Host = "127.0.0.1:" + strconv.Itoa(c.Port)
@@ -335,7 +335,7 @@ func (e mssqlEngine) dumpFile(ctx context.Context, c Config, dbName, path string
 	}
 	wctx, stop := context.WithCancel(ctx)
 	go watchPercent(wctx, db, spid, func(p float64) { on(int64(p / 100 * float64(size))) })
-	_, err = conn.ExecContext(ctx, "BACKUP DATABASE @p1 TO DISK = @p2 WITH COPY_ONLY, CHECKSUM, INIT, FORMAT, NAME = N'Coruja Backup', DESCRIPTION = N'Cópia avulsa (COPY_ONLY) do Coruja Backup'", dbName, path)
+	_, err = conn.ExecContext(ctx, "BACKUP DATABASE @p1 TO DISK = @p2 WITH COPY_ONLY, CHECKSUM, INIT, FORMAT, NAME = N'BritoBackup', DESCRIPTION = N'Cópia avulsa (COPY_ONLY) do BritoBackup'", dbName, path)
 	stop()
 	if err != nil {
 		os.Remove(path)
@@ -433,7 +433,7 @@ type bakFile struct {
 func (e mssqlEngine) restoreInto(ctx context.Context, c Config, f DumpFile, target string, exists, overwrite bool, h Hooks) (int64, error) {
 	switch strings.ToLower(target) {
 	case "master", "model", "msdb", "tempdb":
-		return 0, fmt.Errorf("o banco de sistema %s não é restaurado pelo Coruja (exige o SQL Server em modo de usuário único): restaure-o com outro nome para consultar", target)
+		return 0, fmt.Errorf("o banco de sistema %s não é restaurado pelo BritoBackup (exige o SQL Server em modo de usuário único): restaure-o com outro nome para consultar", target)
 	}
 	inst, _ := SQLServerInstance(c.Host)
 	db, err := mssqlOpen(ctx, c)

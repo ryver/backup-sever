@@ -47,8 +47,8 @@ type User struct {
 	AvatarVersion   string     `json:"avatar_version"` // vazio = sem foto
 	// MustChangePassword: só pode trocar a senha antes de usar o sistema (o admin/admin criado na primeira subida)
 	MustChangePassword bool `json:"must_change_password"`
-	// Source: "local" (senha no Coruja), "ad" (login pelo Active Directory) ou "oidc" (login federado por um provedor
-	// OpenID Connect); nos dois últimos, o perfil vem das permissões e não há senha no Coruja
+	// Source: "local" (senha no BritoBackup), "ad" (login pelo Active Directory) ou "oidc" (login federado por um provedor
+	// OpenID Connect); nos dois últimos, o perfil vem das permissões e não há senha no BritoBackup
 	Source string `json:"source"`
 	ADGUID string `json:"-"`
 	// FedProviderID: o provedor do usuário "oidc"
@@ -414,6 +414,6 @@ func (s *Store) Avatar(ctx context.Context, id int64) ([]byte, string, error) {
 	return b, typ, err
 }
 
-// External diz se o usuário entra por um sistema de fora (AD ou provedor OIDC): sem senha no Coruja, perfil e nome vêm
+// External diz se o usuário entra por um sistema de fora (AD ou provedor OIDC): sem senha no BritoBackup, perfil e nome vêm
 // de lá.
 func (u *User) External() bool { return u.Source == "ad" || u.Source == "oidc" }

@@ -1,5 +1,5 @@
 name: Site
-# A cada mudança em site/ na main (ou à mão): publica a imagem do site (corujabackup.com.br, que também faz o retorno do
+# A cada mudança em site/ na main (ou à mão): publica a imagem do site (britobackup.com.br, que também faz o retorno do
 # login OAuth) no GitHub Packages, com as tags "latest" e a versão de site/VERSION. Na echelon, a stack usa a "latest" e o
 # watchtower atualiza o contêiner sozinho.
 on:
@@ -35,8 +35,8 @@ jobs:
           push: true
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.title=Coruja Backup · site
+            org.opencontainers.image.title=BritoBackup · site
             org.opencontainers.image.version=${{ steps.v.outputs.version }}
           tags: |
-            ghcr.io/${{ steps.v.outputs.owner }}/coruja-site:${{ steps.v.outputs.version }}
-            ghcr.io/${{ steps.v.outputs.owner }}/coruja-site:latest
+            ghcr.io/${{ steps.v.outputs.owner }}/britobackup-site:${{ steps.v.outputs.version }}
+            ghcr.io/${{ steps.v.outputs.owner }}/britobackup-site:latest

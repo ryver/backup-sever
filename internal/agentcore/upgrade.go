@@ -10,7 +10,7 @@ import (
 )
 
 // Atualização sem derrubar backup (0.0.72). Enquanto há backup, restauração ou outra ação em andamento, o agente mantém
-// BusyFile (com o PID dele) na pasta de dados. O pacote .deb/.rpm consulta o arquivo (coruja-agent ocupado) e, com o
+// BusyFile (com o PID dele) na pasta de dados. O pacote .deb/.rpm consulta o arquivo (britobackup-agent ocupado) e, com o
 // agente ocupado, instala a versão nova sem reiniciá-lo; o agente percebe que o executável foi trocado e sai assim que
 // ficar livre, e o systemd (Restart=always) sobe a versão nova. No Docker, a mesma consulta serve ao Watchtower
 // (pré-atualização: 75 = agora não).
@@ -18,7 +18,7 @@ import (
 // BusyFile é o nome do arquivo de "ocupado", na pasta de dados do agente.
 const BusyFile = "ocupado"
 
-// ExitBusy é o código de saída de "coruja-agent ocupado" com o agente ocupado (EX_TEMPFAIL, o que o Watchtower entende
+// ExitBusy é o código de saída de "britobackup-agent ocupado" com o agente ocupado (EX_TEMPFAIL, o que o Watchtower entende
 // como "não atualizar agora").
 const ExitBusy = 75
 

@@ -16,7 +16,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/tlsutil"
+	"github.com/ryver/BritoBackup/internal/tlsutil"
 )
 
 type smtpMsg struct {

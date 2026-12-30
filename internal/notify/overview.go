@@ -6,8 +6,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/report"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/report"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Overview é o que o painel mostra: execuções por dia, totais do período (e do anterior, para comparar), a saúde de

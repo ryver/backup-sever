@@ -1,4 +1,4 @@
--- Coruja Backup · migração 006: canais (e-mail, Telegram), regras de notificação e fila/histórico de envios
+-- BritoBackup · migração 006: canais (e-mail, Telegram), regras de notificação e fila/histórico de envios
 CREATE TABLE notification_channels (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,

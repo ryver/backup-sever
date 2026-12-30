@@ -12,7 +12,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/bkname"
 )
 
 var virtualFS = map[string]bool{"proc": true, "sysfs": true, "devtmpfs": true, "devpts": true, "cgroup": true, "cgroup2": true,
@@ -72,7 +72,7 @@ func newArtifacts(dirs []ArtifactDir) artifacts {
 		// as pastas de trabalho dos bancos
 		// (e as pastas dos backups em pasta, com o mesmo nome sem a extensão)
 		name := bkname.Pattern(d.Prefix)
-		out = append(out, artifact{st, regexp.MustCompile(`^(` + name + `|\.` + name + `\.tmp|` + name + `\.baixando|` + name + `\.coruja-part|\.tmp-[0-9a-f]{12})$`)})
+		out = append(out, artifact{st, regexp.MustCompile(`^(` + name + `|\.` + name + `\.tmp|` + name + `\.baixando|` + name + `\.britobackup-part|\.tmp-[0-9a-f]{12})$`)})
 	}
 	return out
 }

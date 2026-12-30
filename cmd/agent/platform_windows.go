@@ -2,18 +2,18 @@
 
 package main
 
-// O agente no Windows (0.0.91) roda como serviço ("CorujaBackupAgente", Sistema Local), instalado pelo instalador .exe.
-// Tudo fica em %ProgramData%\Coruja Backup\Agente: a configuração (coruja-agent.conf, com TOKEN e PORTA, como no
-// pacote .deb/.rpm), os dados (dados\), os backups locais (backups\) e o log (logs\coruja-agent.log). A pasta só é
+// O agente no Windows (0.0.91) roda como serviço ("BritoBackupAgente", Sistema Local), instalado pelo instalador .exe.
+// Tudo fica em %ProgramData%\BritoBackup\Agente: a configuração (britobackup-agent.conf, com TOKEN e PORTA, como no
+// pacote .deb/.rpm), os dados (dados\), os backups locais (backups\) e o log (logs\britobackup-agent.log). A pasta só é
 // acessível pelo Sistema e pelos Administradores (ela guarda a credencial do agente e as senhas dos jobs).
 //
 // Comandos usados pelo instalador (como administrador):
 //
-//	coruja-agent servico instalar|remover|iniciar|parar
-//	coruja-agent firewall liberar <porta> [origens]   (regra de entrada no Firewall do Windows; sem origens = qualquer uma)
-//	coruja-agent firewall remover
-//	coruja-agent configurar [token] [porta]   (grava TOKEN e PORTA no coruja-agent.conf; vazio = mantém)
-//	coruja-agent validar-token <token>        (sai com 3 se o token não tiver o formato do painel)
+//	britobackup-agent servico instalar|remover|iniciar|parar
+//	britobackup-agent firewall liberar <porta> [origens]   (regra de entrada no Firewall do Windows; sem origens = qualquer uma)
+//	britobackup-agent firewall remover
+//	britobackup-agent configurar [token] [porta]   (grava TOKEN e PORTA no britobackup-agent.conf; vazio = mantém)
+//	britobackup-agent validar-token <token>        (sai com 3 se o token não tiver o formato do painel)
 
 import (
 	"context"
@@ -37,26 +37,26 @@ import (
 	"golang.org/x/sys/windows/svc"
 	"golang.org/x/sys/windows/svc/mgr"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentcore"
-	"github.com/AprendendoLinux/corujabackup/internal/enroll"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/agentcore"
+	"github.com/ryver/BritoBackup/internal/enroll"
+	"github.com/ryver/BritoBackup/internal/version"
 )
 
 // IsWindowsAgent diz se este é o agente para Windows.
 const IsWindowsAgent = true
 
 const (
-	serviceName    = "CorujaBackupAgente"
-	serviceDisplay = "Coruja Backup - Agente"
-	firewallRule   = "Coruja Backup - Agente"
+	serviceName    = "BritoBackupAgente"
+	serviceDisplay = "BritoBackup - Agente"
+	firewallRule   = "BritoBackup - Agente"
 )
 
 var (
-	agentHome         = filepath.Join(programData(), "Coruja Backup", "Agente")
-	platformConfig    = filepath.Join(agentHome, "coruja-agent.conf")
+	agentHome         = filepath.Join(programData(), "BritoBackup", "Agente")
+	platformConfig    = filepath.Join(agentHome, "britobackup-agent.conf")
 	platformDataDir   = filepath.Join(agentHome, "dados")
 	platformBackupDir = filepath.Join(agentHome, "backups")
-	platformLogFile   = filepath.Join(agentHome, "logs", "coruja-agent.log")
+	platformLogFile   = filepath.Join(agentHome, "logs", "britobackup-agent.log")
 )
 
 func programData() string {
@@ -177,7 +177,7 @@ func platformCommand(args []string) (bool, int) {
 	switch strings.ToLower(args[0]) {
 	case "servico", "serviço":
 		if len(args) < 2 {
-			err = errors.New("use: coruja-agent servico instalar|remover|iniciar|parar|reiniciar")
+			err = errors.New("use: britobackup-agent servico instalar|remover|iniciar|parar|reiniciar")
 			break
 		}
 		switch strings.ToLower(args[1]) {
@@ -194,7 +194,7 @@ func platformCommand(args []string) (bool, int) {
 				err = startService()
 			}
 		default:
-			err = errors.New("use: coruja-agent servico instalar|remover|iniciar|parar|reiniciar")
+			err = errors.New("use: britobackup-agent servico instalar|remover|iniciar|parar|reiniciar")
 		}
 	case "firewall":
 		switch {
@@ -207,7 +207,7 @@ func platformCommand(args []string) (bool, int) {
 		case len(args) >= 2 && strings.EqualFold(args[1], "remover"):
 			err = firewallRemove()
 		default:
-			err = errors.New("use: coruja-agent firewall liberar <porta> [origens] | firewall remover")
+			err = errors.New("use: britobackup-agent firewall liberar <porta> [origens] | firewall remover")
 		}
 	case "configurar":
 		tok, port := "", ""
@@ -220,7 +220,7 @@ func platformCommand(args []string) (bool, int) {
 		err = writeConfig(platformConfig, tok, port)
 	case "validar-token":
 		if len(args) < 2 {
-			err = errors.New("use: coruja-agent validar-token <token>")
+			err = errors.New("use: britobackup-agent validar-token <token>")
 			break
 		}
 		if _, perr := enroll.Parse(args[1]); perr != nil {
@@ -237,8 +237,8 @@ func platformCommand(args []string) (bool, int) {
 	return true, 0
 }
 
-const configTemplate = `# Configuração do agente do Coruja Backup (Windows).
-# Depois de editar a porta, reinicie o serviço "Coruja Backup - Agente" (services.msc).
+const configTemplate = `# Configuração do agente do BritoBackup (Windows).
+# Depois de editar a porta, reinicie o serviço "BritoBackup - Agente" (services.msc).
 
 # Token de matrícula: gerado no painel, em Agentes › Novo agente (uso único). O agente relê este arquivo a cada
 # conexão do Server: sem matrícula, usa o token assim que ele aparecer; já matriculado, guarda a própria credencial em
@@ -246,17 +246,17 @@ const configTemplate = `# Configuração do agente do Coruja Backup (Windows).
 TOKEN=
 
 # Porta em que o agente espera a conexão do Server (a mesma cadastrada no painel). O instalador libera essa porta no
-# Firewall do Windows (regra "Coruja Backup - Agente"), para qualquer origem.
+# Firewall do Windows (regra "BritoBackup - Agente"), para qualquer origem.
 PORTA=23847
 
 # ---------------------------------------------------------------- opções avançadas (mesmos nomes das variáveis)
 # Cópia de sombra (VSS) das unidades durante o backup, para ler arquivos abertos: 0 desliga.
-#CORUJA_VSS=1
+#BRITOBACKUP_VSS=1
 # Restrições (separe por vírgula; caminhos como C:\Dados):
-#   CORUJA_ALLOWED_PATHS: só estas pastas podem entrar em backups e restaurações.
-#   CORUJA_BACKUP_ROOTS: só dentro destas pastas o painel pode escolher a pasta do backup local.
-#CORUJA_ALLOWED_PATHS=
-#CORUJA_BACKUP_ROOTS=
+#   BRITOBACKUP_ALLOWED_PATHS: só estas pastas podem entrar em backups e restaurações.
+#   BRITOBACKUP_BACKUP_ROOTS: só dentro destas pastas o painel pode escolher a pasta do backup local.
+#BRITOBACKUP_ALLOWED_PATHS=
+#BRITOBACKUP_BACKUP_ROOTS=
 `
 
 // writeConfig grava o token e a porta no arquivo de configuração, mantendo o resto (cria a partir do modelo).
@@ -328,7 +328,7 @@ func installService() error {
 		return setRecovery(s)
 	}
 	s, err := m.CreateService(serviceName, exe, mgr.Config{DisplayName: serviceDisplay, StartType: mgr.StartAutomatic,
-		Description: "Faz os backups desta máquina para o Coruja Backup. O Server conecta neste agente pela porta configurada."})
+		Description: "Faz os backups desta máquina para o BritoBackup. O Server conecta neste agente pela porta configurada."})
 	if err != nil {
 		return fmt.Errorf("não foi possível criar o serviço: %w", err)
 	}
@@ -477,9 +477,9 @@ func secureDataDir(dataDir, backupDir string, log *slog.Logger) {
 
 // ---------------------------------------------------------------------------------------------------- estado (bandeja)
 
-// statusDir guarda o estado do agente para o ícone da bandeja (coruja-bandeja.exe), que roda na sessão de cada usuário:
+// statusDir guarda o estado do agente para o ícone da bandeja (britobackup-bandeja.exe), que roda na sessão de cada usuário:
 // diferente da pasta do agente, todos os usuários podem ler (não há segredo ali, só o estado).
-var statusDir = filepath.Join(programData(), "Coruja Backup", "Estado")
+var statusDir = filepath.Join(programData(), "BritoBackup", "Estado")
 
 // StatusFile é o arquivo lido pelo ícone da bandeja.
 type StatusFile struct {
@@ -532,7 +532,7 @@ func launchTray(log *slog.Logger) {
 	if err != nil {
 		return
 	}
-	tray := filepath.Join(filepath.Dir(exe), "coruja-bandeja.exe")
+	tray := filepath.Join(filepath.Dir(exe), "britobackup-bandeja.exe")
 	if _, err := os.Stat(tray); err != nil {
 		return
 	}

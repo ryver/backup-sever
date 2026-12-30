@@ -16,7 +16,7 @@ export default function Users({ me }: { me: User }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold">Usuários</h1>
-          <p className="text-sm text-muted">Quem acessa o Coruja Backup e com qual perfil.</p>
+          <p className="text-sm text-muted">Quem acessa o BritoBackup e com qual perfil.</p>
         </div>
       </div>
       <Tabs label="Seções de usuários" value={tab} onChange={setTab} items={[['usuarios', 'Usuários'], ['equipes', 'Equipes'], ['ad', 'Active Directory'], ['oidc', 'OAuth / OpenID Connect']]} />
@@ -41,7 +41,7 @@ function UserList({ me }: { me: User }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">Usuários locais têm senha no Coruja. Os marcados <Badge tone="off">AD</Badge> entram pelo Active Directory e os marcados <Badge tone="off">SSO</Badge>, pelo login da empresa (OAuth / OpenID Connect): perfil, nome e senha vêm de lá.</p>
+        <p className="text-sm text-muted">Usuários locais têm senha no BritoBackup. Os marcados <Badge tone="off">AD</Badge> entram pelo Active Directory e os marcados <Badge tone="off">SSO</Badge>, pelo login da empresa (OAuth / OpenID Connect): perfil, nome e senha vêm de lá.</p>
         <Button onClick={() => setModal(true)}>+ Novo usuário</Button>
       </div>
       <ErrorBox message={err} />

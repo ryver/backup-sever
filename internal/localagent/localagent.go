@@ -18,13 +18,13 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/enroll"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/enroll"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Config vem do ambiente do Server.
 type Config struct {
-	Address   string // host:porta do agente na rede interna (ex.: corujabackup-agent:23847); vazio = desligado
+	Address   string // host:porta do agente na rede interna (ex.: britobackup-agent:23847); vazio = desligado
 	Name      string // nome do agente na interface
 	TokenFile string // arquivo onde o token é entregue ao agente
 }

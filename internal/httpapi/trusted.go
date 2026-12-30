@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Dispositivo confiável do 2FA (0.0.89): ao digitar o código, a pessoa pode marcar "Confiar neste dispositivo por 30
@@ -13,7 +13,7 @@ import (
 // navegador, o segundo fator não é pedido. A senha continua sendo pedida sempre. Trocar a senha ou mexer no 2FA esquece
 // todos os dispositivos (no store), e a pessoa pode esquecê-los na tela Minha conta.
 const (
-	trustCookie = "coruja_dispositivo"
+	trustCookie = "britobackup_dispositivo"
 	trustTTL    = 30 * 24 * time.Hour
 )
 

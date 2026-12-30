@@ -1,4 +1,4 @@
-// Coruja Backup · site: botão "Copiar" nos blocos de comando e o gerador do comando de instalação do agente.
+// BritoBackup · site: botão "Copiar" nos blocos de comando e o gerador do comando de instalação do agente.
 // Tudo acontece no navegador: o token colado no gerador não é enviado a lugar nenhum. Sem JavaScript, a página continua
 // completa (só sem os botões e sem o gerador).
 (function () {
@@ -41,7 +41,7 @@
   });
 
   // ------------------------------------------------------------------ gerador
-  // O comando (token e porta no coruja-agent.conf + reinício) só aparece depois de "Gerar comando". Mudou um campo? Ele
+  // O comando (token e porta no britobackup-agent.conf + reinício) só aparece depois de "Gerar comando". Mudou um campo? Ele
   // some até gerar de novo (nunca fica na tela um comando que não é o dos campos).
   var g = document.getElementById('gerador');
   if (!g) return;
@@ -73,9 +73,9 @@
     erro.textContent = '';
     var P = String(pn);
     while (saida.firstChild) saida.removeChild(saida.firstChild);
-    saida.appendChild(texto('', "sudo sed -i -e 's|^TOKEN=.*|TOKEN=" + t + "|' -e 's|^PORTA=.*|PORTA=" + P + "|' /etc/coruja-agent/coruja-agent.conf"));
+    saida.appendChild(texto('', "sudo sed -i -e 's|^TOKEN=.*|TOKEN=" + t + "|' -e 's|^PORTA=.*|PORTA=" + P + "|' /etc/britobackup-agent/britobackup-agent.conf"));
     saida.appendChild(document.createTextNode('\n'));
-    saida.appendChild(texto('k', 'sudo systemctl restart coruja-agent'));
+    saida.appendChild(texto('k', 'sudo systemctl restart britobackup-agent'));
     saida.appendChild(document.createTextNode('\n'));
     saida.appendChild(texto('c', '# firewall (se a máquina usar firewalld ou ufw): libera a porta do agente'));
     saida.appendChild(document.createTextNode('\n'));

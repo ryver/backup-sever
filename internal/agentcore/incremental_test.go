@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/bkname"
 )
 
 // tree lê uma árvore como caminho → conteúdo ("<dir>" para pastas, "-> alvo" para links).

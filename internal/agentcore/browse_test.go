@@ -76,7 +76,7 @@ func TestBrowseNavegacaoPermissoesELinks(t *testing.T) {
 			t.Fatalf("%s está fora do permitido: %v", p, names(r))
 		}
 	}
-	if _, err := Browse(base, BrowseRequest{Area: BrowseHost, Path: "/root"}, allowed); !strings.Contains(err.Error(), "CORUJA_ALLOWED_PATHS") {
+	if _, err := Browse(base, BrowseRequest{Area: BrowseHost, Path: "/root"}, allowed); !strings.Contains(err.Error(), "BRITOBACKUP_ALLOWED_PATHS") {
 		t.Fatalf("mensagem: %v", err)
 	}
 }

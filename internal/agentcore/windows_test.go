@@ -21,7 +21,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/AprendendoLinux/corujabackup/internal/diskspace"
+	"github.com/ryver/BritoBackup/internal/diskspace"
 )
 
 func TestWindowsCaminhos(t *testing.T) {
@@ -50,7 +50,7 @@ func TestWindowsCaminhos(t *testing.T) {
 	if got := ShowPath("/C/Users/ana"); got != `C:\Users\ana` {
 		t.Fatalf("ShowPath: %q", got)
 	}
-	if got := logicalOf(`c:\ProgramData\Coruja Backup`); got != "/C/ProgramData/Coruja Backup" {
+	if got := logicalOf(`c:\ProgramData\BritoBackup`); got != "/C/ProgramData/BritoBackup" {
 		t.Fatalf("logicalOf: %q", got)
 	}
 	if got := winPattern(`C:\Users\*\AppData\Local\Temp\`); got != "/C/Users/*/AppData/Local/Temp/" {
@@ -133,7 +133,7 @@ func TestWindowsNavegacao(t *testing.T) {
 	if err != nil || len(disk.Disks) == 0 || disk.Blocked == "" {
 		t.Fatalf("escolha da pasta local na raiz: %+v %v", disk, err)
 	}
-	disk, err = BrowseDisk("/", "/C/coruja-ainda-nao-existe/backups", nil)
+	disk, err = BrowseDisk("/", "/C/britobackup-ainda-nao-existe/backups", nil)
 	if err != nil || disk.Exists || disk.Total == 0 || disk.Mount != "/C" {
 		t.Fatalf("pasta local que ainda não existe: %+v %v", disk, err)
 	}

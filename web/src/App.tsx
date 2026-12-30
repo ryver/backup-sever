@@ -45,10 +45,10 @@ const NAV: { title: string; items: NavItem[] }[] = [
   ] },
 ]
 
-function readCollapsed() { try { return localStorage.getItem('coruja.menu') === 'recolhido' } catch { return false } }
+function readCollapsed() { try { return localStorage.getItem('britobackup.menu') === 'recolhido' } catch { return false } }
 
 export default function App() {
-  const [brand, setBrand] = useState<Branding>({ name: 'Coruja Backup', theme: 'coruja', themes: [], has_logo: false })
+  const [brand, setBrand] = useState<Branding>({ name: 'BritoBackup', theme: 'britobackup', themes: [], has_logo: false })
   const [phase, setPhase] = useState<Phase>('loading')
   const [me, setMe] = useState<Me | null>(null)
   const [version, setVersion] = useState('0.0.90')
@@ -62,7 +62,7 @@ export default function App() {
     fetch('/api/branding').then((r) => r.json()).then((b: Branding) => {
       b.themes = b.themes ?? []
       setBrand(b); applyTheme(b.theme, b.themes, b.mode ?? 'auto')
-    }).catch(() => applyTheme('coruja'))
+    }).catch(() => applyTheme('britobackup'))
   }, [])
   useEffect(() => {
     forgetLocalTheme()
@@ -75,7 +75,7 @@ export default function App() {
     if ((brand.mode ?? 'auto') === 'auto' && !window.location.hash.startsWith('#/aparencia')) applyTheme(brand.theme, brand.themes, 'auto')
   }), [brand])
   useEffect(() => { setDrawer(false) }, [route])
-  useEffect(() => { try { localStorage.setItem('coruja.menu', collapsed ? 'recolhido' : 'aberto') } catch { /* tudo bem */ } }, [collapsed])
+  useEffect(() => { try { localStorage.setItem('britobackup.menu', collapsed ? 'recolhido' : 'aberto') } catch { /* tudo bem */ } }, [collapsed])
 
   const refresh = useCallback(async () => {
     try {

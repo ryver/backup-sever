@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Notificações › Resumos (0.0.85): frequência, horários, destinatários; e, de cada destinatário, do que é responsável.

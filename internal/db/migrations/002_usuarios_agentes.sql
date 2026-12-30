@@ -1,4 +1,4 @@
--- Coruja Backup · migração 002: usuários, sessões, matrícula/credenciais de agentes e auditoria
+-- BritoBackup · migração 002: usuários, sessões, matrícula/credenciais de agentes e auditoria
 CREATE TABLE users (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(64) NOT NULL,

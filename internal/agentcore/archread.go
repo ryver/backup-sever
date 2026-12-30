@@ -22,9 +22,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
 	"github.com/klauspost/compress/gzip"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // openArchive abre o backup name para leitura: inteiro (end <= 0) ou só o trecho [off, end). Procura no agente, depois
@@ -211,7 +211,7 @@ func (v *verifiedBlocks) load(b Block) error {
 	if err := os.MkdirAll(v.tmpDir, 0o700); err != nil {
 		return err
 	}
-	f, err := os.CreateTemp(v.tmpDir, ".coruja-bloco-*")
+	f, err := os.CreateTemp(v.tmpDir, ".britobackup-bloco-*")
 	if err != nil {
 		return err
 	}

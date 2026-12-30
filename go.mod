@@ -1,4 +1,4 @@
-module github.com/AprendendoLinux/corujabackup
+module github.com/ryver/BritoBackup
 
 go 1.26.0
 

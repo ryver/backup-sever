@@ -3,7 +3,7 @@
   "id": "clube-naval",
   "name": "Clube Naval",
   "version": "1.1.0",
-  "author": "Coruja Backup",
+  "author": "BritoBackup",
   "description": "Identidade visual do Clube Naval: fundo claro, botões no vermelho da âncora do brasão e dourado do monograma.",
   "colors": {
     "bg": "#f5f6f8", "surface": "#ffffff", "text": "#262a33", "muted": "#5f6673", "border": "#dfe3ea",

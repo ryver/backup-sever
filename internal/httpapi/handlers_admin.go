@@ -2,16 +2,16 @@ package httpapi
 
 import (
 	"errors"
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
 	"net/http"
 	"regexp"
 	"strconv"
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/enroll"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/enroll"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 var agentNameRE = regexp.MustCompile(`^[A-Za-z0-9._-]{2,100}$`)

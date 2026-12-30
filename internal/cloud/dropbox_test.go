@@ -9,7 +9,7 @@ import (
 
 // O content_hash é definido pela documentação do Dropbox: SHA-256 da concatenação dos SHA-256 de blocos de 4 MiB.
 func TestDropboxContentHash(t *testing.T) {
-	data := bytes.Repeat([]byte("coruja!"), 1_500_000) // ~10 MB: três blocos, o último parcial
+	data := bytes.Repeat([]byte("britobackup!"), 1_500_000) // ~10 MB: três blocos, o último parcial
 	var cat []byte
 	for i := 0; i < len(data); i += 4 << 20 {
 		s := sha256.Sum256(data[i:min(i+(4<<20), len(data))])

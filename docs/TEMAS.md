@@ -7,7 +7,7 @@ cores, logo e metadados. Ele é importado em **Aparência › Importar pacote (.
 
 | Tema | Estilo |
 | :--- | :--- |
-| **Coruja** | **Padrão.** Preto profundo, monocromático, com detalhes dourados e a coruja como logo. **Sempre escuro.** |
+| **BritoBackup** | **Padrão.** Preto profundo, monocromático, com detalhes dourados e o logo do BritoBackup. **Sempre escuro.** |
 | **Preto e Verde** | Preto profundo com verde. **Sempre escuro.** |
 | **Ametista** | Roxo e âmbar (o tema padrão até a 0.0.33). |
 | **Floresta** | Verde e dourado. |
@@ -16,7 +16,7 @@ cores, logo e metadados. Ele é importado em **Aparência › Importar pacote (.
 | **Bordô** | Vinho e dourado. |
 | **Terracota** | Argila e lilás. |
 
-Coruja, Preto e Verde, Oceano, Grafite, Bordô e Terracota têm o contraste conferido pelas regras WCAG AA nos dois modos (texto, texto secundário, botões e mensagens de erro).
+BritoBackup, Preto e Verde, Oceano, Grafite, Bordô e Terracota têm o contraste conferido pelas regras WCAG AA nos dois modos (texto, texto secundário, botões e mensagens de erro).
 
 Pacotes prontos estão na pasta [`themes/`](../themes): `exemplo` (neutro, ponto de partida), `melloait`, `umami` e `clube-naval`.
 
@@ -57,7 +57,7 @@ Limites: `.zip` até 3 MiB; cada arquivo até 1 MiB; até 12 arquivos; nomes só
 | Campo | Regras |
 | :--- | :--- |
 | `schema` | Sempre `1`. |
-| `id` | 2 a 30 caracteres: minúsculas, números e hífen. Identifica o tema; importar outro pacote com o mesmo `id` **atualiza** o existente. Não pode ser o de um tema embutido: `coruja`, `noturno`, `floresta`, `ametista`, `preto-verde`, `oceano`, `grafite`, `bordo`, `terracota` ou `onix` (nem esses com `-escuro`). |
+| `id` | 2 a 30 caracteres: minúsculas, números e hífen. Identifica o tema; importar outro pacote com o mesmo `id` **atualiza** o existente. Não pode ser o de um tema embutido: `britobackup`, `noturno`, `floresta`, `ametista`, `preto-verde`, `oceano`, `grafite`, `bordo`, `terracota` ou `onix` (nem esses com `-escuro`). |
 | `name` | Nome exibido (1 a 40 caracteres). |
 | `version`, `author`, `description` | Opcionais, informativos. |
 | `colors` | As 10 cores da interface, **todas obrigatórias**, no formato `#RRGGBB`. |
@@ -103,7 +103,7 @@ Todo tema tem os dois modos. Em **Aparência**, o administrador escolhe o tema e
 2. Edite `theme.json` (`id`, `name`, cores) e troque `logo.png` pela sua logo (fundo transparente, altura em torno de 80 a 200 px).
 3. Valide e gere o pacote (não precisa de banco de dados):
    ```bash
-   docker run --rm -v "$PWD":/t ghcr.io/aprendendolinux/corujabackup-server:latest \
+   docker run --rm -v "$PWD":/t ghcr.io/ryver/britobackup-server:latest \
      theme pack /t/minha-marca /t/minha-marca.zip
    ```
    (ou, para só validar um `.zip` existente: `... theme validate /t/minha-marca.zip`). Também dá para criar o `.zip` com qualquer ferramenta, desde que os arquivos fiquem na **raiz** do arquivo.

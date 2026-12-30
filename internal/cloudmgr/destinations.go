@@ -9,8 +9,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Destinos de rede (SFTP, FTP, SMB, NFS, pasta local) são guardados junto das contas de nuvem, com a configuração cifrada,

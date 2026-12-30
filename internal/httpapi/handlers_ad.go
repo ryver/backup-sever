@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/directory"
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/directory"
+	"github.com/ryver/BritoBackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 const keyAD = "ad.config"
@@ -387,7 +387,7 @@ func (s *Server) checkADUser(w http.ResponseWriter, r *http.Request, _ *ctxUser)
 
 // ------------------------------------------------------------------ login
 
-// adLogin autentica pelo AD e cria/atualiza o usuário no Coruja com o perfil das permissões.
+// adLogin autentica pelo AD e cria/atualiza o usuário no BritoBackup com o perfil das permissões.
 // next (opcional) é chamado quando o AD não conhece o usuário: os provedores OIDC no modo senha tentam em seguida.
 func (s *Server) adLogin(w http.ResponseWriter, r *http.Request, cfg directory.Config, login, password, key string, next func()) {
 	ip := s.clientIP(r)
@@ -427,8 +427,8 @@ func (s *Server) adLogin(w http.ResponseWriter, r *http.Request, cfg directory.C
 	}
 	role, matched := adRole(mappings, id)
 	if role == "" {
-		s.Store.Audit(r.Context(), 0, id.Login, "login.denied", "AD: sem permissão no Coruja", ip)
-		writeErr(w, 403, "seu usuário do AD não tem acesso ao Coruja Backup; peça a um administrador")
+		s.Store.Audit(r.Context(), 0, id.Login, "login.denied", "AD: sem permissão no BritoBackup", ip)
+		writeErr(w, 403, "seu usuário do AD não tem acesso ao BritoBackup; peça a um administrador")
 		return
 	}
 	first, last := id.FirstName, id.LastName
@@ -438,7 +438,7 @@ func (s *Server) adLogin(w http.ResponseWriter, r *http.Request, cfg directory.C
 	u, err := s.Store.UpsertADUser(r.Context(), id.GUID, id.Login, clip(first, 60), clip(last, 60), adMail(id.Mail), role)
 	if errors.Is(err, store.ErrDuplicate) {
 		s.Store.Audit(r.Context(), 0, id.Login, "login.denied", "AD: já existe um usuário local com esse login", ip)
-		writeErr(w, 409, "já existe um usuário local \""+id.Login+"\" no Coruja: entre com ele, ou peça a um administrador para removê-lo e liberar o login pelo AD")
+		writeErr(w, 409, "já existe um usuário local \""+id.Login+"\" no BritoBackup: entre com ele, ou peça a um administrador para removê-lo e liberar o login pelo AD")
 		return
 	}
 	if err != nil {
@@ -446,7 +446,7 @@ func (s *Server) adLogin(w http.ResponseWriter, r *http.Request, cfg directory.C
 		return
 	}
 	if u.Disabled {
-		failed("usuário desativado no Coruja", loginFailMsg, 401)
+		failed("usuário desativado no BritoBackup", loginFailMsg, 401)
 		return
 	}
 	// equipes (0.0.88): as das permissões que casaram, como o perfil

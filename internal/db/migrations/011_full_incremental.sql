@@ -1,4 +1,4 @@
--- Coruja Backup · migração 011: backups full + incrementais.
+-- BritoBackup · migração 011: backups full + incrementais.
 -- backup_mode = full (cada execução é completa) ou incremental (full no dia full_weekday, 0 = domingo; incrementais nos outros).
 ALTER TABLE jobs
   ADD COLUMN backup_mode VARCHAR(12) NOT NULL DEFAULT 'full',

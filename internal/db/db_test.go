@@ -17,11 +17,11 @@ func TestSplitSQL(t *testing.T) {
 	}
 }
 
-// Teste de integração: roda só se CORUJA_TEST_DSN apontar para um banco MySQL descartável.
+// Teste de integração: roda só se BRITOBACKUP_TEST_DSN apontar para um banco MySQL descartável.
 func TestMigrateIdempotente(t *testing.T) {
-	dsn := os.Getenv("CORUJA_TEST_DSN")
+	dsn := os.Getenv("BRITOBACKUP_TEST_DSN")
 	if dsn == "" {
-		t.Skip("CORUJA_TEST_DSN não definido")
+		t.Skip("BRITOBACKUP_TEST_DSN não definido")
 	}
 	ctx := context.Background()
 	d, err := Open(ctx, dsn, 20*time.Second)
@@ -49,9 +49,9 @@ func TestMigrateIdempotente(t *testing.T) {
 }
 
 func TestMigrateRecusaBancoMaisNovo(t *testing.T) {
-	dsn := os.Getenv("CORUJA_TEST_DSN")
+	dsn := os.Getenv("BRITOBACKUP_TEST_DSN")
 	if dsn == "" {
-		t.Skip("CORUJA_TEST_DSN não definido")
+		t.Skip("BRITOBACKUP_TEST_DSN não definido")
 	}
 	ctx := context.Background()
 	d, err := Open(ctx, dsn, 20*time.Second)

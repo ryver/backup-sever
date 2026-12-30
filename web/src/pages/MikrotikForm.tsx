@@ -66,14 +66,14 @@ export function MikrotikSection({ mt, setMt, agentId, jobId }: { mt: MtState; se
     <div className="space-y-4 text-sm">
       <div className="rounded-lg border border-border bg-bg p-3 text-muted">
         O agente acessa o roteador por <b>SSH</b> (precisa alcançá-lo pela rede). Crie no roteador um usuário só para o backup:
-        <code className="mt-1 block whitespace-pre-wrap break-all text-xs">/user group add name=coruja-backup policy=ssh,ftp,read,write,policy,test,sensitive{'\n'}/user add name=coruja group=coruja-backup password=SENHA-FORTE</code>
+        <code className="mt-1 block whitespace-pre-wrap break-all text-xs">/user group add name=britobackup policy=ssh,ftp,read,write,policy,test,sensitive{'\n'}/user add name=britobackup group=britobackup password=SENHA-FORTE</code>
       </div>
       <div className="grid gap-3 sm:grid-cols-[1fr_7rem]">
         <Field label="Roteador" hint="Nome ou IP, como o agente o enxerga."><Input value={mt.host} onChange={(e) => set({ host: e.target.value }, true)} placeholder="192.168.88.1" /></Field>
         <Field label="Porta SSH"><Input type="number" min={1} max={65535} value={mt.port || ''} placeholder="22" onChange={(e) => set({ port: Number(e.target.value) }, true)} /></Field>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="Usuário"><Input autoComplete="off" value={mt.user} onChange={(e) => set({ user: e.target.value }, true)} placeholder="coruja" /></Field>
+        <Field label="Usuário"><Input autoComplete="off" value={mt.user} onChange={(e) => set({ user: e.target.value }, true)} placeholder="britobackup" /></Field>
         {!useKey && <Field label="Senha" hint={mt.password_set ? 'Deixe em branco para manter a senha salva.' : undefined}><Input type="password" autoComplete="new-password" value={mt.password} onChange={(e) => set({ password: e.target.value })} /></Field>}
       </div>
       <label className="flex items-center gap-2"><input type="checkbox" checked={useKey} onChange={(e) => { setUseKey(e.target.checked); set({ password: '', private_key: '' }) }} /> Entrar com chave privada em vez de senha</label>

@@ -1,4 +1,4 @@
--- Coruja Backup · migração 022: login federado por OpenID Connect (AD FS, Microsoft Entra ID, Google, Keycloak...).
+-- BritoBackup · migração 022: login federado por OpenID Connect (AD FS, Microsoft Entra ID, Google, Keycloak...).
 -- Cada provedor ganha um botão na tela de login. Os usuários são criados no primeiro login (source='oidc'), presos ao
 -- identificador do usuário no provedor (sub), que não muda se a pessoa trocar de nome ou de e-mail. O perfil vem das
 -- permissões do provedor (grupo, usuário ou domínio do e-mail), recalculado a cada login. A configuração fica em JSON,

@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 var userRE = regexp.MustCompile(`^[a-z0-9._-]{3,64}$`)
@@ -26,7 +26,7 @@ func ResetPassword(ctx context.Context, st *store.Store, username, newPassword s
 		return fmt.Errorf("%q é um usuário do Active Directory: a senha é a do AD (para entrar sem o AD, use um administrador local)", username)
 	}
 	if u.Source == "oidc" {
-		return fmt.Errorf("%q entra pelo login federado (provedor OpenID Connect) e não tem senha no Coruja (para entrar sem o provedor, use um administrador local)", username)
+		return fmt.Errorf("%q entra pelo login federado (provedor OpenID Connect) e não tem senha no BritoBackup (para entrar sem o provedor, use um administrador local)", username)
 	}
 	if err := auth.ValidatePassword(newPassword); err != nil {
 		return err

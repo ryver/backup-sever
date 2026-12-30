@@ -23,21 +23,21 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentcore"
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud/cloudtest"
-	"github.com/AprendendoLinux/corujabackup/internal/cloudmgr"
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
-	"github.com/AprendendoLinux/corujabackup/internal/enroll"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/testutil"
-	"github.com/AprendendoLinux/corujabackup/internal/tlsutil"
-	"github.com/AprendendoLinux/corujabackup/internal/uploader"
+	"github.com/ryver/BritoBackup/internal/agentcore"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud/cloudtest"
+	"github.com/ryver/BritoBackup/internal/cloudmgr"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/enroll"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/testutil"
+	"github.com/ryver/BritoBackup/internal/tlsutil"
+	"github.com/ryver/BritoBackup/internal/uploader"
 )
 
 type rig struct {
@@ -158,7 +158,7 @@ func (r *rig) connectCloud(typ string, cfg cloudmgr.AccountConfig) int64 {
 func (r *rig) newJob(name string, cloudID int64, keep, cloudKeep int) int64 {
 	r.t.Helper()
 	j := &store.Job{Name: name, AgentID: r.agent.ID, Kind: "files", Enabled: true, Cron: "0 0 1 1 *", Timezone: "UTC",
-		Paths: []string{"/srv/app", "/etc"}, DestSubdir: "e2e", Keep: keep, CloudFolder: "Coruja Backup/srv-e2e/" + name, CloudKeep: cloudKeep}
+		Paths: []string{"/srv/app", "/etc"}, DestSubdir: "e2e", Keep: keep, CloudFolder: "BritoBackup/srv-e2e/" + name, CloudKeep: cloudKeep}
 	if cloudID != 0 {
 		j.CloudAccountID = &cloudID
 	}
@@ -229,7 +229,7 @@ func TestOneDriveDeBuildAFimComRetencaoELocalZero(t *testing.T) {
 	}
 
 	// 3 backups antigos na nuvem; retenção = manter 2 (o novo + 1)
-	folder := "Coruja Backup/srv-e2e/zero"
+	folder := "BritoBackup/srv-e2e/zero"
 	for _, n := range []string{"zero-20261101-001000.tar.gz", "zero-20261102-001000.tar.gz", "zero-20261103-001000.tar.gz"} {
 		fake.Put(folder, n, []byte("antigo"))
 	}
@@ -294,7 +294,7 @@ func TestGoogleDriveMantemCopiaLocalEPreservaFalhas(t *testing.T) {
 	if lf := localFiles(t, r.bkDir); len(lf) != 2 {
 		t.Fatalf("o arquivo local da execução com falha deve ser preservado: %v", lf)
 	}
-	if n := len(fake.Names("Coruja Backup/srv-e2e/gd")); n != 1 {
+	if n := len(fake.Names("BritoBackup/srv-e2e/gd")); n != 1 {
 		t.Fatalf("a nuvem deve manter só o envio bom: %d", n)
 	}
 }
@@ -355,8 +355,8 @@ func TestExecucaoOrfaDepoisDeReinicioEhMarcadaComoFalha(t *testing.T) {
 // ---------------------------------------------------------------- banco de dados (contêiner MySQL real + nuvem falsa)
 
 func TestJobDeBancoDeBuildAFimComRestauracaoRealENuvem(t *testing.T) {
-	if os.Getenv("CORUJA_TEST_DOCKER") != "1" {
-		t.Skip("CORUJA_TEST_DOCKER=1 não definido")
+	if os.Getenv("BRITOBACKUP_TEST_DOCKER") != "1" {
+		t.Skip("BRITOBACKUP_TEST_DOCKER=1 não definido")
 	}
 	dk := dockerapi.New("")
 	if !dk.Available(context.Background()) {
@@ -366,7 +366,7 @@ func TestJobDeBancoDeBuildAFimComRestauracaoRealENuvem(t *testing.T) {
 	if err := dk.Pull(ctx, "mysql:8.0"); err != nil {
 		t.Fatal(err)
 	}
-	src, err := dk.Create(ctx, dockerapi.CreateOptions{Image: "mysql:8.0", Env: []string{"MYSQL_ROOT_PASSWORD=segredo-e2e"}, Memory: 2 << 30, Labels: map[string]string{"coruja.test": "1"}})
+	src, err := dk.Create(ctx, dockerapi.CreateOptions{Image: "mysql:8.0", Env: []string{"MYSQL_ROOT_PASSWORD=segredo-e2e"}, Memory: 2 << 30, Labels: map[string]string{"britobackup.test": "1"}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -403,7 +403,7 @@ func TestJobDeBancoDeBuildAFimComRestauracaoRealENuvem(t *testing.T) {
 		t.Fatal(err)
 	}
 	j := &store.Job{Name: "bancos", AgentID: r.agent.ID, Kind: "database", Enabled: true, Cron: "0 0 1 1 *", Timezone: "UTC", Paths: []string{}, DestSubdir: "e2e",
-		Keep: 0, CloudAccountID: &cid, CloudFolder: "Coruja Backup/srv-e2e/bancos", CloudKeep: 2, DBSealed: sealed}
+		Keep: 0, CloudAccountID: &cid, CloudFolder: "BritoBackup/srv-e2e/bancos", CloudKeep: 2, DBSealed: sealed}
 	jid, err := r.st.CreateJob(ctx, j)
 	if err != nil {
 		t.Fatal(err)
@@ -421,11 +421,11 @@ func TestJobDeBancoDeBuildAFimComRestauracaoRealENuvem(t *testing.T) {
 			t.Errorf("log sem %q:\n%s", want, logs)
 		}
 	}
-	names := fake.Names("Coruja Backup/srv-e2e/bancos")
+	names := fake.Names("BritoBackup/srv-e2e/bancos")
 	if len(names) != 1 {
 		t.Fatalf("nuvem: %v", names)
 	}
-	gz, err := gzip.NewReader(bytes.NewReader(fake.Content("Coruja Backup/srv-e2e/bancos", names[0])))
+	gz, err := gzip.NewReader(bytes.NewReader(fake.Content("BritoBackup/srv-e2e/bancos", names[0])))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -490,7 +490,7 @@ func TestReenvioParaNuvemExtracaoEDownload(t *testing.T) {
 	if last := ls[len(ls)-1]; last.Seq < 10000 {
 		t.Fatalf("as linhas das ações ficam a partir de 10000: %d", last.Seq)
 	}
-	folder := "Coruja Backup/srv-e2e/reenvio"
+	folder := "BritoBackup/srv-e2e/reenvio"
 	if len(fake.Names(folder)) != 1 {
 		t.Fatalf("nuvem: %v", fake.Names(folder))
 	}
@@ -761,7 +761,7 @@ func TestDropboxDePontaAPonta(t *testing.T) {
 	if run = r.runNow(jid); run.Status != "ok" {
 		t.Fatalf("terceira execução: %+v\n%s", run, r.logs(run))
 	}
-	folder := "Coruja Backup/srv-e2e/dbx-job"
+	folder := "BritoBackup/srv-e2e/dbx-job"
 	if n := fake.Names(folder); len(n) != 2 {
 		t.Fatalf("retenção na nuvem deve manter 2: %v (%v)", n, r.logs(run))
 	}
@@ -918,7 +918,7 @@ func TestRestaurarDeBackupQueSoEstaNaNuvem(t *testing.T) {
 		t.Fatalf("o que veio da nuvem deveria ser apagado no fim: %v", ents)
 	}
 	// conteúdo adulterado na nuvem: recusado, sem deixar pasta de restauração
-	key := "Coruja Backup/srv-e2e/so-nuvem/" + run.OutputName
+	key := "BritoBackup/srv-e2e/so-nuvem/" + run.OutputName
 	orig := append([]byte(nil), fake.Files[key].Content...)
 	bad := append([]byte(nil), orig...)
 	for i := range bad {

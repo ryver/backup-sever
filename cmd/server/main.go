@@ -1,4 +1,4 @@
-// Coruja Backup · Server: orquestra agentes, agendamentos e nuvem; serve a interface web e o canal dos agentes.
+// BritoBackup · Server: orquestra agentes, agendamentos e nuvem; serve a interface web e o canal dos agentes.
 package main
 
 import (
@@ -16,21 +16,21 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/adminops"
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloudmgr"
-	"github.com/AprendendoLinux/corujabackup/internal/config"
-	"github.com/AprendendoLinux/corujabackup/internal/db"
-	"github.com/AprendendoLinux/corujabackup/internal/httpapi"
-	"github.com/AprendendoLinux/corujabackup/internal/localagent"
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/tlsutil"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
-	"github.com/AprendendoLinux/corujabackup/internal/webui"
+	"github.com/ryver/BritoBackup/internal/adminops"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloudmgr"
+	"github.com/ryver/BritoBackup/internal/config"
+	"github.com/ryver/BritoBackup/internal/db"
+	"github.com/ryver/BritoBackup/internal/httpapi"
+	"github.com/ryver/BritoBackup/internal/localagent"
+	"github.com/ryver/BritoBackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/tlsutil"
+	"github.com/ryver/BritoBackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/webui"
 )
 
 func main() {
@@ -229,7 +229,7 @@ func probe(listen string) int {
 	}
 	scheme := "http"
 	c := http.Client{Timeout: 3 * time.Second}
-	if os.Getenv("CORUJA_TLS_CERT") != "" {
+	if os.Getenv("BRITOBACKUP_TLS_CERT") != "" {
 		scheme = "https"
 		c.Transport = &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}} //nolint:gosec // só consulta o próprio processo (127.0.0.1)
 	}

@@ -11,9 +11,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/report"
-	"github.com/AprendendoLinux/corujabackup/internal/themepkg"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/report"
+	"github.com/ryver/BritoBackup/internal/themepkg"
+	"github.com/ryver/BritoBackup/internal/version"
 )
 
 const (
@@ -22,9 +22,9 @@ const (
 )
 
 var (
-	// Temas embutidos. Nomes antigos: "noturno" (o escuro da Coruja roxa) vira ametista + modo escuro; "onix" (o preto) é
-	// a Coruja desde a 0.0.34.
-	builtinThemes = map[string]bool{"coruja": true, "preto-verde": true, "ametista": true, "floresta": true, "oceano": true, "grafite": true, "bordo": true, "terracota": true}
+	// Temas embutidos. Nomes antigos: "noturno" (o escuro da BritoBackup roxa) vira ametista + modo escuro; "onix" (o preto) é
+	// a BritoBackup desde a 0.0.34.
+	builtinThemes = map[string]bool{"britobackup": true, "preto-verde": true, "ametista": true, "floresta": true, "oceano": true, "grafite": true, "bordo": true, "terracota": true}
 	themeModes    = map[string]bool{"auto": true, "light": true, "dark": true}
 	themeIDRE     = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{1,29}$`)
 	colorRE       = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
@@ -166,7 +166,7 @@ func (s *Server) importTheme(w http.ResponseWriter, r *http.Request, cu *ctxUser
 }
 
 func (s *Server) loadBrand(r *http.Request) (name, theme, mode string, themes []customTheme, logoType, logoHash string) {
-	name, theme, mode, themes = version.Name, "coruja", "auto", []customTheme{}
+	name, theme, mode, themes = version.Name, "britobackup", "auto", []customTheme{}
 	if s.Store == nil {
 		return
 	}
@@ -190,7 +190,7 @@ func (s *Server) loadBrand(r *http.Request) (name, theme, mode string, themes []
 			mode = "dark"
 		}
 	case "onix":
-		theme = "coruja"
+		theme = "britobackup"
 	}
 	if v := m["brand.themes"]; v != "" {
 		_ = json.Unmarshal([]byte(v), &themes)
@@ -336,10 +336,10 @@ func (s *Server) saveBranding(w http.ResponseWriter, r *http.Request, cu *ctxUse
 	case "noturno":
 		in.Theme, in.Mode = "ametista", "dark"
 	case "onix":
-		in.Theme = "coruja"
+		in.Theme = "britobackup"
 	}
 	if in.Theme == "" {
-		in.Theme = "coruja"
+		in.Theme = "britobackup"
 	}
 	if !builtinThemes[in.Theme] && !custom[in.Theme] {
 		writeErr(w, 400, "tema padrão inexistente")

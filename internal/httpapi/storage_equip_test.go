@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/cloudmgr"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/cloudmgr"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 func realClouds(e *env) *cloudmgr.Manager {
@@ -140,10 +140,10 @@ func TestPastaLocalIncompativelComWindows(t *testing.T) {
 	})["id"].(float64))
 	// o agente Linux continua podendo gravar no caminho do servidor
 	adm.mustOK("POST", "/api/jobs", map[string]any{"name": "bk-lin", "agent_id": lin.ID, "paths": []string{"/srv"}, "keep": 3,
-		"cloud_account_id": localID, "cloud_folder": "Coruja Backup/lin", "cloud_keep": 3, "format": "dir"})
+		"cloud_account_id": localID, "cloud_folder": "BritoBackup/lin", "cloud_keep": 3, "format": "dir"})
 	// o agente Windows é recusado, com uma mensagem que explica o motivo
 	code, m := adm.do("POST", "/api/jobs", map[string]any{"name": "bk-win", "agent_id": win.ID, "paths": []string{"/C/Users"}, "keep": 3,
-		"cloud_account_id": localID, "cloud_folder": "Coruja Backup/win", "cloud_keep": 3, "format": "dir"})
+		"cloud_account_id": localID, "cloud_folder": "BritoBackup/win", "cloud_keep": 3, "format": "dir"})
 	if code != 400 || !strings.Contains(m["error"].(string), "/backups/arquivos") || !strings.Contains(m["error"].(string), "Windows") {
 		t.Fatalf("job Windows em pasta local do Linux: %d %v", code, m)
 	}
@@ -154,7 +154,7 @@ func TestPastaLocalIncompativelComWindows(t *testing.T) {
 	}
 	adm.mustOK("POST", "/api/jobs", map[string]any{"name": "bk-win-local-ok", "agent_id": win.ID, "paths": []string{"/C/Users"}, "dest_subdir": "/D/Backups"})
 	// teste de gravação também recusa, antes de chamar o agente
-	code, m = adm.do("POST", "/api/clouds/"+itoa(int(localID))+"/write-test", map[string]any{"agent_id": win.ID, "folder": "Coruja Backup/win"})
+	code, m = adm.do("POST", "/api/clouds/"+itoa(int(localID))+"/write-test", map[string]any{"agent_id": win.ID, "folder": "BritoBackup/win"})
 	if code != 422 || !strings.Contains(m["error"].(string), "Windows") {
 		t.Fatalf("teste de gravação Windows em pasta local do Linux: %d %v", code, m)
 	}
@@ -163,7 +163,7 @@ func TestPastaLocalIncompativelComWindows(t *testing.T) {
 		"name": "Pasta do Windows", "config": map[string]any{"type": "local", "path": "/D/Backups"},
 	})["id"].(float64))
 	adm.mustOK("POST", "/api/jobs", map[string]any{"name": "bk-win-d", "agent_id": win.ID, "paths": []string{"/C/Users"}, "keep": 3,
-		"cloud_account_id": winLocal, "cloud_folder": "Coruja Backup/win", "cloud_keep": 3, "format": "dir"})
+		"cloud_account_id": winLocal, "cloud_folder": "BritoBackup/win", "cloud_keep": 3, "format": "dir"})
 }
 
 // A conversão dos storages antigos junta os do mesmo equipamento e mantém o caminho final de cada job idêntico.
@@ -258,7 +258,7 @@ func TestTestarGravacaoDoJob(t *testing.T) {
 	e.hub.callOut = []byte(`{"detail":"ok"}`)
 	adm.mustOK("POST", url, map[string]any{"agent_id": ag.ID, "share": "TI", "base": "bk", "job_name": "Meu Site"})
 	c := e.hub.calls[len(e.hub.calls)-1]
-	if !strings.HasPrefix(c, "dest_test:") || !strings.Contains(c, `"share":"TI"`) || !strings.Contains(c, `"base_path":"bk/Coruja Backup/srv-grava/meu-site"`) {
+	if !strings.HasPrefix(c, "dest_test:") || !strings.Contains(c, `"share":"TI"`) || !strings.Contains(c, `"base_path":"bk/BritoBackup/srv-grava/meu-site"`) {
 		t.Fatalf("pasta automática: %s", c)
 	}
 	adm.mustOK("POST", url, map[string]any{"agent_id": ag.ID, "share": "TI", "folder": "diarios/web"})

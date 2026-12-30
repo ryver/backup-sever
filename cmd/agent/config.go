@@ -1,12 +1,12 @@
 package main
 
-// Arquivo de configuração do agente instalado por pacote (0.0.36): /etc/coruja-agent/coruja-agent.conf, no formato
+// Arquivo de configuração do agente instalado por pacote (0.0.36): /etc/britobackup-agent/britobackup-agent.conf, no formato
 // CHAVE=valor (linhas com # são comentários; aspas em volta do valor são opcionais).
 //
 //	TOKEN=cb1....   token de matrícula, gerado no painel (uso único; relido a cada conexão, sem reiniciar: um token novo matricula de novo)
-//	PORTA=23847     porta em que o agente espera a conexão do Server (mudou: systemctl restart coruja-agent)
+//	PORTA=23847     porta em que o agente espera a conexão do Server (mudou: systemctl restart britobackup-agent)
 //
-// As opções avançadas usam os mesmos nomes das variáveis de ambiente (CORUJA_BACKUP_DIR, CORUJA_ALLOWED_PATHS...).
+// As opções avançadas usam os mesmos nomes das variáveis de ambiente (BRITOBACKUP_BACKUP_DIR, BRITOBACKUP_ALLOWED_PATHS...).
 // Uma variável já definida no ambiente vale mais que o arquivo.
 
 import (
@@ -23,9 +23,9 @@ import (
 // DefaultConfig é o arquivo de configuração do pacote .deb/.rpm (no Windows, o do instalador: veja platform_windows.go).
 var DefaultConfig = platformConfig
 
-// configPath devolve o arquivo de configuração a usar ("" = nenhum): CORUJA_CONFIG ou, se existir, o padrão do pacote.
+// configPath devolve o arquivo de configuração a usar ("" = nenhum): BRITOBACKUP_CONFIG ou, se existir, o padrão do pacote.
 func configPath() string {
-	if p := os.Getenv("CORUJA_CONFIG"); p != "" {
+	if p := os.Getenv("BRITOBACKUP_CONFIG"); p != "" {
 		return p
 	}
 	if _, err := os.Stat(DefaultConfig); err == nil {
@@ -81,9 +81,9 @@ func applyConfig(path string, vals map[string]string, log *slog.Logger) error {
 			if err != nil || p < 1 || p > 65535 {
 				return fmt.Errorf("%s: PORTA inválida (%q): use um número de 1 a 65535", path, v)
 			}
-			set("CORUJA_LISTEN", ":"+strconv.Itoa(p))
-		case strings.HasPrefix(k, "CORUJA_"):
-			if k == "CORUJA_CONFIG" {
+			set("BRITOBACKUP_LISTEN", ":"+strconv.Itoa(p))
+		case strings.HasPrefix(k, "BRITOBACKUP_"):
+			if k == "BRITOBACKUP_CONFIG" {
 				continue
 			}
 			set(k, v)

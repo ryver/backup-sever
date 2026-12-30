@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/AprendendoLinux/corujabackup/internal/diskspace"
+	"github.com/ryver/BritoBackup/internal/diskspace"
 	"io"
 	"io/fs"
 	"os"
@@ -41,7 +41,7 @@ func openLocal(c Config, env Env) (Conn, error) {
 		return &localConn{root: r, dir: dir, agentPath: c.Path, base: c.BasePath}, nil
 	}
 	if env.LocalRoot == "" {
-		return nil, errors.New("este agente não tem uma raiz para destinos locais (CORUJA_DEST_DIR)")
+		return nil, errors.New("este agente não tem uma raiz para destinos locais (BRITOBACKUP_DEST_DIR)")
 	}
 	r, err := os.OpenRoot(env.LocalRoot)
 	if err != nil {

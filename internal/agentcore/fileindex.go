@@ -224,7 +224,7 @@ func indexOf(m map[string]fileMeta) *fileIndex {
 // ---------------------------------------------------------------- no disco
 
 // snapMagic abre o formato binário (0.0.49); o formato antigo é um JSON (começa com "{").
-const snapMagic = "CORUJA-SNAP-3\n"
+const snapMagic = "BRITOBACKUP-SNAP-3\n"
 
 // writeSnapshot grava o retrato em fluxo: o cabeçalho (JSON com tudo menos os itens) e, por pasta (em ordem), o caminho
 // e os itens dela.

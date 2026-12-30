@@ -5,13 +5,13 @@ import (
 	"sync/atomic"
 )
 
-// Aplicativo OAuth padrão do Coruja Backup para o Google Drive: o usuário só autoriza a própria conta (código no navegador),
+// Aplicativo OAuth padrão do BritoBackup para o Google Drive: o usuário só autoriza a própria conta (código no navegador),
 // sem registrar aplicativo nem colar credenciais. O ID do cliente é público. O segredo NÃO fica no repositório: é injetado na
 // compilação das imagens oficiais (-ldflags -X) e é o "segredo" de um aplicativo do tipo TVs/dispositivos, que o Google
 // documenta como não confidencial. Em compilações sem o segredo (desenvolvimento, forks) o modo padrão fica desligado.
 var (
 	DefaultGoogleClientID     = "808370832157-1j2fn12fpednq018lqbiuvnd7c1v37v0.apps.googleusercontent.com"
-	DefaultGoogleClientSecret = "" // -X github.com/AprendendoLinux/corujabackup/internal/cloud.DefaultGoogleClientSecret=...
+	DefaultGoogleClientSecret = "" // -X github.com/ryver/BritoBackup/internal/cloud.DefaultGoogleClientSecret=...
 )
 
 // HasDefaultApp informa se há aplicativo padrão compilado para o tipo de nuvem.
@@ -26,7 +26,7 @@ var (
 	DefaultGoogleWebClientSecret = ""
 )
 
-// broker é a página pública que recebe a volta do provedor e entrega o código à janela do Coruja (veja site/). Não fica no
+// broker é a página pública que recebe a volta do provedor e entrega o código à janela do BritoBackup (veja site/). Não fica no
 // código: vem da configuração "oauth.broker_url" (Administração › Sistema; a instalação nasce com o endereço do projeto,
 // pela migração 018) e é lida a cada login, então trocar na tela vale na hora. Vazio = login por popup desligado.
 var broker atomic.Value

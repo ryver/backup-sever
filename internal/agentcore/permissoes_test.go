@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // "Liberar permissões (777)" na restauração: na pasta nova de restores/ e na extração, tudo fica 777 (com chmod explícito,

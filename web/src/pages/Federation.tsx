@@ -112,7 +112,7 @@ export default function Federation() {
         <div className="space-y-3">
           <div>
             <h2 className="font-semibold">Login corporativo (OAuth / OpenID Connect)</h2>
-            <p className="max-w-3xl text-sm text-muted">As pessoas entram com a conta da empresa (AD FS, Microsoft Entra ID, Keycloak…) ou do Google. No modo <b>usuário e senha</b>, a pessoa digita o login e a senha na própria tela do Coruja, que os manda ao provedor para conferir (nada fica gravado). No modo <b>botão</b>, ela entra pelo site do provedor (é o jeito do Google e de quem usa o MFA do provedor). O perfil vem das permissões, como no AD, e os usuários locais continuam entrando normalmente.</p>
+            <p className="max-w-3xl text-sm text-muted">As pessoas entram com a conta da empresa (AD FS, Microsoft Entra ID, Keycloak…) ou do Google. No modo <b>usuário e senha</b>, a pessoa digita o login e a senha na própria tela do BritoBackup, que os manda ao provedor para conferir (nada fica gravado). No modo <b>botão</b>, ela entra pelo site do provedor (é o jeito do Google e de quem usa o MFA do provedor). O perfil vem das permissões, como no AD, e os usuários locais continuam entrando normalmente.</p>
           </div>
           {info.base_url ? (
             <div>
@@ -122,7 +122,7 @@ export default function Federation() {
             </div>
           ) : (
             <div className="rounded-lg border border-accent/60 bg-accent/10 px-3 py-2 text-sm">
-              <b>Falta o endereço público do sistema.</b> No modo botão, o provedor devolve a pessoa para o Coruja por ele: configure-o em <a className="font-medium text-primary hover:underline" href="#/sistema">Administração › Sistema</a> (ex.: https://backup.suaempresa.com.br). O modo usuário e senha funciona sem ele.
+              <b>Falta o endereço público do sistema.</b> No modo botão, o provedor devolve a pessoa para o BritoBackup por ele: configure-o em <a className="font-medium text-primary hover:underline" href="#/sistema">Administração › Sistema</a> (ex.: https://backup.suaempresa.com.br). O modo usuário e senha funciona sem ele.
             </div>
           )}
         </div>
@@ -177,7 +177,7 @@ function ProviderCard({ p, info, reload, onResult }: { p: FedProvider; info: Fed
   }
   const rows: [string, string][] = [
     ['Tipo', KIND_LABEL[p.kind]], ['Emissor', p.issuer], ['ID do cliente', p.client_id], ['Segredo', p.has_secret ? 'salvo (oculto)' : 'nenhum (cliente público)'],
-    ['Como entra', p.login === 'password' ? 'usuário e senha na tela do Coruja' : 'botão (site do provedor)'],
+    ['Como entra', p.login === 'password' ? 'usuário e senha na tela do BritoBackup' : 'botão (site do provedor)'],
     ['Grupos', p.groups_claim ? `declaração "${p.groups_claim}"` : 'não usa (permissões por usuário ou domínio)'], ['Usuário', `declaração "${p.username_claim}"`],
   ]
   if (p.login === 'password' && p.login_domain) rows.push(['Domínio', `quem digitar só o usuário vira usuario@${p.login_domain}`])
@@ -281,7 +281,7 @@ function Editor({ form, info, hasSecret, onCancel, onSaved }: { form: Form; info
           {k !== 'google' && (
             <Field label="Como as pessoas entram">
               <select className={sel} value={f.login} onChange={(e) => set({ login: e.target.value as Mode })}>
-                <option value="password">Usuário e senha na tela do Coruja</option>
+                <option value="password">Usuário e senha na tela do BritoBackup</option>
                 <option value="redirect">Botão (pelo site do provedor, com MFA)</option>
               </select>
             </Field>
@@ -307,7 +307,7 @@ function Editor({ form, info, hasSecret, onCancel, onSaved }: { form: Form; info
         {adv && (
           <div className="grid gap-3 rounded-lg border border-border p-3 sm:grid-cols-2">
             <Field label="Escopos" hint='"openid" é incluído sempre.'><Input value={f.scopes} onChange={(e) => set({ scopes: e.target.value })} /></Field>
-            <Field label="Declaração do login" hint="Vira o usuário no Coruja (ex.: preferred_username, upn, email)."><Input value={f.username_claim} onChange={(e) => set({ username_claim: e.target.value })} /></Field>
+            <Field label="Declaração do login" hint="Vira o usuário no BritoBackup (ex.: preferred_username, upn, email)."><Input value={f.username_claim} onChange={(e) => set({ username_claim: e.target.value })} /></Field>
             <Field label="Declaração dos grupos" hint="Vazio = não usa grupos (permissões por usuário ou domínio)."><Input value={f.groups_claim} onChange={(e) => set({ groups_claim: e.target.value })} placeholder="groups" /></Field>
             <div>
               {k !== 'generic' && <label className="mb-1 flex items-center gap-2 text-sm"><input type="checkbox" checked={f.manual} onChange={(e) => set({ manual: e.target.checked, issuer: issuerOf(f) })} /> Informar o emissor à mão</label>}
@@ -432,7 +432,7 @@ function TestPanel({ r, providers, onClose, onChanged }: { r: TestResult; provid
               : <><b>Esta conta ainda não entraria:</b> nenhuma permissão bate. Dê acesso a um dos grupos abaixo, ao usuário ou ao domínio.</>}
           </div>
           <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-            {([['Login no Coruja', r.username], ['Nome', r.name || '—'], ['E-mail', r.email ? `${r.email}${r.email_verified ? ' (confirmado)' : ' (não confirmado)'}` : '—'], ['Identificador (sub)', r.subject]] as const).map(([k, v]) => (
+            {([['Login no BritoBackup', r.username], ['Nome', r.name || '—'], ['E-mail', r.email ? `${r.email}${r.email_verified ? ' (confirmado)' : ' (não confirmado)'}` : '—'], ['Identificador (sub)', r.subject]] as const).map(([k, v]) => (
               <div key={k} className="flex min-w-0 gap-2"><dt className="w-36 shrink-0 text-muted">{k}</dt><dd className="min-w-0 break-all font-medium">{v}</dd></div>
             ))}
           </dl>

@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud/cloudtest"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud/cloudtest"
 )
 
 func TestDropboxEnvioEmPartesRetomaEExpira(t *testing.T) {

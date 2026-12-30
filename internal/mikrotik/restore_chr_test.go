@@ -9,16 +9,16 @@ import (
 	"time"
 )
 
-// Restauração num RouterOS de verdade (um CHR em contêiner; veja docs/MIKROTIK.md): CORUJA_TEST_MIKROTIK=host,
-// com o usuário "coruja" (senha Senha-Coruja-123, num grupo próprio) já criado. Testa o .backup (a configuração feita
-// depois some), o "zerar e aplicar" do export (o usuário do Coruja é recriado, com o grupo original) e a recusa do
+// Restauração num RouterOS de verdade (um CHR em contêiner; veja docs/MIKROTIK.md): BRITOBACKUP_TEST_MIKROTIK=host,
+// com o usuário "britobackup" (senha Senha-BritoBackup-123, num grupo próprio) já criado. Testa o .backup (a configuração feita
+// depois some), o "zerar e aplicar" do export (o usuário do BritoBackup é recriado, com o grupo original) e a recusa do
 // /import num roteador que já tem configuração.
 func TestRestauracaoNoRouterOS(t *testing.T) {
-	host := os.Getenv("CORUJA_TEST_MIKROTIK")
+	host := os.Getenv("BRITOBACKUP_TEST_MIKROTIK")
 	if host == "" {
-		t.Skip("CORUJA_TEST_MIKROTIK não definido")
+		t.Skip("BRITOBACKUP_TEST_MIKROTIK não definido")
 	}
-	c := Config{Host: host, User: "coruja", Password: "Senha-Coruja-123"}
+	c := Config{Host: host, User: "britobackup", Password: "Senha-BritoBackup-123"}
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Minute)
 	defer cancel()
 	dial := func() *Router {
@@ -43,17 +43,17 @@ func TestRestauracaoNoRouterOS(t *testing.T) {
 	}
 	c.HostKey = info.HostKey
 	// o usuário de teste fica num grupo próprio (só as políticas do backup), como em produção
-	r.run(`:do { /user group add name=coruja-backup policy=ssh,ftp,read,write,policy,test,sensitive } on-error={}`)
-	r.run(`/user set [find name="coruja"] group=coruja-backup`)
+	r.run(`:do { /user group add name=britobackup policy=ssh,ftp,read,write,policy,test,sensitive } on-error={}`)
+	r.run(`/user set [find name="britobackup"] group=britobackup`)
 	r.run(`/system identity set name=sede-teste`)
 	r.run(`:do { /ip address add address=192.168.77.1/24 interface=ether1 comment=antes } on-error={}`)
 	r.run(`/ip address remove [find where comment~"depois"]`)
-	for _, f := range []string{"coruja-restaurar.rsc", "coruja-teste.rsc", "coruja-teste.backup"} {
+	for _, f := range []string{"britobackup-restaurar.rsc", "britobackup-teste.rsc", "britobackup-teste.backup"} {
 		r.Remove(f)
 	}
 	info.Identity = "sede-teste"
-	group := r.UserGroup("coruja")
-	if group != "coruja-backup" {
+	group := r.UserGroup("britobackup")
+	if group != "britobackup" {
 		t.Fatalf("grupo do usuário de teste: %q", group)
 	}
 	export, err := r.Export(info, true)
@@ -66,7 +66,7 @@ func TestRestauracaoNoRouterOS(t *testing.T) {
 	}
 	// 1) .backup: o que foi feito depois some; senha errada é recusada sem mexer no roteador
 	r.run(`/ip address add address=10.99.1.1/24 interface=ether1 comment=depois-backup`)
-	name, err := r.Upload("coruja-teste.backup", bk.Bytes())
+	name, err := r.Upload("britobackup-teste.backup", bk.Bytes())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -95,7 +95,7 @@ func TestRestauracaoNoRouterOS(t *testing.T) {
 	r.Remove(name)
 
 	// 2) /import num roteador com configuração: para com erro claro
-	sc, err := r.Upload("coruja-teste.rsc", export)
+	sc, err := r.Upload("britobackup-teste.rsc", export)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -104,13 +104,13 @@ func TestRestauracaoNoRouterOS(t *testing.T) {
 	}
 	r.Remove(sc)
 
-	// 3) zerar e aplicar: a configuração volta, o que foi feito depois some e o usuário do Coruja continua entrando
+	// 3) zerar e aplicar: a configuração volta, o que foi feito depois some e o usuário do BritoBackup continua entrando
 	r.run(`/ip address add address=10.99.2.1/24 interface=ether1 comment=depois-rsc`)
-	ex, err := r.Upload("coruja-export.rsc", ExportScript(export))
+	ex, err := r.Upload("britobackup-export.rsc", ExportScript(export))
 	if err != nil {
 		t.Fatal(err)
 	}
-	sc, err = r.Upload("coruja-restaurar.rsc", AccessScript(c, group, "", ex, "coruja-restaurar.rsc"))
+	sc, err = r.Upload("britobackup-restaurar.rsc", AccessScript(c, group, "", ex, "britobackup-restaurar.rsc"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -131,7 +131,7 @@ func TestRestauracaoNoRouterOS(t *testing.T) {
 	ra.Close()
 	back, err = WaitBack(ctx, 8*time.Minute, nil, c)
 	if err != nil {
-		t.Fatalf("depois de zerar, o usuário do Coruja deveria entrar de novo: %v", err)
+		t.Fatalf("depois de zerar, o usuário do BritoBackup deveria entrar de novo: %v", err)
 	}
 	c.HostKey = back.HostKey
 	r = dial()
@@ -145,8 +145,8 @@ func TestRestauracaoNoRouterOS(t *testing.T) {
 	if id, _ := r.Info(); id.Identity != info.Identity {
 		t.Fatalf("a identidade deveria voltar: %q (era %q)", id.Identity, info.Identity)
 	}
-	if g := r.UserGroup("coruja"); g != group {
-		t.Fatalf("o usuário do Coruja deveria voltar ao grupo %q: %q", group, g)
+	if g := r.UserGroup("britobackup"); g != group {
+		t.Fatalf("o usuário do BritoBackup deveria voltar ao grupo %q: %q", group, g)
 	}
 	if has(r, "depois-rsc") || !has(r, "antes") {
 		t.Fatal("depois de zerar e aplicar, só a configuração do backup deveria existir")

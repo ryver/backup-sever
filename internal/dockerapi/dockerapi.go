@@ -1,5 +1,5 @@
 // Package dockerapi é um cliente mínimo da Docker Engine API pelo socket Unix (sem depender do binário "docker").
-// Cobre só o que o Coruja Backup precisa: listar/inspecionar contêineres, executar comandos dentro deles (com
+// Cobre só o que o BritoBackup precisa: listar/inspecionar contêineres, executar comandos dentro deles (com
 // entrada/saída por streaming) e criar/remover contêineres descartáveis para o teste de restauração.
 package dockerapi
 

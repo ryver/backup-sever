@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.6
 // 	protoc        v6.31.1
-// source: coruja/v1/agent.proto
+// source: britobackup/v1/agent.proto
 
 package pb
 
@@ -54,11 +54,11 @@ func (x RunReport_State) String() string {
 }
 
 func (RunReport_State) Descriptor() protoreflect.EnumDescriptor {
-	return file_coruja_v1_agent_proto_enumTypes[0].Descriptor()
+	return file_britobackup_v1_agent_proto_enumTypes[0].Descriptor()
 }
 
 func (RunReport_State) Type() protoreflect.EnumType {
-	return &file_coruja_v1_agent_proto_enumTypes[0]
+	return &file_britobackup_v1_agent_proto_enumTypes[0]
 }
 
 func (x RunReport_State) Number() protoreflect.EnumNumber {
@@ -67,7 +67,7 @@ func (x RunReport_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RunReport_State.Descriptor instead.
 func (RunReport_State) EnumDescriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{23, 0}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{23, 0}
 }
 
 type FetchRequest struct {
@@ -83,7 +83,7 @@ type FetchRequest struct {
 
 func (x *FetchRequest) Reset() {
 	*x = FetchRequest{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[0]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -95,7 +95,7 @@ func (x *FetchRequest) String() string {
 func (*FetchRequest) ProtoMessage() {}
 
 func (x *FetchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[0]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -108,7 +108,7 @@ func (x *FetchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchRequest.ProtoReflect.Descriptor instead.
 func (*FetchRequest) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{0}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *FetchRequest) GetJobId() int64 {
@@ -157,7 +157,7 @@ type FetchChunk struct {
 
 func (x *FetchChunk) Reset() {
 	*x = FetchChunk{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[1]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -169,7 +169,7 @@ func (x *FetchChunk) String() string {
 func (*FetchChunk) ProtoMessage() {}
 
 func (x *FetchChunk) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[1]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -182,7 +182,7 @@ func (x *FetchChunk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FetchChunk.ProtoReflect.Descriptor instead.
 func (*FetchChunk) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{1}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *FetchChunk) GetSize() int64 {
@@ -212,7 +212,7 @@ type DownloadChunk struct {
 
 func (x *DownloadChunk) Reset() {
 	*x = DownloadChunk{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[2]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -224,7 +224,7 @@ func (x *DownloadChunk) String() string {
 func (*DownloadChunk) ProtoMessage() {}
 
 func (x *DownloadChunk) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[2]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -237,7 +237,7 @@ func (x *DownloadChunk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadChunk.ProtoReflect.Descriptor instead.
 func (*DownloadChunk) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{2}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *DownloadChunk) GetId() string {
@@ -276,7 +276,7 @@ type DownloadDone struct {
 
 func (x *DownloadDone) Reset() {
 	*x = DownloadDone{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[3]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -288,7 +288,7 @@ func (x *DownloadDone) String() string {
 func (*DownloadDone) ProtoMessage() {}
 
 func (x *DownloadDone) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[3]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -301,7 +301,7 @@ func (x *DownloadDone) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadDone.ProtoReflect.Descriptor instead.
 func (*DownloadDone) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{3}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{3}
 }
 
 type EnrollRequest struct {
@@ -317,7 +317,7 @@ type EnrollRequest struct {
 
 func (x *EnrollRequest) Reset() {
 	*x = EnrollRequest{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[4]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -329,7 +329,7 @@ func (x *EnrollRequest) String() string {
 func (*EnrollRequest) ProtoMessage() {}
 
 func (x *EnrollRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[4]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -342,7 +342,7 @@ func (x *EnrollRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnrollRequest.ProtoReflect.Descriptor instead.
 func (*EnrollRequest) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{4}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *EnrollRequest) GetToken() string {
@@ -391,7 +391,7 @@ type EnrollResponse struct {
 
 func (x *EnrollResponse) Reset() {
 	*x = EnrollResponse{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[5]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -403,7 +403,7 @@ func (x *EnrollResponse) String() string {
 func (*EnrollResponse) ProtoMessage() {}
 
 func (x *EnrollResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[5]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -416,7 +416,7 @@ func (x *EnrollResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnrollResponse.ProtoReflect.Descriptor instead.
 func (*EnrollResponse) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{5}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *EnrollResponse) GetAgentId() int64 {
@@ -458,7 +458,7 @@ type AgentMessage struct {
 
 func (x *AgentMessage) Reset() {
 	*x = AgentMessage{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[6]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -470,7 +470,7 @@ func (x *AgentMessage) String() string {
 func (*AgentMessage) ProtoMessage() {}
 
 func (x *AgentMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[6]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -483,7 +483,7 @@ func (x *AgentMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentMessage.ProtoReflect.Descriptor instead.
 func (*AgentMessage) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{6}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *AgentMessage) GetBody() isAgentMessage_Body {
@@ -616,7 +616,7 @@ type Hello struct {
 
 func (x *Hello) Reset() {
 	*x = Hello{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[7]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -628,7 +628,7 @@ func (x *Hello) String() string {
 func (*Hello) ProtoMessage() {}
 
 func (x *Hello) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[7]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -641,7 +641,7 @@ func (x *Hello) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Hello.ProtoReflect.Descriptor instead.
 func (*Hello) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{7}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Hello) GetAgentVersion() string {
@@ -697,7 +697,7 @@ type Heartbeat struct {
 
 func (x *Heartbeat) Reset() {
 	*x = Heartbeat{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[8]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -709,7 +709,7 @@ func (x *Heartbeat) String() string {
 func (*Heartbeat) ProtoMessage() {}
 
 func (x *Heartbeat) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[8]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -722,7 +722,7 @@ func (x *Heartbeat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Heartbeat.ProtoReflect.Descriptor instead.
 func (*Heartbeat) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{8}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Heartbeat) GetUnixMs() int64 {
@@ -768,7 +768,7 @@ type ServerMessage struct {
 
 func (x *ServerMessage) Reset() {
 	*x = ServerMessage{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[9]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -780,7 +780,7 @@ func (x *ServerMessage) String() string {
 func (*ServerMessage) ProtoMessage() {}
 
 func (x *ServerMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[9]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -793,7 +793,7 @@ func (x *ServerMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerMessage.ProtoReflect.Descriptor instead.
 func (*ServerMessage) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{9}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ServerMessage) GetBody() isServerMessage_Body {
@@ -982,7 +982,7 @@ type Welcome struct {
 
 func (x *Welcome) Reset() {
 	*x = Welcome{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[10]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -994,7 +994,7 @@ func (x *Welcome) String() string {
 func (*Welcome) ProtoMessage() {}
 
 func (x *Welcome) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[10]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1007,7 +1007,7 @@ func (x *Welcome) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Welcome.ProtoReflect.Descriptor instead.
 func (*Welcome) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{10}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Welcome) GetServerVersion() string {
@@ -1033,7 +1033,7 @@ type Ack struct {
 
 func (x *Ack) Reset() {
 	*x = Ack{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[11]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1045,7 +1045,7 @@ func (x *Ack) String() string {
 func (*Ack) ProtoMessage() {}
 
 func (x *Ack) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[11]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1058,7 +1058,7 @@ func (x *Ack) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Ack.ProtoReflect.Descriptor instead.
 func (*Ack) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{11}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Ack) GetUnixMs() int64 {
@@ -1077,7 +1077,7 @@ type Revoked struct {
 
 func (x *Revoked) Reset() {
 	*x = Revoked{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[12]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1089,7 +1089,7 @@ func (x *Revoked) String() string {
 func (*Revoked) ProtoMessage() {}
 
 func (x *Revoked) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[12]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1102,7 +1102,7 @@ func (x *Revoked) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Revoked.ProtoReflect.Descriptor instead.
 func (*Revoked) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{12}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *Revoked) GetReason() string {
@@ -1152,7 +1152,7 @@ type JobSpec struct {
 
 func (x *JobSpec) Reset() {
 	*x = JobSpec{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[13]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1164,7 +1164,7 @@ func (x *JobSpec) String() string {
 func (*JobSpec) ProtoMessage() {}
 
 func (x *JobSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[13]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1177,7 +1177,7 @@ func (x *JobSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobSpec.ProtoReflect.Descriptor instead.
 func (*JobSpec) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{13}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *JobSpec) GetJobId() int64 {
@@ -1363,7 +1363,7 @@ type CopySpec struct {
 
 func (x *CopySpec) Reset() {
 	*x = CopySpec{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[14]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1375,7 +1375,7 @@ func (x *CopySpec) String() string {
 func (*CopySpec) ProtoMessage() {}
 
 func (x *CopySpec) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[14]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1388,7 +1388,7 @@ func (x *CopySpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CopySpec.ProtoReflect.Descriptor instead.
 func (*CopySpec) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{14}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CopySpec) GetCopyId() int64 {
@@ -1442,7 +1442,7 @@ type CopyResult struct {
 
 func (x *CopyResult) Reset() {
 	*x = CopyResult{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[15]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1454,7 +1454,7 @@ func (x *CopyResult) String() string {
 func (*CopyResult) ProtoMessage() {}
 
 func (x *CopyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[15]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1467,7 +1467,7 @@ func (x *CopyResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CopyResult.ProtoReflect.Descriptor instead.
 func (*CopyResult) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{15}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CopyResult) GetCopyId() int64 {
@@ -1538,7 +1538,7 @@ type MikrotikSpec struct {
 
 func (x *MikrotikSpec) Reset() {
 	*x = MikrotikSpec{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[16]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1550,7 +1550,7 @@ func (x *MikrotikSpec) String() string {
 func (*MikrotikSpec) ProtoMessage() {}
 
 func (x *MikrotikSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[16]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1563,7 +1563,7 @@ func (x *MikrotikSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MikrotikSpec.ProtoReflect.Descriptor instead.
 func (*MikrotikSpec) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{16}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *MikrotikSpec) GetHost() string {
@@ -1652,7 +1652,7 @@ type DestSpec struct {
 
 func (x *DestSpec) Reset() {
 	*x = DestSpec{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[17]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1664,7 +1664,7 @@ func (x *DestSpec) String() string {
 func (*DestSpec) ProtoMessage() {}
 
 func (x *DestSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[17]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1677,7 +1677,7 @@ func (x *DestSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DestSpec.ProtoReflect.Descriptor instead.
 func (*DestSpec) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{17}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DestSpec) GetType() string {
@@ -1731,7 +1731,7 @@ type SyncJobs struct {
 
 func (x *SyncJobs) Reset() {
 	*x = SyncJobs{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[18]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1743,7 +1743,7 @@ func (x *SyncJobs) String() string {
 func (*SyncJobs) ProtoMessage() {}
 
 func (x *SyncJobs) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[18]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1756,7 +1756,7 @@ func (x *SyncJobs) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncJobs.ProtoReflect.Descriptor instead.
 func (*SyncJobs) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{18}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SyncJobs) GetJobs() []*JobSpec {
@@ -1780,7 +1780,7 @@ type RunNow struct {
 
 func (x *RunNow) Reset() {
 	*x = RunNow{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[19]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1792,7 +1792,7 @@ func (x *RunNow) String() string {
 func (*RunNow) ProtoMessage() {}
 
 func (x *RunNow) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[19]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1805,7 +1805,7 @@ func (x *RunNow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunNow.ProtoReflect.Descriptor instead.
 func (*RunNow) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{19}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *RunNow) GetJobId() int64 {
@@ -1849,7 +1849,7 @@ type CancelRun struct {
 
 func (x *CancelRun) Reset() {
 	*x = CancelRun{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[20]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1861,7 +1861,7 @@ func (x *CancelRun) String() string {
 func (*CancelRun) ProtoMessage() {}
 
 func (x *CancelRun) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[20]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1874,7 +1874,7 @@ func (x *CancelRun) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelRun.ProtoReflect.Descriptor instead.
 func (*CancelRun) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{20}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CancelRun) GetRunUid() string {
@@ -1900,7 +1900,7 @@ type ReportAck struct {
 
 func (x *ReportAck) Reset() {
 	*x = ReportAck{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[21]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1912,7 +1912,7 @@ func (x *ReportAck) String() string {
 func (*ReportAck) ProtoMessage() {}
 
 func (x *ReportAck) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[21]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1925,7 +1925,7 @@ func (x *ReportAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportAck.ProtoReflect.Descriptor instead.
 func (*ReportAck) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{21}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ReportAck) GetRunUid() string {
@@ -1947,7 +1947,7 @@ type LogLine struct {
 
 func (x *LogLine) Reset() {
 	*x = LogLine{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[22]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1959,7 +1959,7 @@ func (x *LogLine) String() string {
 func (*LogLine) ProtoMessage() {}
 
 func (x *LogLine) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[22]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1972,7 +1972,7 @@ func (x *LogLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogLine.ProtoReflect.Descriptor instead.
 func (*LogLine) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{22}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *LogLine) GetSeq() int32 {
@@ -2009,7 +2009,7 @@ type RunReport struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	RunUid          string                 `protobuf:"bytes,1,opt,name=run_uid,json=runUid,proto3" json:"run_uid,omitempty"`
 	JobId           int64                  `protobuf:"varint,2,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
-	State           RunReport_State        `protobuf:"varint,3,opt,name=state,proto3,enum=coruja.v1.RunReport_State" json:"state,omitempty"`
+	State           RunReport_State        `protobuf:"varint,3,opt,name=state,proto3,enum=britobackup.v1.RunReport_State" json:"state,omitempty"`
 	Trigger         string                 `protobuf:"bytes,4,opt,name=trigger,proto3" json:"trigger,omitempty"`                                        // "schedule" | "manual"
 	ScheduledForMs  int64                  `protobuf:"varint,5,opt,name=scheduled_for_ms,json=scheduledForMs,proto3" json:"scheduled_for_ms,omitempty"` // horário previsto (agendados); 0 nos manuais
 	StartedMs       int64                  `protobuf:"varint,6,opt,name=started_ms,json=startedMs,proto3" json:"started_ms,omitempty"`
@@ -2048,7 +2048,7 @@ type RunReport struct {
 
 func (x *RunReport) Reset() {
 	*x = RunReport{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[23]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2060,7 +2060,7 @@ func (x *RunReport) String() string {
 func (*RunReport) ProtoMessage() {}
 
 func (x *RunReport) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[23]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2073,7 +2073,7 @@ func (x *RunReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunReport.ProtoReflect.Descriptor instead.
 func (*RunReport) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{23}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RunReport) GetRunUid() string {
@@ -2321,7 +2321,7 @@ type UploadRequest struct {
 
 func (x *UploadRequest) Reset() {
 	*x = UploadRequest{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[24]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2333,7 +2333,7 @@ func (x *UploadRequest) String() string {
 func (*UploadRequest) ProtoMessage() {}
 
 func (x *UploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[24]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2346,7 +2346,7 @@ func (x *UploadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadRequest.ProtoReflect.Descriptor instead.
 func (*UploadRequest) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{24}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *UploadRequest) GetRequestId() string {
@@ -2409,7 +2409,7 @@ type UploadSession struct {
 
 func (x *UploadSession) Reset() {
 	*x = UploadSession{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[25]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2421,7 +2421,7 @@ func (x *UploadSession) String() string {
 func (*UploadSession) ProtoMessage() {}
 
 func (x *UploadSession) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[25]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2434,7 +2434,7 @@ func (x *UploadSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadSession.ProtoReflect.Descriptor instead.
 func (*UploadSession) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{25}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *UploadSession) GetRequestId() string {
@@ -2529,7 +2529,7 @@ type UploadDone struct {
 
 func (x *UploadDone) Reset() {
 	*x = UploadDone{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[26]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2541,7 +2541,7 @@ func (x *UploadDone) String() string {
 func (*UploadDone) ProtoMessage() {}
 
 func (x *UploadDone) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[26]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2554,7 +2554,7 @@ func (x *UploadDone) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadDone.ProtoReflect.Descriptor instead.
 func (*UploadDone) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{26}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UploadDone) GetRequestId() string {
@@ -2670,7 +2670,7 @@ type UploadVerdict struct {
 
 func (x *UploadVerdict) Reset() {
 	*x = UploadVerdict{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[27]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2682,7 +2682,7 @@ func (x *UploadVerdict) String() string {
 func (*UploadVerdict) ProtoMessage() {}
 
 func (x *UploadVerdict) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[27]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2695,7 +2695,7 @@ func (x *UploadVerdict) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadVerdict.ProtoReflect.Descriptor instead.
 func (*UploadVerdict) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{27}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *UploadVerdict) GetRequestId() string {
@@ -2770,7 +2770,7 @@ type DbSpec struct {
 
 func (x *DbSpec) Reset() {
 	*x = DbSpec{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[28]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2782,7 +2782,7 @@ func (x *DbSpec) String() string {
 func (*DbSpec) ProtoMessage() {}
 
 func (x *DbSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[28]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2795,7 +2795,7 @@ func (x *DbSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DbSpec.ProtoReflect.Descriptor instead.
 func (*DbSpec) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{28}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *DbSpec) GetEngine() string {
@@ -2901,7 +2901,7 @@ type Rpc struct {
 
 func (x *Rpc) Reset() {
 	*x = Rpc{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[29]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2913,7 +2913,7 @@ func (x *Rpc) String() string {
 func (*Rpc) ProtoMessage() {}
 
 func (x *Rpc) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[29]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2926,7 +2926,7 @@ func (x *Rpc) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Rpc.ProtoReflect.Descriptor instead.
 func (*Rpc) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{29}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Rpc) GetId() string {
@@ -2962,7 +2962,7 @@ type RpcResult struct {
 
 func (x *RpcResult) Reset() {
 	*x = RpcResult{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[30]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2974,7 +2974,7 @@ func (x *RpcResult) String() string {
 func (*RpcResult) ProtoMessage() {}
 
 func (x *RpcResult) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[30]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2987,7 +2987,7 @@ func (x *RpcResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RpcResult.ProtoReflect.Descriptor instead.
 func (*RpcResult) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{30}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *RpcResult) GetId() string {
@@ -3057,7 +3057,7 @@ type AgentAction struct {
 
 func (x *AgentAction) Reset() {
 	*x = AgentAction{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[31]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3069,7 +3069,7 @@ func (x *AgentAction) String() string {
 func (*AgentAction) ProtoMessage() {}
 
 func (x *AgentAction) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[31]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3082,7 +3082,7 @@ func (x *AgentAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentAction.ProtoReflect.Descriptor instead.
 func (*AgentAction) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{31}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *AgentAction) GetId() string {
@@ -3287,7 +3287,7 @@ type MikrotikRestore struct {
 
 func (x *MikrotikRestore) Reset() {
 	*x = MikrotikRestore{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[32]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3299,7 +3299,7 @@ func (x *MikrotikRestore) String() string {
 func (*MikrotikRestore) ProtoMessage() {}
 
 func (x *MikrotikRestore) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[32]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3312,7 +3312,7 @@ func (x *MikrotikRestore) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MikrotikRestore.ProtoReflect.Descriptor instead.
 func (*MikrotikRestore) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{32}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *MikrotikRestore) GetFile() string {
@@ -3358,7 +3358,7 @@ type DbTarget struct {
 
 func (x *DbTarget) Reset() {
 	*x = DbTarget{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[33]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3370,7 +3370,7 @@ func (x *DbTarget) String() string {
 func (*DbTarget) ProtoMessage() {}
 
 func (x *DbTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[33]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3383,7 +3383,7 @@ func (x *DbTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DbTarget.ProtoReflect.Descriptor instead.
 func (*DbTarget) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{33}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *DbTarget) GetMode() string {
@@ -3460,7 +3460,7 @@ type ActionLog struct {
 
 func (x *ActionLog) Reset() {
 	*x = ActionLog{}
-	mi := &file_coruja_v1_agent_proto_msgTypes[34]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3472,7 +3472,7 @@ func (x *ActionLog) String() string {
 func (*ActionLog) ProtoMessage() {}
 
 func (x *ActionLog) ProtoReflect() protoreflect.Message {
-	mi := &file_coruja_v1_agent_proto_msgTypes[34]
+	mi := &file_britobackup_v1_agent_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3485,7 +3485,7 @@ func (x *ActionLog) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActionLog.ProtoReflect.Descriptor instead.
 func (*ActionLog) Descriptor() ([]byte, []int) {
-	return file_coruja_v1_agent_proto_rawDescGZIP(), []int{34}
+	return file_britobackup_v1_agent_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ActionLog) GetRunUid() string {
@@ -3649,11 +3649,11 @@ func (x *ActionLog) GetHostKey() string {
 	return ""
 }
 
-var File_coruja_v1_agent_proto protoreflect.FileDescriptor
+var File_britobackup_v1_agent_proto protoreflect.FileDescriptor
 
-const file_coruja_v1_agent_proto_rawDesc = "" +
+const file_britobackup_v1_agent_proto_rawDesc = "" +
 	"\n" +
-	"\x15coruja/v1/agent.proto\x12\tcoruja.v1\"\x8b\x01\n" +
+	"\x1abritobackup/v1/agent.proto\x12\x0ebritobackup.v1\"\x8b\x01\n" +
 	"\fFetchRequest\x12\x15\n" +
 	"\x06job_id\x18\x01 \x01(\x03R\x05jobId\x12\x1b\n" +
 	"\tfile_name\x18\x02 \x01(\tR\bfileName\x12\x16\n" +
@@ -3681,19 +3681,19 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\n" +
 	"credential\x18\x02 \x01(\tR\n" +
 	"credential\x12%\n" +
-	"\x0eserver_version\x18\x03 \x01(\tR\rserverVersion\"\x98\x03\n" +
-	"\fAgentMessage\x12(\n" +
-	"\x05hello\x18\x01 \x01(\v2\x10.coruja.v1.HelloH\x00R\x05hello\x124\n" +
-	"\theartbeat\x18\x02 \x01(\v2\x14.coruja.v1.HeartbeatH\x00R\theartbeat\x125\n" +
+	"\x0eserver_version\x18\x03 \x01(\tR\rserverVersion\"\xbb\x03\n" +
+	"\fAgentMessage\x12-\n" +
+	"\x05hello\x18\x01 \x01(\v2\x15.britobackup.v1.HelloH\x00R\x05hello\x129\n" +
+	"\theartbeat\x18\x02 \x01(\v2\x19.britobackup.v1.HeartbeatH\x00R\theartbeat\x12:\n" +
 	"\n" +
-	"run_report\x18\x03 \x01(\v2\x14.coruja.v1.RunReportH\x00R\trunReport\x12A\n" +
-	"\x0eupload_request\x18\x04 \x01(\v2\x18.coruja.v1.UploadRequestH\x00R\ruploadRequest\x128\n" +
-	"\vupload_done\x18\x05 \x01(\v2\x15.coruja.v1.UploadDoneH\x00R\n" +
-	"uploadDone\x125\n" +
+	"run_report\x18\x03 \x01(\v2\x19.britobackup.v1.RunReportH\x00R\trunReport\x12F\n" +
+	"\x0eupload_request\x18\x04 \x01(\v2\x1d.britobackup.v1.UploadRequestH\x00R\ruploadRequest\x12=\n" +
+	"\vupload_done\x18\x05 \x01(\v2\x1a.britobackup.v1.UploadDoneH\x00R\n" +
+	"uploadDone\x12:\n" +
 	"\n" +
-	"rpc_result\x18\x06 \x01(\v2\x14.coruja.v1.RpcResultH\x00R\trpcResult\x125\n" +
+	"rpc_result\x18\x06 \x01(\v2\x19.britobackup.v1.RpcResultH\x00R\trpcResult\x12:\n" +
 	"\n" +
-	"action_log\x18\a \x01(\v2\x14.coruja.v1.ActionLogH\x00R\tactionLogB\x06\n" +
+	"action_log\x18\a \x01(\v2\x19.britobackup.v1.ActionLogH\x00R\tactionLogB\x06\n" +
 	"\x04body\"\xb8\x01\n" +
 	"\x05Hello\x12#\n" +
 	"\ragent_version\x18\x01 \x01(\tR\fagentVersion\x12\x1a\n" +
@@ -3706,22 +3706,22 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\tHeartbeat\x12\x17\n" +
 	"\aunix_ms\x18\x01 \x01(\x03R\x06unixMs\x12%\n" +
 	"\x0euptime_seconds\x18\x02 \x01(\x03R\ruptimeSeconds\x12\x14\n" +
-	"\x05load1\x18\x03 \x01(\x01R\x05load1\"\xc7\x04\n" +
-	"\rServerMessage\x12.\n" +
-	"\awelcome\x18\x01 \x01(\v2\x12.coruja.v1.WelcomeH\x00R\awelcome\x12\"\n" +
-	"\x03ack\x18\x02 \x01(\v2\x0e.coruja.v1.AckH\x00R\x03ack\x12.\n" +
-	"\arevoked\x18\x03 \x01(\v2\x12.coruja.v1.RevokedH\x00R\arevoked\x122\n" +
-	"\tsync_jobs\x18\x04 \x01(\v2\x13.coruja.v1.SyncJobsH\x00R\bsyncJobs\x12,\n" +
-	"\arun_now\x18\x05 \x01(\v2\x11.coruja.v1.RunNowH\x00R\x06runNow\x125\n" +
+	"\x05load1\x18\x03 \x01(\x01R\x05load1\"\xfe\x04\n" +
+	"\rServerMessage\x123\n" +
+	"\awelcome\x18\x01 \x01(\v2\x17.britobackup.v1.WelcomeH\x00R\awelcome\x12'\n" +
+	"\x03ack\x18\x02 \x01(\v2\x13.britobackup.v1.AckH\x00R\x03ack\x123\n" +
+	"\arevoked\x18\x03 \x01(\v2\x17.britobackup.v1.RevokedH\x00R\arevoked\x127\n" +
+	"\tsync_jobs\x18\x04 \x01(\v2\x18.britobackup.v1.SyncJobsH\x00R\bsyncJobs\x121\n" +
+	"\arun_now\x18\x05 \x01(\v2\x16.britobackup.v1.RunNowH\x00R\x06runNow\x12:\n" +
 	"\n" +
-	"cancel_run\x18\x06 \x01(\v2\x14.coruja.v1.CancelRunH\x00R\tcancelRun\x125\n" +
+	"cancel_run\x18\x06 \x01(\v2\x19.britobackup.v1.CancelRunH\x00R\tcancelRun\x12:\n" +
 	"\n" +
-	"report_ack\x18\a \x01(\v2\x14.coruja.v1.ReportAckH\x00R\treportAck\x12A\n" +
-	"\x0eupload_session\x18\b \x01(\v2\x18.coruja.v1.UploadSessionH\x00R\ruploadSession\x12A\n" +
-	"\x0eupload_verdict\x18\t \x01(\v2\x18.coruja.v1.UploadVerdictH\x00R\ruploadVerdict\x12\"\n" +
+	"report_ack\x18\a \x01(\v2\x19.britobackup.v1.ReportAckH\x00R\treportAck\x12F\n" +
+	"\x0eupload_session\x18\b \x01(\v2\x1d.britobackup.v1.UploadSessionH\x00R\ruploadSession\x12F\n" +
+	"\x0eupload_verdict\x18\t \x01(\v2\x1d.britobackup.v1.UploadVerdictH\x00R\ruploadVerdict\x12'\n" +
 	"\x03rpc\x18\n" +
-	" \x01(\v2\x0e.coruja.v1.RpcH\x00R\x03rpc\x120\n" +
-	"\x06action\x18\v \x01(\v2\x16.coruja.v1.AgentActionH\x00R\x06actionB\x06\n" +
+	" \x01(\v2\x13.britobackup.v1.RpcH\x00R\x03rpc\x125\n" +
+	"\x06action\x18\v \x01(\v2\x1b.britobackup.v1.AgentActionH\x00R\x06actionB\x06\n" +
 	"\x04body\"]\n" +
 	"\aWelcome\x12%\n" +
 	"\x0eserver_version\x18\x01 \x01(\tR\rserverVersion\x12+\n" +
@@ -3729,7 +3729,7 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\x03Ack\x12\x17\n" +
 	"\aunix_ms\x18\x01 \x01(\x03R\x06unixMs\"!\n" +
 	"\aRevoked\x12\x16\n" +
-	"\x06reason\x18\x01 \x01(\tR\x06reason\"\xd9\x05\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reason\"\xed\x05\n" +
 	"\aJobSpec\x12\x15\n" +
 	"\x06job_id\x18\x01 \x01(\x03R\x05jobId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -3745,26 +3745,26 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	" \x01(\x05R\x04keep\x12\x18\n" +
 	"\aversion\x18\v \x01(\x05R\aversion\x12(\n" +
 	"\x10cloud_account_id\x18\f \x01(\x03R\x0ecloudAccountId\x12!\n" +
-	"\fcloud_folder\x18\r \x01(\tR\vcloudFolder\x12!\n" +
-	"\x02db\x18\x0e \x01(\v2\x11.coruja.v1.DbSpecR\x02db\x12'\n" +
-	"\x04dest\x18\x0f \x01(\v2\x13.coruja.v1.DestSpecR\x04dest\x12\x1f\n" +
+	"\fcloud_folder\x18\r \x01(\tR\vcloudFolder\x12&\n" +
+	"\x02db\x18\x0e \x01(\v2\x16.britobackup.v1.DbSpecR\x02db\x12,\n" +
+	"\x04dest\x18\x0f \x01(\v2\x18.britobackup.v1.DestSpecR\x04dest\x12\x1f\n" +
 	"\vbackup_mode\x18\x10 \x01(\tR\n" +
 	"backupMode\x12!\n" +
-	"\ffull_weekday\x18\x11 \x01(\x05R\vfullWeekday\x123\n" +
-	"\bmikrotik\x18\x12 \x01(\v2\x17.coruja.v1.MikrotikSpecR\bmikrotik\x12\x16\n" +
+	"\ffull_weekday\x18\x11 \x01(\x05R\vfullWeekday\x128\n" +
+	"\bmikrotik\x18\x12 \x01(\v2\x1c.britobackup.v1.MikrotikSpecR\bmikrotik\x12\x16\n" +
 	"\x06format\x18\x13 \x01(\tR\x06format\x12\x14\n" +
 	"\x05steps\x18\x14 \x03(\x03R\x05steps\x12\x1d\n" +
 	"\n" +
 	"step_label\x18\x15 \x01(\tR\tstepLabel\x12\x1f\n" +
 	"\vfile_prefix\x18\x16 \x01(\tR\n" +
-	"filePrefix\x12+\n" +
-	"\x06copies\x18\x17 \x03(\v2\x13.coruja.v1.CopySpecR\x06copies\x12\x17\n" +
-	"\acopy_id\x18\x18 \x01(\x03R\x06copyId\"\xaf\x01\n" +
+	"filePrefix\x120\n" +
+	"\x06copies\x18\x17 \x03(\v2\x18.britobackup.v1.CopySpecR\x06copies\x12\x17\n" +
+	"\acopy_id\x18\x18 \x01(\x03R\x06copyId\"\xb4\x01\n" +
 	"\bCopySpec\x12\x17\n" +
 	"\acopy_id\x18\x01 \x01(\x03R\x06copyId\x12(\n" +
 	"\x10cloud_account_id\x18\x02 \x01(\x03R\x0ecloudAccountId\x12!\n" +
-	"\fcloud_folder\x18\x03 \x01(\tR\vcloudFolder\x12'\n" +
-	"\x04dest\x18\x04 \x01(\v2\x13.coruja.v1.DestSpecR\x04dest\x12\x14\n" +
+	"\fcloud_folder\x18\x03 \x01(\tR\vcloudFolder\x12,\n" +
+	"\x04dest\x18\x04 \x01(\v2\x18.britobackup.v1.DestSpecR\x04dest\x12\x14\n" +
 	"\x05label\x18\x05 \x01(\tR\x05label\"\xb2\x01\n" +
 	"\n" +
 	"CopyResult\x12\x17\n" +
@@ -3795,9 +3795,9 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\x06folder\x18\x03 \x01(\tR\x06folder\x12\x12\n" +
 	"\x04keep\x18\x04 \x01(\x05R\x04keep\x12\x1b\n" +
 	"\tkeep_days\x18\x05 \x01(\x05R\bkeepDays\x12\x16\n" +
-	"\x06direct\x18\x06 \x01(\bR\x06direct\"2\n" +
-	"\bSyncJobs\x12&\n" +
-	"\x04jobs\x18\x01 \x03(\v2\x12.coruja.v1.JobSpecR\x04jobs\"\x84\x01\n" +
+	"\x06direct\x18\x06 \x01(\bR\x06direct\"7\n" +
+	"\bSyncJobs\x12+\n" +
+	"\x04jobs\x18\x01 \x03(\v2\x17.britobackup.v1.JobSpecR\x04jobs\"\x84\x01\n" +
 	"\x06RunNow\x12\x15\n" +
 	"\x06job_id\x18\x01 \x01(\x03R\x05jobId\x12\x17\n" +
 	"\arun_uid\x18\x02 \x01(\tR\x06runUid\x12\x1d\n" +
@@ -3813,11 +3813,11 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\x03seq\x18\x01 \x01(\x05R\x03seq\x12\x17\n" +
 	"\aunix_ms\x18\x02 \x01(\x03R\x06unixMs\x12\x14\n" +
 	"\x05level\x18\x03 \x01(\tR\x05level\x12\x12\n" +
-	"\x04text\x18\x04 \x01(\tR\x04text\"\xff\b\n" +
+	"\x04text\x18\x04 \x01(\tR\x04text\"\x8e\t\n" +
 	"\tRunReport\x12\x17\n" +
 	"\arun_uid\x18\x01 \x01(\tR\x06runUid\x12\x15\n" +
-	"\x06job_id\x18\x02 \x01(\x03R\x05jobId\x120\n" +
-	"\x05state\x18\x03 \x01(\x0e2\x1a.coruja.v1.RunReport.StateR\x05state\x12\x18\n" +
+	"\x06job_id\x18\x02 \x01(\x03R\x05jobId\x125\n" +
+	"\x05state\x18\x03 \x01(\x0e2\x1f.britobackup.v1.RunReport.StateR\x05state\x12\x18\n" +
 	"\atrigger\x18\x04 \x01(\tR\atrigger\x12(\n" +
 	"\x10scheduled_for_ms\x18\x05 \x01(\x03R\x0escheduledForMs\x12\x1d\n" +
 	"\n" +
@@ -3832,8 +3832,8 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\x06sha256\x18\f \x01(\tR\x06sha256\x12\x1f\n" +
 	"\voutput_name\x18\r \x01(\tR\n" +
 	"outputName\x12\x14\n" +
-	"\x05error\x18\x0e \x01(\tR\x05error\x12&\n" +
-	"\x04logs\x18\x0f \x03(\v2\x12.coruja.v1.LogLineR\x04logs\x12\x1f\n" +
+	"\x05error\x18\x0e \x01(\tR\x05error\x12+\n" +
+	"\x04logs\x18\x0f \x03(\v2\x17.britobackup.v1.LogLineR\x04logs\x12\x1f\n" +
 	"\vjob_version\x18\x10 \x01(\x05R\n" +
 	"jobVersion\x12\x14\n" +
 	"\x05phase\x18\x11 \x01(\tR\x05phase\x12!\n" +
@@ -3846,8 +3846,8 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\x11cloud_verified_by\x18\x16 \x01(\tR\x0fcloudVerifiedBy\x12\x1f\n" +
 	"\vbackup_kind\x18\x17 \x01(\tR\n" +
 	"backupKind\x12\x1b\n" +
-	"\tgroup_uid\x18\x18 \x01(\tR\bgroupUid\x12-\n" +
-	"\x06copies\x18\x19 \x03(\v2\x15.coruja.v1.CopyResultR\x06copies\x12#\n" +
+	"\tgroup_uid\x18\x18 \x01(\tR\bgroupUid\x122\n" +
+	"\x06copies\x18\x19 \x03(\v2\x1a.britobackup.v1.CopyResultR\x06copies\x12#\n" +
 	"\rprogress_done\x18\x1a \x01(\x03R\fprogressDone\x12%\n" +
 	"\x0eprogress_total\x18\x1b \x01(\x03R\rprogressTotal\x12#\n" +
 	"\rprogress_unit\x18\x1c \x01(\tR\fprogressUnit\x12!\n" +
@@ -3939,7 +3939,7 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x0e\n" +
 	"\x02ok\x18\x02 \x01(\bR\x02ok\x12\x14\n" +
 	"\x05error\x18\x03 \x01(\tR\x05error\x12\x18\n" +
-	"\apayload\x18\x04 \x01(\fR\apayload\"\x98\x06\n" +
+	"\apayload\x18\x04 \x01(\fR\apayload\"\xa7\x06\n" +
 	"\vAgentAction\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x17\n" +
@@ -3962,36 +3962,36 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\n" +
 	"open_perms\x18\x11 \x01(\bR\topenPerms\x12\x17\n" +
 	"\acopy_id\x18\x12 \x01(\x03R\x06copyId\x12!\n" +
-	"\fremove_local\x18\x13 \x01(\bR\vremoveLocal\x121\n" +
+	"\fremove_local\x18\x13 \x01(\bR\vremoveLocal\x126\n" +
 	"\n" +
-	"source_job\x18\x14 \x01(\v2\x12.coruja.v1.JobSpecR\tsourceJob\x120\n" +
-	"\tdb_target\x18\x15 \x01(\v2\x13.coruja.v1.DbTargetR\bdbTarget\x12\x19\n" +
+	"source_job\x18\x14 \x01(\v2\x17.britobackup.v1.JobSpecR\tsourceJob\x125\n" +
+	"\tdb_target\x18\x15 \x01(\v2\x18.britobackup.v1.DbTargetR\bdbTarget\x12\x19\n" +
 	"\bdb_dumps\x18\x16 \x01(\bR\adbDumps\x12\x1d\n" +
 	"\n" +
-	"action_uid\x18\x17 \x01(\tR\tactionUid\x126\n" +
-	"\bmikrotik\x18\x18 \x01(\v2\x1a.coruja.v1.MikrotikRestoreR\bmikrotik\x12\x18\n" +
+	"action_uid\x18\x17 \x01(\tR\tactionUid\x12;\n" +
+	"\bmikrotik\x18\x18 \x01(\v2\x1f.britobackup.v1.MikrotikRestoreR\bmikrotik\x12\x18\n" +
 	"\amembers\x18\x19 \x01(\bR\amembers\x12\x12\n" +
 	"\x04size\x18\x1a \x01(\x03R\x04size\x12\x1d\n" +
 	"\n" +
-	"chain_size\x18\x1b \x03(\x03R\tchainSize\"\x93\x01\n" +
+	"chain_size\x18\x1b \x03(\x03R\tchainSize\"\x98\x01\n" +
 	"\x0fMikrotikRestore\x12\x12\n" +
 	"\x04file\x18\x01 \x01(\tR\x04file\x12\x12\n" +
-	"\x04mode\x18\x02 \x01(\tR\x04mode\x12/\n" +
-	"\x06router\x18\x03 \x01(\v2\x17.coruja.v1.MikrotikSpecR\x06router\x12'\n" +
-	"\x0fbackup_password\x18\x04 \x01(\tR\x0ebackupPassword\"\xae\x01\n" +
+	"\x04mode\x18\x02 \x01(\tR\x04mode\x124\n" +
+	"\x06router\x18\x03 \x01(\v2\x1c.britobackup.v1.MikrotikSpecR\x06router\x12'\n" +
+	"\x0fbackup_password\x18\x04 \x01(\tR\x0ebackupPassword\"\xb3\x01\n" +
 	"\bDbTarget\x12\x12\n" +
-	"\x04mode\x18\x01 \x01(\tR\x04mode\x12!\n" +
-	"\x02db\x18\x02 \x01(\v2\x11.coruja.v1.DbSpecR\x02db\x12%\n" +
+	"\x04mode\x18\x01 \x01(\tR\x04mode\x12&\n" +
+	"\x02db\x18\x02 \x01(\v2\x16.britobackup.v1.DbSpecR\x02db\x12%\n" +
 	"\x0econtainer_name\x18\x03 \x01(\tR\rcontainerName\x12\x12\n" +
 	"\x04port\x18\x04 \x01(\x05R\x04port\x12\x1a\n" +
 	"\bpassword\x18\x05 \x01(\tR\bpassword\x12\x14\n" +
-	"\x05image\x18\x06 \x01(\tR\x05image\"\xc8\x05\n" +
+	"\x05image\x18\x06 \x01(\tR\x05image\"\xcd\x05\n" +
 	"\tActionLog\x12\x17\n" +
 	"\arun_uid\x18\x01 \x01(\tR\x06runUid\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x14\n" +
 	"\x05state\x18\x03 \x01(\tR\x05state\x12\x18\n" +
-	"\amessage\x18\x04 \x01(\tR\amessage\x12&\n" +
-	"\x04logs\x18\x05 \x03(\v2\x12.coruja.v1.LogLineR\x04logs\x12!\n" +
+	"\amessage\x18\x04 \x01(\tR\amessage\x12+\n" +
+	"\x04logs\x18\x05 \x03(\v2\x17.britobackup.v1.LogLineR\x04logs\x12!\n" +
 	"\fcloud_status\x18\x06 \x01(\tR\vcloudStatus\x12\x1d\n" +
 	"\n" +
 	"cloud_path\x18\a \x01(\tR\tcloudPath\x12\x1d\n" +
@@ -4013,107 +4013,107 @@ const file_coruja_v1_agent_proto_rawDesc = "" +
 	"\x0eprogress_eta_s\x18\x14 \x01(\x03R\fprogressEtaS\x12\x14\n" +
 	"\x05bytes\x18\x15 \x01(\x03R\x05bytes\x12\x14\n" +
 	"\x05items\x18\x16 \x01(\x03R\x05items\x12\x19\n" +
-	"\bhost_key\x18\x17 \x01(\tR\ahostKey2\x91\x02\n" +
-	"\fAgentService\x12=\n" +
-	"\x06Enroll\x12\x18.coruja.v1.EnrollRequest\x1a\x19.coruja.v1.EnrollResponse\x12@\n" +
-	"\aConnect\x12\x17.coruja.v1.AgentMessage\x1a\x18.coruja.v1.ServerMessage(\x010\x01\x12?\n" +
-	"\bDownload\x12\x18.coruja.v1.DownloadChunk\x1a\x17.coruja.v1.DownloadDone(\x01\x12?\n" +
-	"\vFetchBackup\x12\x17.coruja.v1.FetchRequest\x1a\x15.coruja.v1.FetchChunk0\x01B5Z3github.com/AprendendoLinux/corujabackup/internal/pbb\x06proto3"
+	"\bhost_key\x18\x17 \x01(\tR\ahostKey2\xb9\x02\n" +
+	"\fAgentService\x12G\n" +
+	"\x06Enroll\x12\x1d.britobackup.v1.EnrollRequest\x1a\x1e.britobackup.v1.EnrollResponse\x12J\n" +
+	"\aConnect\x12\x1c.britobackup.v1.AgentMessage\x1a\x1d.britobackup.v1.ServerMessage(\x010\x01\x12I\n" +
+	"\bDownload\x12\x1d.britobackup.v1.DownloadChunk\x1a\x1c.britobackup.v1.DownloadDone(\x01\x12I\n" +
+	"\vFetchBackup\x12\x1c.britobackup.v1.FetchRequest\x1a\x1a.britobackup.v1.FetchChunk0\x01B*Z(github.com/ryver/BritoBackup/internal/pbb\x06proto3"
 
 var (
-	file_coruja_v1_agent_proto_rawDescOnce sync.Once
-	file_coruja_v1_agent_proto_rawDescData []byte
+	file_britobackup_v1_agent_proto_rawDescOnce sync.Once
+	file_britobackup_v1_agent_proto_rawDescData []byte
 )
 
-func file_coruja_v1_agent_proto_rawDescGZIP() []byte {
-	file_coruja_v1_agent_proto_rawDescOnce.Do(func() {
-		file_coruja_v1_agent_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_coruja_v1_agent_proto_rawDesc), len(file_coruja_v1_agent_proto_rawDesc)))
+func file_britobackup_v1_agent_proto_rawDescGZIP() []byte {
+	file_britobackup_v1_agent_proto_rawDescOnce.Do(func() {
+		file_britobackup_v1_agent_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_britobackup_v1_agent_proto_rawDesc), len(file_britobackup_v1_agent_proto_rawDesc)))
 	})
-	return file_coruja_v1_agent_proto_rawDescData
+	return file_britobackup_v1_agent_proto_rawDescData
 }
 
-var file_coruja_v1_agent_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_coruja_v1_agent_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
-var file_coruja_v1_agent_proto_goTypes = []any{
-	(RunReport_State)(0),    // 0: coruja.v1.RunReport.State
-	(*FetchRequest)(nil),    // 1: coruja.v1.FetchRequest
-	(*FetchChunk)(nil),      // 2: coruja.v1.FetchChunk
-	(*DownloadChunk)(nil),   // 3: coruja.v1.DownloadChunk
-	(*DownloadDone)(nil),    // 4: coruja.v1.DownloadDone
-	(*EnrollRequest)(nil),   // 5: coruja.v1.EnrollRequest
-	(*EnrollResponse)(nil),  // 6: coruja.v1.EnrollResponse
-	(*AgentMessage)(nil),    // 7: coruja.v1.AgentMessage
-	(*Hello)(nil),           // 8: coruja.v1.Hello
-	(*Heartbeat)(nil),       // 9: coruja.v1.Heartbeat
-	(*ServerMessage)(nil),   // 10: coruja.v1.ServerMessage
-	(*Welcome)(nil),         // 11: coruja.v1.Welcome
-	(*Ack)(nil),             // 12: coruja.v1.Ack
-	(*Revoked)(nil),         // 13: coruja.v1.Revoked
-	(*JobSpec)(nil),         // 14: coruja.v1.JobSpec
-	(*CopySpec)(nil),        // 15: coruja.v1.CopySpec
-	(*CopyResult)(nil),      // 16: coruja.v1.CopyResult
-	(*MikrotikSpec)(nil),    // 17: coruja.v1.MikrotikSpec
-	(*DestSpec)(nil),        // 18: coruja.v1.DestSpec
-	(*SyncJobs)(nil),        // 19: coruja.v1.SyncJobs
-	(*RunNow)(nil),          // 20: coruja.v1.RunNow
-	(*CancelRun)(nil),       // 21: coruja.v1.CancelRun
-	(*ReportAck)(nil),       // 22: coruja.v1.ReportAck
-	(*LogLine)(nil),         // 23: coruja.v1.LogLine
-	(*RunReport)(nil),       // 24: coruja.v1.RunReport
-	(*UploadRequest)(nil),   // 25: coruja.v1.UploadRequest
-	(*UploadSession)(nil),   // 26: coruja.v1.UploadSession
-	(*UploadDone)(nil),      // 27: coruja.v1.UploadDone
-	(*UploadVerdict)(nil),   // 28: coruja.v1.UploadVerdict
-	(*DbSpec)(nil),          // 29: coruja.v1.DbSpec
-	(*Rpc)(nil),             // 30: coruja.v1.Rpc
-	(*RpcResult)(nil),       // 31: coruja.v1.RpcResult
-	(*AgentAction)(nil),     // 32: coruja.v1.AgentAction
-	(*MikrotikRestore)(nil), // 33: coruja.v1.MikrotikRestore
-	(*DbTarget)(nil),        // 34: coruja.v1.DbTarget
-	(*ActionLog)(nil),       // 35: coruja.v1.ActionLog
+var file_britobackup_v1_agent_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_britobackup_v1_agent_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_britobackup_v1_agent_proto_goTypes = []any{
+	(RunReport_State)(0),    // 0: britobackup.v1.RunReport.State
+	(*FetchRequest)(nil),    // 1: britobackup.v1.FetchRequest
+	(*FetchChunk)(nil),      // 2: britobackup.v1.FetchChunk
+	(*DownloadChunk)(nil),   // 3: britobackup.v1.DownloadChunk
+	(*DownloadDone)(nil),    // 4: britobackup.v1.DownloadDone
+	(*EnrollRequest)(nil),   // 5: britobackup.v1.EnrollRequest
+	(*EnrollResponse)(nil),  // 6: britobackup.v1.EnrollResponse
+	(*AgentMessage)(nil),    // 7: britobackup.v1.AgentMessage
+	(*Hello)(nil),           // 8: britobackup.v1.Hello
+	(*Heartbeat)(nil),       // 9: britobackup.v1.Heartbeat
+	(*ServerMessage)(nil),   // 10: britobackup.v1.ServerMessage
+	(*Welcome)(nil),         // 11: britobackup.v1.Welcome
+	(*Ack)(nil),             // 12: britobackup.v1.Ack
+	(*Revoked)(nil),         // 13: britobackup.v1.Revoked
+	(*JobSpec)(nil),         // 14: britobackup.v1.JobSpec
+	(*CopySpec)(nil),        // 15: britobackup.v1.CopySpec
+	(*CopyResult)(nil),      // 16: britobackup.v1.CopyResult
+	(*MikrotikSpec)(nil),    // 17: britobackup.v1.MikrotikSpec
+	(*DestSpec)(nil),        // 18: britobackup.v1.DestSpec
+	(*SyncJobs)(nil),        // 19: britobackup.v1.SyncJobs
+	(*RunNow)(nil),          // 20: britobackup.v1.RunNow
+	(*CancelRun)(nil),       // 21: britobackup.v1.CancelRun
+	(*ReportAck)(nil),       // 22: britobackup.v1.ReportAck
+	(*LogLine)(nil),         // 23: britobackup.v1.LogLine
+	(*RunReport)(nil),       // 24: britobackup.v1.RunReport
+	(*UploadRequest)(nil),   // 25: britobackup.v1.UploadRequest
+	(*UploadSession)(nil),   // 26: britobackup.v1.UploadSession
+	(*UploadDone)(nil),      // 27: britobackup.v1.UploadDone
+	(*UploadVerdict)(nil),   // 28: britobackup.v1.UploadVerdict
+	(*DbSpec)(nil),          // 29: britobackup.v1.DbSpec
+	(*Rpc)(nil),             // 30: britobackup.v1.Rpc
+	(*RpcResult)(nil),       // 31: britobackup.v1.RpcResult
+	(*AgentAction)(nil),     // 32: britobackup.v1.AgentAction
+	(*MikrotikRestore)(nil), // 33: britobackup.v1.MikrotikRestore
+	(*DbTarget)(nil),        // 34: britobackup.v1.DbTarget
+	(*ActionLog)(nil),       // 35: britobackup.v1.ActionLog
 }
-var file_coruja_v1_agent_proto_depIdxs = []int32{
-	8,  // 0: coruja.v1.AgentMessage.hello:type_name -> coruja.v1.Hello
-	9,  // 1: coruja.v1.AgentMessage.heartbeat:type_name -> coruja.v1.Heartbeat
-	24, // 2: coruja.v1.AgentMessage.run_report:type_name -> coruja.v1.RunReport
-	25, // 3: coruja.v1.AgentMessage.upload_request:type_name -> coruja.v1.UploadRequest
-	27, // 4: coruja.v1.AgentMessage.upload_done:type_name -> coruja.v1.UploadDone
-	31, // 5: coruja.v1.AgentMessage.rpc_result:type_name -> coruja.v1.RpcResult
-	35, // 6: coruja.v1.AgentMessage.action_log:type_name -> coruja.v1.ActionLog
-	11, // 7: coruja.v1.ServerMessage.welcome:type_name -> coruja.v1.Welcome
-	12, // 8: coruja.v1.ServerMessage.ack:type_name -> coruja.v1.Ack
-	13, // 9: coruja.v1.ServerMessage.revoked:type_name -> coruja.v1.Revoked
-	19, // 10: coruja.v1.ServerMessage.sync_jobs:type_name -> coruja.v1.SyncJobs
-	20, // 11: coruja.v1.ServerMessage.run_now:type_name -> coruja.v1.RunNow
-	21, // 12: coruja.v1.ServerMessage.cancel_run:type_name -> coruja.v1.CancelRun
-	22, // 13: coruja.v1.ServerMessage.report_ack:type_name -> coruja.v1.ReportAck
-	26, // 14: coruja.v1.ServerMessage.upload_session:type_name -> coruja.v1.UploadSession
-	28, // 15: coruja.v1.ServerMessage.upload_verdict:type_name -> coruja.v1.UploadVerdict
-	30, // 16: coruja.v1.ServerMessage.rpc:type_name -> coruja.v1.Rpc
-	32, // 17: coruja.v1.ServerMessage.action:type_name -> coruja.v1.AgentAction
-	29, // 18: coruja.v1.JobSpec.db:type_name -> coruja.v1.DbSpec
-	18, // 19: coruja.v1.JobSpec.dest:type_name -> coruja.v1.DestSpec
-	17, // 20: coruja.v1.JobSpec.mikrotik:type_name -> coruja.v1.MikrotikSpec
-	15, // 21: coruja.v1.JobSpec.copies:type_name -> coruja.v1.CopySpec
-	18, // 22: coruja.v1.CopySpec.dest:type_name -> coruja.v1.DestSpec
-	14, // 23: coruja.v1.SyncJobs.jobs:type_name -> coruja.v1.JobSpec
-	0,  // 24: coruja.v1.RunReport.state:type_name -> coruja.v1.RunReport.State
-	23, // 25: coruja.v1.RunReport.logs:type_name -> coruja.v1.LogLine
-	16, // 26: coruja.v1.RunReport.copies:type_name -> coruja.v1.CopyResult
-	14, // 27: coruja.v1.AgentAction.source_job:type_name -> coruja.v1.JobSpec
-	34, // 28: coruja.v1.AgentAction.db_target:type_name -> coruja.v1.DbTarget
-	33, // 29: coruja.v1.AgentAction.mikrotik:type_name -> coruja.v1.MikrotikRestore
-	17, // 30: coruja.v1.MikrotikRestore.router:type_name -> coruja.v1.MikrotikSpec
-	29, // 31: coruja.v1.DbTarget.db:type_name -> coruja.v1.DbSpec
-	23, // 32: coruja.v1.ActionLog.logs:type_name -> coruja.v1.LogLine
-	5,  // 33: coruja.v1.AgentService.Enroll:input_type -> coruja.v1.EnrollRequest
-	7,  // 34: coruja.v1.AgentService.Connect:input_type -> coruja.v1.AgentMessage
-	3,  // 35: coruja.v1.AgentService.Download:input_type -> coruja.v1.DownloadChunk
-	1,  // 36: coruja.v1.AgentService.FetchBackup:input_type -> coruja.v1.FetchRequest
-	6,  // 37: coruja.v1.AgentService.Enroll:output_type -> coruja.v1.EnrollResponse
-	10, // 38: coruja.v1.AgentService.Connect:output_type -> coruja.v1.ServerMessage
-	4,  // 39: coruja.v1.AgentService.Download:output_type -> coruja.v1.DownloadDone
-	2,  // 40: coruja.v1.AgentService.FetchBackup:output_type -> coruja.v1.FetchChunk
+var file_britobackup_v1_agent_proto_depIdxs = []int32{
+	8,  // 0: britobackup.v1.AgentMessage.hello:type_name -> britobackup.v1.Hello
+	9,  // 1: britobackup.v1.AgentMessage.heartbeat:type_name -> britobackup.v1.Heartbeat
+	24, // 2: britobackup.v1.AgentMessage.run_report:type_name -> britobackup.v1.RunReport
+	25, // 3: britobackup.v1.AgentMessage.upload_request:type_name -> britobackup.v1.UploadRequest
+	27, // 4: britobackup.v1.AgentMessage.upload_done:type_name -> britobackup.v1.UploadDone
+	31, // 5: britobackup.v1.AgentMessage.rpc_result:type_name -> britobackup.v1.RpcResult
+	35, // 6: britobackup.v1.AgentMessage.action_log:type_name -> britobackup.v1.ActionLog
+	11, // 7: britobackup.v1.ServerMessage.welcome:type_name -> britobackup.v1.Welcome
+	12, // 8: britobackup.v1.ServerMessage.ack:type_name -> britobackup.v1.Ack
+	13, // 9: britobackup.v1.ServerMessage.revoked:type_name -> britobackup.v1.Revoked
+	19, // 10: britobackup.v1.ServerMessage.sync_jobs:type_name -> britobackup.v1.SyncJobs
+	20, // 11: britobackup.v1.ServerMessage.run_now:type_name -> britobackup.v1.RunNow
+	21, // 12: britobackup.v1.ServerMessage.cancel_run:type_name -> britobackup.v1.CancelRun
+	22, // 13: britobackup.v1.ServerMessage.report_ack:type_name -> britobackup.v1.ReportAck
+	26, // 14: britobackup.v1.ServerMessage.upload_session:type_name -> britobackup.v1.UploadSession
+	28, // 15: britobackup.v1.ServerMessage.upload_verdict:type_name -> britobackup.v1.UploadVerdict
+	30, // 16: britobackup.v1.ServerMessage.rpc:type_name -> britobackup.v1.Rpc
+	32, // 17: britobackup.v1.ServerMessage.action:type_name -> britobackup.v1.AgentAction
+	29, // 18: britobackup.v1.JobSpec.db:type_name -> britobackup.v1.DbSpec
+	18, // 19: britobackup.v1.JobSpec.dest:type_name -> britobackup.v1.DestSpec
+	17, // 20: britobackup.v1.JobSpec.mikrotik:type_name -> britobackup.v1.MikrotikSpec
+	15, // 21: britobackup.v1.JobSpec.copies:type_name -> britobackup.v1.CopySpec
+	18, // 22: britobackup.v1.CopySpec.dest:type_name -> britobackup.v1.DestSpec
+	14, // 23: britobackup.v1.SyncJobs.jobs:type_name -> britobackup.v1.JobSpec
+	0,  // 24: britobackup.v1.RunReport.state:type_name -> britobackup.v1.RunReport.State
+	23, // 25: britobackup.v1.RunReport.logs:type_name -> britobackup.v1.LogLine
+	16, // 26: britobackup.v1.RunReport.copies:type_name -> britobackup.v1.CopyResult
+	14, // 27: britobackup.v1.AgentAction.source_job:type_name -> britobackup.v1.JobSpec
+	34, // 28: britobackup.v1.AgentAction.db_target:type_name -> britobackup.v1.DbTarget
+	33, // 29: britobackup.v1.AgentAction.mikrotik:type_name -> britobackup.v1.MikrotikRestore
+	17, // 30: britobackup.v1.MikrotikRestore.router:type_name -> britobackup.v1.MikrotikSpec
+	29, // 31: britobackup.v1.DbTarget.db:type_name -> britobackup.v1.DbSpec
+	23, // 32: britobackup.v1.ActionLog.logs:type_name -> britobackup.v1.LogLine
+	5,  // 33: britobackup.v1.AgentService.Enroll:input_type -> britobackup.v1.EnrollRequest
+	7,  // 34: britobackup.v1.AgentService.Connect:input_type -> britobackup.v1.AgentMessage
+	3,  // 35: britobackup.v1.AgentService.Download:input_type -> britobackup.v1.DownloadChunk
+	1,  // 36: britobackup.v1.AgentService.FetchBackup:input_type -> britobackup.v1.FetchRequest
+	6,  // 37: britobackup.v1.AgentService.Enroll:output_type -> britobackup.v1.EnrollResponse
+	10, // 38: britobackup.v1.AgentService.Connect:output_type -> britobackup.v1.ServerMessage
+	4,  // 39: britobackup.v1.AgentService.Download:output_type -> britobackup.v1.DownloadDone
+	2,  // 40: britobackup.v1.AgentService.FetchBackup:output_type -> britobackup.v1.FetchChunk
 	37, // [37:41] is the sub-list for method output_type
 	33, // [33:37] is the sub-list for method input_type
 	33, // [33:33] is the sub-list for extension type_name
@@ -4121,12 +4121,12 @@ var file_coruja_v1_agent_proto_depIdxs = []int32{
 	0,  // [0:33] is the sub-list for field type_name
 }
 
-func init() { file_coruja_v1_agent_proto_init() }
-func file_coruja_v1_agent_proto_init() {
-	if File_coruja_v1_agent_proto != nil {
+func init() { file_britobackup_v1_agent_proto_init() }
+func file_britobackup_v1_agent_proto_init() {
+	if File_britobackup_v1_agent_proto != nil {
 		return
 	}
-	file_coruja_v1_agent_proto_msgTypes[6].OneofWrappers = []any{
+	file_britobackup_v1_agent_proto_msgTypes[6].OneofWrappers = []any{
 		(*AgentMessage_Hello)(nil),
 		(*AgentMessage_Heartbeat)(nil),
 		(*AgentMessage_RunReport)(nil),
@@ -4135,7 +4135,7 @@ func file_coruja_v1_agent_proto_init() {
 		(*AgentMessage_RpcResult)(nil),
 		(*AgentMessage_ActionLog)(nil),
 	}
-	file_coruja_v1_agent_proto_msgTypes[9].OneofWrappers = []any{
+	file_britobackup_v1_agent_proto_msgTypes[9].OneofWrappers = []any{
 		(*ServerMessage_Welcome)(nil),
 		(*ServerMessage_Ack)(nil),
 		(*ServerMessage_Revoked)(nil),
@@ -4152,18 +4152,18 @@ func file_coruja_v1_agent_proto_init() {
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_coruja_v1_agent_proto_rawDesc), len(file_coruja_v1_agent_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_britobackup_v1_agent_proto_rawDesc), len(file_britobackup_v1_agent_proto_rawDesc)),
 			NumEnums:      1,
 			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_coruja_v1_agent_proto_goTypes,
-		DependencyIndexes: file_coruja_v1_agent_proto_depIdxs,
-		EnumInfos:         file_coruja_v1_agent_proto_enumTypes,
-		MessageInfos:      file_coruja_v1_agent_proto_msgTypes,
+		GoTypes:           file_britobackup_v1_agent_proto_goTypes,
+		DependencyIndexes: file_britobackup_v1_agent_proto_depIdxs,
+		EnumInfos:         file_britobackup_v1_agent_proto_enumTypes,
+		MessageInfos:      file_britobackup_v1_agent_proto_msgTypes,
 	}.Build()
-	File_coruja_v1_agent_proto = out.File
-	file_coruja_v1_agent_proto_goTypes = nil
-	file_coruja_v1_agent_proto_depIdxs = nil
+	File_britobackup_v1_agent_proto = out.File
+	file_britobackup_v1_agent_proto_goTypes = nil
+	file_britobackup_v1_agent_proto_depIdxs = nil
 }

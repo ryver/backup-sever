@@ -47,7 +47,7 @@ func TestInvalidos(t *testing.T) {
 		"sem theme.json":     {map[string][]byte{"logo.png": png1x1}, "theme.json"},
 		"json lixo":          {map[string][]byte{"theme.json": []byte("{")}, "inválido"},
 		"campo desconhecido": {map[string][]byte{"theme.json": []byte(strings.Replace(okJSON, `"schema":1`, `"schema":1,"css":"x"`, 1)), "logo.png": png1x1}, "unknown field"},
-		"id embutido":        {map[string][]byte{"theme.json": []byte(strings.Replace(okJSON, `"acme"`, `"coruja"`, 1)), "logo.png": png1x1}, "embutido"},
+		"id embutido":        {map[string][]byte{"theme.json": []byte(strings.Replace(okJSON, `"acme"`, `"britobackup"`, 1)), "logo.png": png1x1}, "embutido"},
 		"cor ruim":           {map[string][]byte{"theme.json": []byte(strings.Replace(okJSON, `#112233`, `red`, 1)), "logo.png": png1x1}, "cor inválida"},
 		"falta cor":          {map[string][]byte{"theme.json": []byte(strings.Replace(okJSON, `"danger":"#aa0000"`, `"x":"#aa0000"`, 1)), "logo.png": png1x1}, "falta a cor"},
 		"logo ausente":       {map[string][]byte{"theme.json": []byte(okJSON)}, "não está no pacote"},

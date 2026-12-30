@@ -16,23 +16,23 @@ import (
 )
 
 // TestS3Real fala com um S3 de verdade (MinIO em contêiner ou a própria AWS). Só roda com
-// CORUJA_TEST_S3="host|porta|bucket|chave|segredo|http" (host vazio = AWS; o último campo "http" = sem TLS) e
-// CORUJA_TEST_S3_REGION (padrão us-east-1).
+// BRITOBACKUP_TEST_S3="host|porta|bucket|chave|segredo|http" (host vazio = AWS; o último campo "http" = sem TLS) e
+// BRITOBACKUP_TEST_S3_REGION (padrão us-east-1).
 func TestS3Real(t *testing.T) {
-	env := os.Getenv("CORUJA_TEST_S3")
+	env := os.Getenv("BRITOBACKUP_TEST_S3")
 	if env == "" {
-		t.Skip("defina CORUJA_TEST_S3 para testar contra um S3 de verdade")
+		t.Skip("defina BRITOBACKUP_TEST_S3 para testar contra um S3 de verdade")
 	}
 	f := strings.Split(env, "|")
 	if len(f) != 6 {
-		t.Fatal("CORUJA_TEST_S3 = host|porta|bucket|chave|segredo|http")
+		t.Fatal("BRITOBACKUP_TEST_S3 = host|porta|bucket|chave|segredo|http")
 	}
 	port := 0
 	if f[1] != "" {
 		port = atoi(f[1])
 	}
-	c := Config{Type: TypeS3, Host: f[0], Port: port, Bucket: f[2], User: f[3], Password: f[4], Region: os.Getenv("CORUJA_TEST_S3_REGION"),
-		BasePath: "coruja-teste-" + time.Now().Format("150405")}
+	c := Config{Type: TypeS3, Host: f[0], Port: port, Bucket: f[2], User: f[3], Password: f[4], Region: os.Getenv("BRITOBACKUP_TEST_S3_REGION"),
+		BasePath: "britobackup-teste-" + time.Now().Format("150405")}
 	if c.Region == "" {
 		c.Region = "us-east-1"
 	}
@@ -89,7 +89,7 @@ func TestS3Real(t *testing.T) {
 	}
 	files, _ := conn.List("job1")
 	if len(files) != 1 || files[0].Size != int64(len(data)) || files[0].Name != "srv_job1_2026-12-01_10h-00m-00s.tar.gz" {
-		t.Fatalf("lista (sem o temporário .coruja-part): %+v", files)
+		t.Fatalf("lista (sem o temporário .britobackup-part): %+v", files)
 	}
 	if dirs, _ := conn.Dirs(""); len(dirs) != 1 || dirs[0] != "job1" {
 		t.Fatalf("pastas: %v", dirs)

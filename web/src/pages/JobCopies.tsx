@@ -107,7 +107,7 @@ export function StorageFields({ value, onChange, clouds, agentId, agentName, pri
           onChange={(dest_share) => onChange({ dest_share, cloud_folder: dest_share === c.dest_share ? c.cloud_folder : '' })} />
       )}
       {s && (
-        <FolderField key={`${s.id}-${accessId}-${c.dest_share}`} label="Pasta" hint={`Automática = Coruja Backup/${agentName}/<job>.`} value={c.cloud_folder} autoText="(automática)"
+        <FolderField key={`${s.id}-${accessId}-${c.dest_share}`} label="Pasta" hint={`Automática = BritoBackup/${agentName}/<job>.`} value={c.cloud_folder} autoText="(automática)"
           disabledReason={hasShare && !c.dest_share.trim() ? `Escolha o ${shareWord} primeiro.` : netAcc && !accessId ? 'Escolha o acesso primeiro.' : undefined}
           onChange={(cloud_folder) => onChange({ cloud_folder })}
           picker={{ title: `Pasta em ${s.name}`, rootLabel: s.name, intro: CLOUDY.includes(s.type) ? 'Pastas da sua conta.' : `Pastas do storage, consultadas pelo agente ${agentName}.`,

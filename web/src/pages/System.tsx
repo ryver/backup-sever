@@ -1,4 +1,4 @@
-// Sistema (Administração): endereços que o Coruja usa para falar com o mundo de fora, configurados aqui em vez de no código.
+// Sistema (Administração): endereços que o BritoBackup usa para falar com o mundo de fora, configurados aqui em vez de no código.
 import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError } from '../api'
 import { Button, Card, ErrorBox, Field, Input } from '../ui'
@@ -38,7 +38,7 @@ export default function System() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Sistema</h1>
-        <p className="text-sm text-muted">Endereços que o Coruja Backup usa fora daqui.</p>
+        <p className="text-sm text-muted">Endereços que o BritoBackup usa fora daqui.</p>
       </div>
       <ErrorBox message={err} />
       {msg && <div className="rounded-lg border border-ok/40 bg-ok/10 px-3 py-2 text-sm text-ok">{msg}</div>}
@@ -46,8 +46,8 @@ export default function System() {
         <h2 className="mb-1 font-semibold">Login das nuvens</h2>
         <p className="mb-4 max-w-3xl text-sm text-muted">
           Ao conectar o Google Drive, o OneDrive ou o Dropbox pelo botão “Entrar com…”, o provedor devolve a pessoa para uma página pública de retorno,
-          que entrega a autorização a esta janela. O endereço precisa ser exatamente o cadastrado nos aplicativos de login do Coruja Backup:
-          o do projeto é <button type="button" className="font-mono text-primary hover:underline" onClick={() => { setCfg({ ...cfg, oauth_broker_url: 'https://corujabackup.com.br' }); setTest(null) }}>https://corujabackup.com.br</button>.
+          que entrega a autorização a esta janela. O endereço precisa ser exatamente o cadastrado nos aplicativos de login do BritoBackup:
+          o do projeto é <button type="button" className="font-mono text-primary hover:underline" onClick={() => { setCfg({ ...cfg, oauth_broker_url: 'https://britobackup.com.br' }); setTest(null) }}>https://britobackup.com.br</button>.
           As contas já conectadas não dependem dele.
         </p>
         <div className="max-w-2xl space-y-3">

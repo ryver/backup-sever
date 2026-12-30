@@ -14,16 +14,16 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloudmgr"
-	"github.com/AprendendoLinux/corujabackup/internal/federation"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/ratelimit"
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloudmgr"
+	"github.com/ryver/BritoBackup/internal/federation"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/ratelimit"
+	"github.com/ryver/BritoBackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/version"
 )
 
 type Pinger interface {
@@ -311,9 +311,9 @@ func (s *Server) secure(next http.Handler) http.Handler {
 		h.Set("Referrer-Policy", "same-origin")
 		h.Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
 		h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
-		// same-origin-allow-popups (0.0.64): isola o Coruja de quem o abrir, mas mantém o vínculo com a janela de login que ele
+		// same-origin-allow-popups (0.0.64): isola o BritoBackup de quem o abrir, mas mantém o vínculo com a janela de login que ele
 		// abre (Google, OneDrive, Dropbox). Com "same-origin" o navegador cortava esse vínculo ao sair para o provedor e a
-		// página de retorno não conseguia devolver o código ("Esta janela deve ser aberta pelo Coruja").
+		// página de retorno não conseguia devolver o código ("Esta janela deve ser aberta pelo BritoBackup").
 		h.Set("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
 		h.Set("Cross-Origin-Resource-Policy", "same-origin")
 		if s.isHTTPS(r) {
@@ -326,7 +326,7 @@ func (s *Server) secure(next http.Handler) http.Handler {
 					return
 				}
 			}
-			if strings.HasPrefix(r.URL.Path, "/api/") && r.Header.Get("X-Coruja-CSRF") != "1" {
+			if strings.HasPrefix(r.URL.Path, "/api/") && r.Header.Get("X-BritoBackup-CSRF") != "1" {
 				writeJSON(w, 403, map[string]string{"error": "requisição recusada (CSRF)"})
 				return
 			}

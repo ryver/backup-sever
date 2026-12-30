@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // 0.0.77: o horário que chega com a execução anterior do job ainda rodando é relatado como "skipped" (não "failed").

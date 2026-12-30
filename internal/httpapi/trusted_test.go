@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/auth"
 )
 
 // Dispositivo confiável do 2FA (0.0.89): marcado, o mesmo navegador não pede o código por 30 dias; outro navegador

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Restaurações com registro próprio (0.0.65): cada pedido vira um registro com uid (que vai na ação), quem pediu, o quê e
@@ -104,7 +104,7 @@ func TestRestaurarMikrotik(t *testing.T) {
 	adm := setupAdmin(e)
 	ag := newAgent(t, e, "srv-mt")
 	e.api.Store.DB.Exec("UPDATE agents SET agent_version='0.0.65'")
-	rt := map[string]any{"host": "10.0.0.1", "user": "coruja", "password": "s3nha", "export": true, "binary": true, "backup_password": "senha-backup-1", "host_key": "SHA256:abc"}
+	rt := map[string]any{"host": "10.0.0.1", "user": "britobackup", "password": "s3nha", "export": true, "binary": true, "backup_password": "senha-backup-1", "host_key": "SHA256:abc"}
 	jid := int64(adm.mustOK("POST", "/api/jobs", map[string]any{"name": "sede", "agent_id": ag.ID, "kind": "mikrotik", "mikrotik": rt})["id"].(float64))
 	ctx := context.Background()
 	now := time.Now().UTC()

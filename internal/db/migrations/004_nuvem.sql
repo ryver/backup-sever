@@ -1,4 +1,4 @@
--- Coruja Backup · migração 004: contas de nuvem, destino de nuvem nos jobs e dados de envio nas execuções
+-- BritoBackup · migração 004: contas de nuvem, destino de nuvem nos jobs e dados de envio nas execuções
 CREATE TABLE cloud_accounts (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,

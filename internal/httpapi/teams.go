@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Equipes (0.0.87). O escopo do usuário (store.Scope) é calculado em cada pedido, em authed, e fica em cu.Scope e no

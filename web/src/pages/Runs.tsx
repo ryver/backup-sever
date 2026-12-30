@@ -230,9 +230,9 @@ function RestoreDetail({ id, me, onChange, onRun }: { id: number; me: User; onCh
           <div className="text-xs font-medium uppercase tracking-wide text-muted">Destino</div>
           {x.kind === 'download' || x.destination === 'navegador' ? <>
             <div className="mt-1 font-semibold">Download pelo navegador</div>
-            <div className="text-muted">{x.agent_id === 0 ? 'baixado pelo Coruja, direto da nuvem' : `preparado em ${x.agent_name}`}</div>
+            <div className="text-muted">{x.agent_id === 0 ? 'baixado pelo BritoBackup, direto da nuvem' : `preparado em ${x.agent_name}`}</div>
           </> : <>
-            <div className="mt-1 font-semibold">{x.agent_id === 0 ? 'Coruja (direto da nuvem)' : x.agent_name || '—'}{x.agent_id !== 0 && x.agent_id === x.source_agent_id && <span className="font-normal text-muted"> (o mesmo servidor)</span>}</div>
+            <div className="mt-1 font-semibold">{x.agent_id === 0 ? 'BritoBackup (direto da nuvem)' : x.agent_name || '—'}{x.agent_id !== 0 && x.agent_id === x.source_agent_id && <span className="font-normal text-muted"> (o mesmo servidor)</span>}</div>
             <div className="break-words text-muted">{x.destination || '—'}</div>
           </>}
         </div>
@@ -502,7 +502,7 @@ tar -xzf ${pre}${novo ? '_AAAA-MM-DD_HHh-MMm-SSs' : '-AAAAMMDD-HHMMSS'}.tar.gz -
 tar -xzf ${pre}${novo ? '_AAAA-MM-DD_HHh-MMm-SSs_inc' : '-AAAAMMDD-HHMMSS-inc'}.tar.gz -C /restaurar   # cada incremental, em ordem
 tar -xzf ${f} -C /restaurar
 # 3) Depois de CADA incremental, apague em /restaurar os caminhos da lista "deleted"
-#    de /restaurar/.coruja-manifest.json (o que foi apagado na origem).
+#    de /restaurar/.britobackup-manifest.json (o que foi apagado na origem).
 # "Extrair no agente" faz tudo isso sozinho.`
   const mtk = `# 1) Confira e extraia (dentro há config.rsc, o export com dados sensíveis, o .backup e o info.txt)
 sha256sum ${f}
@@ -524,7 +524,7 @@ ls -la "${where}/"
 # 2) Copie de volta só o que precisar, preservando dono, permissões e datas:
 cp -a "${where}/etc/exemplo.conf" /etc/exemplo.conf
 # Em SMB e FTP, dono, permissões e links simbólicos não ficam no storage: estão no catálogo
-# ${where}/.coruja-catalogo.json.gz, e a restauração pelo Coruja os recria.`
+# ${where}/.britobackup-catalogo.json.gz, e a restauração pelo BritoBackup os recria.`
   const text = job.kind === 'database' ? (dbs[eng ?? ''] ?? files) : job.kind === 'mikrotik' ? mtk : isDirBackup(f) ? pasta : run.backup_kind === 'incremental' ? incr : files
   return (
     <div className="space-y-2">

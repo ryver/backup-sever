@@ -23,7 +23,7 @@ var dbLog = []LogLine{
 	{"info", "teste de restauração: app_copia restaurado na nova tentativa, com 25 tabela(s)/coleção(ões) (igual à origem): dependia de outro banco"},
 	{"info", "arquivo gerado: srv_mysql_2026-12-11_01h-21m-20s.tar.gz (3.3 GiB, 3 bancos/arquivos)"},
 	{"info", "verificação ok: SHA-256 conferido e 4 itens legíveis"},
-	{"info", "storage: Coruja Backup/srv/srv_mysql.tar.gz (verificado por sha256)"},
+	{"info", "storage: BritoBackup/srv/srv_mysql.tar.gz (verificado por sha256)"},
 }
 
 func TestLeituraDoLogDeBancos(t *testing.T) {

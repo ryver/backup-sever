@@ -85,7 +85,7 @@ func Migrate(ctx context.Context, d *sql.DB) (applied []string, err error) {
 	}
 	rows.Close()
 	if len(unknown) > 0 {
-		return nil, fmt.Errorf("o banco foi atualizado por uma versão MAIS NOVA do Coruja Backup (migrações %s). Use a mesma versão ou uma mais nova; volte a versão só restaurando um backup do banco", strings.Join(unknown, ", "))
+		return nil, fmt.Errorf("o banco foi atualizado por uma versão MAIS NOVA do BritoBackup (migrações %s). Use a mesma versão ou uma mais nova; volte a versão só restaurando um backup do banco", strings.Join(unknown, ", "))
 	}
 	for _, n := range names {
 		ver := strings.TrimSuffix(n, ".sql")

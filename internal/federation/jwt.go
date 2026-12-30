@@ -87,7 +87,7 @@ func parseJWK(r rawJWK) (*jwk, error) {
 // jwks lê as chaves do provedor (com cache; force relê, usado quando aparece um kid novo: rotação de chaves).
 func (c *Client) jwks(ctx context.Context, u string, force bool) (map[string]jwk, error) {
 	// releitura forçada (kid desconhecido) no máximo a cada 30 s por endereço: um token forjado com kid inventado
-	// não faz o Coruja martelar o provedor
+	// não faz o BritoBackup martelar o provedor
 	c.mu.Lock()
 	v, ok := c.keys[u]
 	fresh := ok && c.now().Sub(v.at) < cacheTTL
@@ -190,7 +190,7 @@ func (c *Client) Verify(ctx context.Context, e *Endpoints, p Provider, token, no
 }
 
 // verify é o Verify com o nonce opcional: o login com senha (sem navegador) não tem nonce; o token vem direto do
-// endpoint de token, pela conexão TLS que o próprio Coruja abriu.
+// endpoint de token, pela conexão TLS que o próprio BritoBackup abriu.
 func (c *Client) verify(ctx context.Context, e *Endpoints, p Provider, token, nonce string, checkNonce bool) (map[string]any, error) {
 	parts := strings.Split(token, ".")
 	if len(parts) != 3 {
@@ -211,7 +211,7 @@ func (c *Client) verify(ctx context.Context, e *Endpoints, p Provider, token, no
 		return nil, stepErr("token", "cabeçalho do ID token inválido")
 	}
 	if _, ok := algHash[head.Alg]; !ok {
-		return nil, stepErr("token", "o ID token usa o algoritmo %q, que o Coruja não aceita (use RS256, PS256 ou ES256)", head.Alg)
+		return nil, stepErr("token", "o ID token usa o algoritmo %q, que o BritoBackup não aceita (use RS256, PS256 ou ES256)", head.Alg)
 	}
 	signed := []byte(parts[0] + "." + parts[1])
 	ok := false

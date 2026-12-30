@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/secrets"
 )
 
 // DBConfig é a configuração de um job de banco de dados. Fica cifrada no banco (contém a senha).

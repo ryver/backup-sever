@@ -16,8 +16,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/dbdump"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/dbdump"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // DBContents é o que um backup de banco contém.
@@ -97,7 +97,7 @@ func (c *Core) dbContents(ctx context.Context, act *pb.AgentAction, al *actionLo
 		return errEnough
 	})
 	if err == nil && d == nil {
-		err = errors.New("o arquivo não tem manifest.json (não parece um backup de banco do Coruja)")
+		err = errors.New("o arquivo não tem manifest.json (não parece um backup de banco do BritoBackup)")
 	}
 	if err != nil {
 		return nil, err
@@ -136,7 +136,7 @@ func (c *Core) restoreDB(ctx context.Context, act *pb.AgentAction, al *actionLog
 		return fmt.Errorf("destino de banco desconhecido: %q", mode)
 	}
 	if cfg.Mode == "docker" && !ContainerAllowed(c.cfg.AllowedContainers, cfg.Container) {
-		return fmt.Errorf("este agente não tem permissão para acessar o contêiner %q (CORUJA_ALLOWED_CONTAINERS)", cfg.Container)
+		return fmt.Errorf("este agente não tem permissão para acessar o contêiner %q (BRITOBACKUP_ALLOWED_CONTAINERS)", cfg.Container)
 	}
 	contents, err := c.dbContents(ctx, act, al)
 	if err != nil {

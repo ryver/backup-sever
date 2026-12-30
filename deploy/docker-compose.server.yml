@@ -1,30 +1,30 @@
-# Coruja Backup · Server (produção)
+# BritoBackup · Server (produção)
 #
 #   1) troque COLOQUE_UMA_SENHA_FORTE (nos dois lugares)
-#   2) docker compose -f docker-compose.server.yml up -d       (os dados ficam em /srv/coruja-server, criada sozinha)
+#   2) docker compose -f docker-compose.server.yml up -d       (os dados ficam em /srv/britobackup-server, criada sozinha)
 #   3) abra http://SEU_IP:8080 e entre com usuário admin e senha admin: o sistema pede uma senha nova no primeiro login
 #
 # O serviço "agent" é o agente da própria máquina do Server: ele se matricula sozinho (sem token para copiar) e aparece em
-# Agentes como "coruja-server", pronto para jobs de backup desta máquina. Não quer? Remova o serviço "agent" e a variável
-# CORUJA_LOCAL_AGENT do Server.
+# Agentes como "britobackup-server", pronto para jobs de backup desta máquina. Não quer? Remova o serviço "agent" e a variável
+# BRITOBACKUP_LOCAL_AGENT do Server.
 #
 # Só UMA variável é obrigatória (a senha do banco). O restante (nuvem, notificações, usuários, aparência) é feito na interface.
 # Opcionais do Server (descomente o que precisar):
-#   CORUJA_TRUST_PROXY=true        atrás de proxy reverso confiável (usa X-Forwarded-For/Proto; ativa HSTS e cookie "Secure")
-#   CORUJA_TLS_CERT / CORUJA_TLS_KEY  HTTPS direto na interface (arquivos PEM montados no contêiner)
-#   CORUJA_DB_TLS=true|skip-verify    TLS com o MySQL (necessário se o banco estiver em outro servidor)
-#   CORUJA_AGENT_LISTEN / CORUJA_LISTEN / CORUJA_DATA_DIR / CORUJA_DB_HOST / CORUJA_DB_NAME / CORUJA_DB_USER / CORUJA_DB_PORT
+#   BRITOBACKUP_TRUST_PROXY=true        atrás de proxy reverso confiável (usa X-Forwarded-For/Proto; ativa HSTS e cookie "Secure")
+#   BRITOBACKUP_TLS_CERT / BRITOBACKUP_TLS_KEY  HTTPS direto na interface (arquivos PEM montados no contêiner)
+#   BRITOBACKUP_DB_TLS=true|skip-verify    TLS com o MySQL (necessário se o banco estiver em outro servidor)
+#   BRITOBACKUP_AGENT_LISTEN / BRITOBACKUP_LISTEN / BRITOBACKUP_DATA_DIR / BRITOBACKUP_DB_HOST / BRITOBACKUP_DB_NAME / BRITOBACKUP_DB_USER / BRITOBACKUP_DB_PORT
 services:
   db:
     image: mysql:8.4            # série LTS; "mysql:latest" também funciona, mas pode trocar de versão maior sozinho
-    container_name: corujabackup-db
+    container_name: britobackup-db
     restart: always
     environment:
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
-      MYSQL_DATABASE: corujabackup
-      MYSQL_USER: corujabackup
+      MYSQL_DATABASE: britobackup
+      MYSQL_USER: britobackup
       MYSQL_PASSWORD: "COLOQUE_UMA_SENHA_FORTE"
-    volumes: ["/srv/coruja-server/mysql:/var/lib/mysql"]   # dados do MySQL
+    volumes: ["/srv/britobackup-server/mysql:/var/lib/mysql"]   # dados do MySQL
     security_opt: ["no-new-privileges:true"]
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
@@ -36,11 +36,11 @@ services:
   # Prepara a pasta do Server: ele roda sem privilégios (usuário 10001) e não conseguiria gravar numa pasta nova do
   # Docker, que nasce do root. Roda uma vez a cada subida e termina; só tem a permissão de trocar o dono.
   permissoes:
-    image: ghcr.io/aprendendolinux/corujabackup-server:latest
-    container_name: corujabackup-permissoes
+    image: ghcr.io/ryver/britobackup-server:latest
+    container_name: britobackup-permissoes
     user: "0:0"
     entrypoint: ["chown", "-R", "10001:10001", "/data", "/matricula"]
-    volumes: ["/srv/coruja-server/data:/data", "/srv/coruja-server/matricula:/matricula"]
+    volumes: ["/srv/britobackup-server/data:/data", "/srv/britobackup-server/matricula:/matricula"]
     network_mode: none
     restart: "no"
     cap_drop: [ALL]
@@ -48,8 +48,8 @@ services:
     security_opt: ["no-new-privileges:true"]
 
   server:
-    image: ghcr.io/aprendendolinux/corujabackup-server:latest
-    container_name: corujabackup-server
+    image: ghcr.io/ryver/britobackup-server:latest
+    container_name: britobackup-server
     restart: always
     depends_on:
       db: { condition: service_healthy }
@@ -58,13 +58,13 @@ services:
       - "8080:8080"   # interface web e API (ponha atrás do seu proxy reverso com HTTPS)
       # Não há porta para os agentes: é o Server quem conecta em cada agente (IP e porta cadastrados na interface).
     environment:
-      CORUJA_DB_PASSWORD: "COLOQUE_UMA_SENHA_FORTE"
-      # CORUJA_TRUST_PROXY: "true"
-      CORUJA_LOCAL_AGENT: "corujabackup-agent:23847"   # agente desta máquina (serviço "agent" abaixo), matriculado sozinho
-      # CORUJA_LOCAL_AGENT_NAME: "coruja-server"       # nome dele em Agentes
+      BRITOBACKUP_DB_PASSWORD: "COLOQUE_UMA_SENHA_FORTE"
+      # BRITOBACKUP_TRUST_PROXY: "true"
+      BRITOBACKUP_LOCAL_AGENT: "britobackup-agent:23847"   # agente desta máquina (serviço "agent" abaixo), matriculado sozinho
+      # BRITOBACKUP_LOCAL_AGENT_NAME: "britobackup-server"       # nome dele em Agentes
     volumes:
-      - /srv/coruja-server/data:/data            # certificado do canal dos agentes + chave de criptografia (FAÇA BACKUP DESTA PASTA)
-      - /srv/coruja-server/matricula:/matricula  # entrega do token ao agente local (o arquivo some depois da matrícula)
+      - /srv/britobackup-server/data:/data            # certificado do canal dos agentes + chave de criptografia (FAÇA BACKUP DESTA PASTA)
+      - /srv/britobackup-server/matricula:/matricula  # entrega do token ao agente local (o arquivo some depois da matrícula)
     # Endurecimento: o Server não precisa de privilégios, nem de escrever fora de /data
     read_only: true
     tmpfs: ["/tmp:size=64m"]
@@ -76,24 +76,24 @@ services:
   # Agente da máquina do Server: lê o token que o Server grava em /matricula e se matricula sozinho. Não publica porta: o
   # Server fala com ele pela rede interna do Docker.
   agent:
-    image: ghcr.io/aprendendolinux/corujabackup-agent:latest
-    container_name: corujabackup-agent
+    image: ghcr.io/ryver/britobackup-agent:latest
+    container_name: britobackup-agent
     restart: always
     labels:
       # Watchtower (com WATCHTOWER_LIFECYCLE_HOOKS=true): não atualiza o agente no meio de um backup ou restauração
-      com.centurylinklabs.watchtower.lifecycle.pre-update: "/usr/local/bin/coruja-agent ocupado"
+      com.centurylinklabs.watchtower.lifecycle.pre-update: "/usr/local/bin/britobackup-agent ocupado"
     environment:
-      CORUJA_TOKEN_FILE: "/matricula/token"
-      CORUJA_HOST_ROOT: "/host"
+      BRITOBACKUP_TOKEN_FILE: "/matricula/token"
+      BRITOBACKUP_HOST_ROOT: "/host"
       TZ: "America/Sao_Paulo"
-      # CORUJA_ALLOWED_PATHS: "/etc,/srv,/home"    # opcional: limita o que pode ser salvo
-      # CORUJA_BACKUP_ROOTS: "/srv,/mnt"           # opcional: limita onde o painel pode mandar gravar o backup local
+      # BRITOBACKUP_ALLOWED_PATHS: "/etc,/srv,/home"    # opcional: limita o que pode ser salvo
+      # BRITOBACKUP_BACKUP_ROOTS: "/srv,/mnt"           # opcional: limita onde o painel pode mandar gravar o backup local
     volumes:
-      - /srv/coruja-server/agente:/var/lib/coruja-agent   # credencial, agenda, catálogos e fila (fica fora dos backups)
-      - /srv/coruja-server/matricula:/matricula:ro        # token de matrícula entregue pelo Server
+      - /srv/britobackup-server/agente:/var/lib/britobackup-agent   # credencial, agenda, catálogos e fila (fica fora dos backups)
+      - /srv/britobackup-server/matricula:/matricula:ro        # token de matrícula entregue pelo Server
       - /:/host:ro                                        # origem dos backups, SOMENTE LEITURA
       - /:/host-rw                                        # backup local numa pasta escolhida no painel (dá permissão de gravação)
-      - /srv/coruja-backups:/backups                      # pasta de backups padrão
+      - /srv/britobackups:/backups                      # pasta de backups padrão
       - /var/run/docker.sock:/var/run/docker.sock         # OBRIGATÓRIO: bancos em contêiner e teste de restauração
     cap_drop: [ALL]
     cap_add: [DAC_READ_SEARCH, DAC_OVERRIDE]

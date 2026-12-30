@@ -15,8 +15,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 const (

@@ -9,7 +9,7 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
-	"github.com/AprendendoLinux/corujabackup/internal/diskspace"
+	"github.com/ryver/BritoBackup/internal/diskspace"
 	"io"
 	"io/fs"
 	"os"
@@ -103,7 +103,7 @@ func (c *Core) localDir(dir string) (string, error) {
 		return "", fmt.Errorf("%s é uma pasta do sistema e não pode receber backups", ShowPath(clean))
 	}
 	if !PathAllowed(c.cfg.BackupRoots, clean) {
-		return "", fmt.Errorf("este agente não permite gravar backups em %s (CORUJA_BACKUP_ROOTS)", clean)
+		return "", fmt.Errorf("este agente não permite gravar backups em %s (BRITOBACKUP_BACKUP_ROOTS)", clean)
 	}
 	root, err := c.writeRoot()
 	if err != nil {
@@ -134,7 +134,7 @@ func BrowseDisk(root, p string, allowed []string) (BrowseResult, error) {
 		return res, errors.New("caminho inválido")
 	}
 	if !leadsToAllowed(allowed, logical) {
-		return res, fmt.Errorf("este agente não permite gravar backups em %s (CORUJA_BACKUP_ROOTS)", logical)
+		return res, fmt.Errorf("este agente não permite gravar backups em %s (BRITOBACKUP_BACKUP_ROOTS)", logical)
 	}
 	if logical != "/" {
 		if _, err := CheckLocalDir(logical); err != nil {
@@ -177,7 +177,7 @@ func BrowseDisk(root, p string, allowed []string) (BrowseResult, error) {
 	case logical == "/":
 		res.Blocked = "Entre numa pasta: o backup não é gravado direto na raiz."
 	case !PathAllowed(allowed, logical):
-		res.Blocked = "Este agente não permite gravar aqui (CORUJA_BACKUP_ROOTS)."
+		res.Blocked = "Este agente não permite gravar aqui (BRITOBACKUP_BACKUP_ROOTS)."
 	case readOnly:
 		res.Blocked = "Este disco está montado somente leitura."
 	case systemDir(logical):

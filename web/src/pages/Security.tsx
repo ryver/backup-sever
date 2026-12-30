@@ -52,7 +52,7 @@ export default function Security() {
             <div className="rounded-lg border border-accent/50 bg-accent/10 p-3"><b>Guarde o token agora:</b> ele não será mostrado de novo.</div>
             <CopyBox text={token} />
             <div className="font-medium">prometheus.yml</div>
-            <CopyBox text={`scrape_configs:\n  - job_name: coruja-backup\n    metrics_path: /metrics\n    authorization:\n      credentials: ${token}\n    static_configs:\n      - targets: ["${host}"]`} />
+            <CopyBox text={`scrape_configs:\n  - job_name: britobackup\n    metrics_path: /metrics\n    authorization:\n      credentials: ${token}\n    static_configs:\n      - targets: ["${host}"]`} />
           </div>
         )}
       </Card>

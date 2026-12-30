@@ -127,7 +127,7 @@ function RouterRestore({ job, run, via, member, onClose }: { job: Job; run: Run;
         {isBackup
           ? opt('backup_load', 'Carregar o .backup', <>O roteador volta exatamente como estava no backup (usuários e senhas incluídos) e reinicia. Só no <b>mesmo modelo</b>.</>, 'border-danger')
           : <>
-            {opt('reset_apply', 'Zerar e aplicar (recomendado)', <>Apaga toda a configuração atual, reinicia e aplica o script no boot. O usuário que o Coruja usa é recriado antes de tudo, para o backup continuar funcionando. Precisa de um usuário com permissão para zerar (ex.: o <b>admin</b>).</>, 'border-danger')}
+            {opt('reset_apply', 'Zerar e aplicar (recomendado)', <>Apaga toda a configuração atual, reinicia e aplica o script no boot. O usuário que o BritoBackup usa é recriado antes de tudo, para o backup continuar funcionando. Precisa de um usuário com permissão para zerar (ex.: o <b>admin</b>).</>, 'border-danger')}
             {opt('import', 'Importar por cima (/import)', <>Roda os comandos do script sem apagar nada. Só funciona num roteador <b>sem configuração</b> (zerado): em um configurado, ele para no primeiro item repetido.</>)}
           </>}
       </fieldset>

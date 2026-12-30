@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentcore"
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/enroll"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/testutil"
-	"github.com/AprendendoLinux/corujabackup/internal/tlsutil"
+	"github.com/ryver/BritoBackup/internal/agentcore"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/enroll"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/testutil"
+	"github.com/ryver/BritoBackup/internal/tlsutil"
 )
 
 func freeAddr(t *testing.T) string {
@@ -180,10 +180,10 @@ func TestAgenteLocalUsaTokenRenovadoPeloServer(t *testing.T) {
 	if err := os.WriteFile(tokFile, []byte(novo+"\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := st.CreateEnrollTokenAt(ctx, pn.Hash(), "coruja-server", agentAddr, 0, time.Now().Add(time.Hour)); err != nil {
+	if err := st.CreateEnrollTokenAt(ctx, pn.Hash(), "britobackup-server", agentAddr, 0, time.Now().Add(time.Hour)); err != nil {
 		t.Fatal(err)
 	}
-	waitFor(t, "matrícula com o token novo", func() bool { return agentNamed(st, "coruja-server") != nil })
+	waitFor(t, "matrícula com o token novo", func() bool { return agentNamed(st, "britobackup-server") != nil })
 	waitFor(t, "credencial do agente", func() bool { _, err := agentcore.LoadCredentials(statePath); return err == nil })
 }
 

@@ -1,4 +1,4 @@
--- Coruja Backup · migração 016: storage de rede = equipamento (0.0.39).
+-- BritoBackup · migração 016: storage de rede = equipamento (0.0.39).
 -- O storage guarda só o equipamento (tipo, endereço, porta); as credenciais viram ACESSOS (vários por equipamento, cada
 -- um com as permissões do seu usuário) e o compartilhamento SMB / exportação NFS e a pasta base vão para o job.
 -- A conversão dos storages existentes (config cifrada) é feita pelo Server ao iniciar: dest_layout marca os convertidos.

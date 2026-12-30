@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
 )
 
 // Cmd descreve um comando a executar. Segredos vão em Env (nunca na linha de comando).

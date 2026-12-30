@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud"
 )
 
 const (
@@ -38,7 +38,7 @@ const (
 	VerifySize = "size" // só compara o tamanho (não relê)
 
 	dialTimeout = 20 * time.Second
-	partSuffix  = ".coruja-part"
+	partSuffix  = ".britobackup-part"
 )
 
 // Is informa se o tipo é um destino direto do agente.
@@ -420,7 +420,7 @@ func (t *Target) Exists(name string) bool {
 // Close encerra a conexão.
 func (t *Target) Close() error { return t.conn.Close() }
 
-// Upload é um arquivo sendo gravado no storage com nome temporário (.coruja-part). Finish confere, dá o nome final e
+// Upload é um arquivo sendo gravado no storage com nome temporário (.britobackup-part). Finish confere, dá o nome final e
 // só então aplica a retenção; Abort apaga o temporário.
 type Upload struct {
 	t    *Target
@@ -787,8 +787,8 @@ func Test(ctx context.Context, c Config, env Env) (TestResult, error) {
 	if err := conn.MkdirAll(""); err != nil {
 		return out, fmt.Errorf("não foi possível criar a pasta base: %w", err)
 	}
-	name := fmt.Sprintf(".coruja-teste-%d", time.Now().UnixNano())
-	data := []byte("teste de escrita do Coruja Backup\n")
+	name := fmt.Sprintf(".britobackup-teste-%d", time.Now().UnixNano())
+	data := []byte("teste de escrita do BritoBackup\n")
 	defer func() { _ = conn.Remove("", name); _ = conn.Remove("", name+".2") }()
 	if err := conn.Write(ctx, "", name, strings.NewReader(string(data))); err != nil {
 		return out, fmt.Errorf("sem permissão para gravar: %w", err)

@@ -94,7 +94,7 @@ func BuildMessage(cfg EmailConfig, to []string, subject, text, html string, inli
 	hdr("Date", now.Format(time.RFC1123Z))
 	hdr("Message-ID", "<"+randID()+"@"+domain+">")
 	hdr("MIME-Version", "1.0")
-	hdr("X-Mailer", "Coruja Backup")
+	hdr("X-Mailer", "BritoBackup")
 
 	mixed := multipart.NewWriter(&buf)
 	hdr("Content-Type", fmt.Sprintf("multipart/mixed; boundary=%q", mixed.Boundary()))

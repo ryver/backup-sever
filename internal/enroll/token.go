@@ -7,7 +7,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/auth"
 )
 
 const FingerprintLen = 32

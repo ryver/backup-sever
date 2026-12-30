@@ -560,11 +560,11 @@ function JobForm({ job, steps: stepJobs, agents, clouds, isAdmin, onDone }: { jo
               </div>)}
               </div>
               {fullMoved && <div className="rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-xs" role="status">{fullMoved}</div>}
-              {runDays === 'monthly' ? <p className="text-xs text-muted">Com a agenda por dias do mês, não há um dia da semana fixo: a execução faz o full quando o último full tiver 7 dias ou mais (e na primeira vez); nas outras, só o que mudou. Na restauração, o Coruja aplica o full e os incrementais seguintes, em ordem.</p> : (
+              {runDays === 'monthly' ? <p className="text-xs text-muted">Com a agenda por dias do mês, não há um dia da semana fixo: a execução faz o full quando o último full tiver 7 dias ou mais (e na primeira vez); nas outras, só o que mudou. Na restauração, o BritoBackup aplica o full e os incrementais seguintes, em ordem.</p> : (
               <p className="text-xs text-muted">
                 {f.format === 'dir' ? <>Em pasta: {fullDay(f.full_weekday)} a pasta é copiada inteira; nos outros dias, só os arquivos novos ou alterados são copiados, e o que não mudou
                 vira um link físico para o arquivo da pasta anterior (sem ocupar espaço de novo). Cada pasta continua completa: dá para abrir qualquer uma sozinha. Se a pasta completa do dia marcado não rodar, o próximo backup a faz (a última terá 7 dias ou mais). Só os dias em que o job roda podem ser o dia dela.</> : <>Full {fullDay(f.full_weekday)}; nos outros dias, só os arquivos novos ou alterados (e a lista do que foi apagado). Se o full do dia marcado não rodar,
-                o próximo backup faz o full (o último full terá 7 dias ou mais); mudar as origens ou exclusões também. Só os dias em que o job roda podem ser o dia do full. Na restauração, o Coruja aplica o full e os incrementais da semana, em ordem.</>}
+                o próximo backup faz o full (o último full terá 7 dias ou mais); mudar as origens ou exclusões também. Só os dias em que o job roda podem ser o dia do full. Na restauração, o BritoBackup aplica o full e os incrementais da semana, em ordem.</>}
               </p>)}
             </div>
           )}
@@ -612,12 +612,12 @@ function JobForm({ job, steps: stepJobs, agents, clouds, isAdmin, onDone }: { jo
                 load={async () => (await api<{ shares?: string[] }>('GET', `/api/clouds/${dest.id}/shares?agent_id=${f.agent_id}&access_id=${accessId}`)).shares ?? []}
                 onChange={(dest_share) => setF((v) => ({ ...v, dest_share, cloud_folder: v.dest_share === dest_share ? v.cloud_folder : '' }))} />
             )}
-            <FolderField key={`${f.cloud_account_id}-${accessId}-${f.dest_share}-${f.dest_base}`} label={dest?.type === 'nfs' ? 'Pasta na exportação' : dest?.type === 'smb' ? 'Pasta no compartilhamento' : dest?.type === 's3' ? 'Pasta no bucket' : 'Pasta no storage'} hint="Automática = Coruja Backup/<agente>/<job>." value={f.cloud_folder} autoText="(automática)"
+            <FolderField key={`${f.cloud_account_id}-${accessId}-${f.dest_share}-${f.dest_base}`} label={dest?.type === 'nfs' ? 'Pasta na exportação' : dest?.type === 'smb' ? 'Pasta no compartilhamento' : dest?.type === 's3' ? 'Pasta no bucket' : 'Pasta no storage'} hint="Automática = BritoBackup/<agente>/<job>." value={f.cloud_folder} autoText="(automática)"
               disabledReason={hasShare && !f.dest_share.trim() ? `Escolha o ${shareWord} primeiro.` : netAcc && !accessId ? 'Escolha o acesso primeiro.' : undefined}
               onChange={(cloud_folder) => setF((v) => ({ ...v, cloud_folder }))}
               picker={{ title: `Pasta em ${dest?.name ?? 'storage'}`, rootLabel: dest?.name ?? 'Storage',
-                intro: dest?.type === 'gdrive' ? 'Por segurança, o Google Drive só mostra ao Coruja Backup as pastas criadas por ele.'
-                  : dest?.type === 'dropbox' ? 'No Dropbox, o Coruja Backup só enxerga a própria pasta, em Aplicativos.'
+                intro: dest?.type === 'gdrive' ? 'Por segurança, o Google Drive só mostra ao BritoBackup as pastas criadas por ele.'
+                  : dest?.type === 'dropbox' ? 'No Dropbox, o BritoBackup só enxerga a própria pasta, em Aplicativos.'
                   : destIsCloud ? 'Pastas da sua conta.' : `Pastas do storage, consultadas pelo agente ${agentName}.`,
                 load: async (path) => (await api<{ folders: string[] }>('GET', `/api/clouds/${f.cloud_account_id}/folders?agent_id=${f.agent_id}&access_id=${accessId}&share=${encodeURIComponent(f.dest_share)}&base=${encodeURIComponent(f.dest_base)}&path=${encodeURIComponent(path)}`)).folders }} />
           </div>
@@ -674,12 +674,12 @@ function JobForm({ job, steps: stepJobs, agents, clouds, isAdmin, onDone }: { jo
               <button type="button" role="radio" aria-checked={asDir} disabled={destIsCloud} onClick={() => setF({ ...f, format: 'dir', cloud_direct: !!dest || f.cloud_direct })}
                 className={`rounded-xl border p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-60 ${asDir ? 'border-primary ring-2 ring-primary/30' : 'border-border hover:border-primary/60'}`}>
                 <b className="block text-sm">Pasta com os arquivos abertos</b>
-                <span className="mt-0.5 block text-xs text-muted">{destIsCloud ? 'Nas nuvens, só o formato .tar.gz.' : 'Cada execução vira uma pasta com os arquivos como estão: dá para abrir e copiar sem o Coruja. Ocupa mais espaço (sem compactação).'}</span>
+                <span className="mt-0.5 block text-xs text-muted">{destIsCloud ? 'Nas nuvens, só o formato .tar.gz.' : 'Cada execução vira uma pasta com os arquivos como estão: dá para abrir e copiar sem o BritoBackup. Ocupa mais espaço (sem compactação).'}</span>
               </button>
             </div>
             {asDir && (
               <p className="mt-2 rounded-lg bg-bg px-3 py-2 text-xs text-muted">
-                A pasta é gravada com nome provisório e só vale quando todos os arquivos foram conferidos. Dono, permissões e links simbólicos ficam também no catálogo dentro da pasta, e a restauração pelo Coruja os recria.
+                A pasta é gravada com nome provisório e só vale quando todos os arquivos foram conferidos. Dono, permissões e links simbólicos ficam também no catálogo dentro da pasta, e a restauração pelo BritoBackup os recria.
                 {inc && (noLinks ? <b className="text-accent"> Este storage ({CLOUD_LABEL[dest!.type]}) não tem links físicos: cada pasta será uma cópia completa, ocupando o espaço inteiro a cada execução.</b>
                   : ' Nos incrementais, o que não mudou vira link físico para a pasta anterior.')}
               </p>
@@ -987,7 +987,7 @@ function DbSection({ db, setDb, agentId, job, win }: { db: DbState; setDb: (d: D
         <Field label="Bancos a salvar" hint="Um por linha. Vazio = todos."><textarea className={`${sel} font-mono text-xs`} rows={3} value={db.databases} onChange={(e) => upd({ databases: e.target.value })} /></Field>
         <Field label="Bancos a ignorar" hint={mssql ? 'Um por linha. Já ignorados: master, model, msdb e tempdb (os de sistema podem ser escolhidos em "Bancos a salvar").' : 'Um por linha. Já ignorados: information_schema, performance_schema, sys (MySQL) e local, config (MongoDB).'}><textarea className={`${sel} font-mono text-xs`} rows={3} value={db.exclude_databases} onChange={(e) => upd({ exclude_databases: e.target.value })} /></Field>
       </div>
-      <Field label="Teste de restauração" hint={db.restore_test === 'full' ? (win || mssql ? 'Restaura cada banco num banco temporário da própria instância (coruja_teste_…), compara o número de tabelas com a origem e o apaga. Precisa de espaço livre do tamanho do maior banco.' : 'Restaura o backup num servidor de banco descartável (sem rede, apagado em seguida) e compara o número de tabelas com a origem. Exige Docker no agente e usa alguns minutos e ~1 GiB de memória.') : db.restore_test === 'structural' ? (mssql ? 'O SQL Server confere o backup (RESTORE VERIFYONLY com CHECKSUM), sem restaurar.' : 'Confere a integridade do arquivo e a estrutura do dump, sem restaurar.') : 'Nenhuma conferência além do próprio dump.'}>
+      <Field label="Teste de restauração" hint={db.restore_test === 'full' ? (win || mssql ? 'Restaura cada banco num banco temporário da própria instância (britobackup_teste_…), compara o número de tabelas com a origem e o apaga. Precisa de espaço livre do tamanho do maior banco.' : 'Restaura o backup num servidor de banco descartável (sem rede, apagado em seguida) e compara o número de tabelas com a origem. Exige Docker no agente e usa alguns minutos e ~1 GiB de memória.') : db.restore_test === 'structural' ? (mssql ? 'O SQL Server confere o backup (RESTORE VERIFYONLY com CHECKSUM), sem restaurar.' : 'Confere a integridade do arquivo e a estrutura do dump, sem restaurar.') : 'Nenhuma conferência além do próprio dump.'}>
         <select className={sel} value={db.restore_test} onChange={(e) => upd({ restore_test: e.target.value })}>
           <option value="full">Restauração real (recomendado)</option>
           <option value="structural">Só estrutura</option>

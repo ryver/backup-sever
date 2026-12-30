@@ -74,7 +74,7 @@ func dialRPC(ctx context.Context, addr string, uid, gid uint32) (*rpcConn, error
 	e.u32(1) // AUTH_UNIX
 	var body enc
 	body.u32(uint32(time.Now().Unix()))
-	body.str("coruja-agente")
+	body.str("britobackup-agente")
 	body.u32(uid)
 	body.u32(gid)
 	body.u32(1)
@@ -231,7 +231,7 @@ func parseReply(b []byte) ([]byte, error) {
 		if d.u32() == 1 {
 			switch d.u32() {
 			case 5:
-				return nil, errors.New("o servidor NFS exige uma autenticação mais forte (Kerberos), que o Coruja não suporta: use sec=sys na exportação")
+				return nil, errors.New("o servidor NFS exige uma autenticação mais forte (Kerberos), que o BritoBackup não suporta: use sec=sys na exportação")
 			default:
 				return nil, errors.New("o servidor NFS recusou as credenciais do agente (AUTH_SYS)")
 			}

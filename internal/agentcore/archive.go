@@ -16,11 +16,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/diskspace"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/slug"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/diskspace"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/slug"
 )
 
 // FilesJob é o que o executor precisa para salvar pastas num .tar.gz.

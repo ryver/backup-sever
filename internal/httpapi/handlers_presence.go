@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentcore"
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/agentcore"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/bkname"
 )
 
 // Estados de presença de um backup.

@@ -15,8 +15,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/nfs3"
 	smb2 "github.com/cloudsoda/go-smb2"
+	"github.com/ryver/BritoBackup/internal/nfs3"
 )
 
 // Access são as credenciais de um acesso ao equipamento.

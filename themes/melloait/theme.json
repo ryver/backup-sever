@@ -3,7 +3,7 @@
   "id": "melloait",
   "name": "MelloAIT",
   "version": "1.1.0",
-  "author": "Coruja Backup",
+  "author": "BritoBackup",
   "description": "Identidade visual da MelloAIT (a mesma dos relatórios de backup dos servidores): tema claro futurista em ciano, azul e violeta.",
   "colors": {
     "bg": "#eef3fb", "surface": "#ffffff", "text": "#0b1630", "muted": "#5b6b8c", "border": "#dde6f5",

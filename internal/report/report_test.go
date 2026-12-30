@@ -223,13 +223,13 @@ func TestHistoryAgrupaPorDiaNoFuso(t *testing.T) {
 	}
 }
 
-// A coruja padrão de e-mail e PDF (tema Coruja) é um PNG de verdade, embutido.
+// O logo padrão de e-mail e PDF (tema BritoBackup) é um PNG de verdade, embutido.
 func TestLogoPadrao(t *testing.T) {
 	if len(DefaultLogo) < 1000 || !strings.HasPrefix(string(DefaultLogo), "\x89PNG") {
 		t.Fatalf("logo padrão: %d bytes", len(DefaultLogo))
 	}
 	if len(DefaultBrand().LogoPNG) != 0 {
-		t.Fatal("sem tema definido, quem escolhe o logo é LoadBrand (só o tema Coruja usa a coruja)")
+		t.Fatal("sem tema definido, quem escolhe o logo é LoadBrand (só o tema BritoBackup usa o logo padrão)")
 	}
 }
 
@@ -242,7 +242,7 @@ func TestTelegramEnxuto(t *testing.T) {
 	next := time.Date(2026, 12, 15, 0, 1, 0, 0, loc)
 	r := RunRow{Job: "storage3", Agent: "storage3", Kind: "files", Status: "ok", StartedAt: &ini, FinishedAt: &fim, BytesOut: 820887929998,
 		BytesSource: 820887929998, Files: 547782, CloudStatus: "ok", VerifiedBy: "sha256", Dest: "nas-cpd › /volume1/backup-storage3",
-		BackupKind: "full", OutputName: "storage3_storage3_2026-12-13_08h-01m-42s", CloudPath: "Coruja Backup/storage3/storage3/x"}
+		BackupKind: "full", OutputName: "storage3_storage3_2026-12-13_08h-01m-42s", CloudPath: "BritoBackup/storage3/storage3/x"}
 	e := RunEvent{Brand: DefaultBrand(), Loc: loc, Run: r, Next: &next, NextKind: "incremental", Now: fim.Add(15 * time.Minute)}
 	tg := e.Telegram()
 	for _, want := range []string{"✅", "o backup full do job <b>storage3</b> terminou com sucesso", "Fim: hoje 04:31 · duração 20h 29min",
@@ -251,7 +251,7 @@ func TestTelegramEnxuto(t *testing.T) {
 			t.Fatalf("faltou %q:\n%s", want, tg)
 		}
 	}
-	for _, no := range []string{"Agente:", "volume1", "Coruja Backup/", "08h-01m-42s"} {
+	for _, no := range []string{"Agente:", "volume1", "BritoBackup/", "08h-01m-42s"} {
 		if strings.Contains(tg, no) {
 			t.Fatalf("não devia ter %q:\n%s", no, tg)
 		}

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/directory"
+	"github.com/ryver/BritoBackup/internal/directory"
 )
 
 // fakeDir é um AD falso: usuários (login → senha, guid, grupos) e objetos para a árvore.
@@ -118,7 +118,7 @@ func newFakeDir() *fakeDir {
 	}
 }
 
-var adCfg = map[string]any{"enabled": true, "host": "dc1.empresa.local", "security": "ldaps", "domain": "empresa.local", "bind_user": "svc-coruja", "bind_password": "consulta-ok"}
+var adCfg = map[string]any{"enabled": true, "host": "dc1.empresa.local", "security": "ldaps", "domain": "empresa.local", "bind_user": "svc-britobackup", "bind_password": "consulta-ok"}
 
 func TestActiveDirectoryConfiguracaoEPermissoes(t *testing.T) {
 	e := newEnv(t)
@@ -154,11 +154,11 @@ func TestActiveDirectoryConfiguracaoEPermissoes(t *testing.T) {
 		t.Fatalf("a senha nunca volta para a tela: %v", got)
 	}
 	raw, _ := e.api.Store.GetSettings(context.Background(), keyAD)
-	if strings.Contains(raw[keyAD], "consulta-ok") || strings.Contains(raw[keyAD], "svc-coruja") {
+	if strings.Contains(raw[keyAD], "consulta-ok") || strings.Contains(raw[keyAD], "svc-britobackup") {
 		t.Fatal("a configuração do AD fica cifrada no banco")
 	}
 	// salvar de novo com a senha vazia mantém a gravada (e o teste usa a gravada)
-	keep := map[string]any{"enabled": true, "host": "dc1.empresa.local", "security": "starttls", "domain": "empresa.local", "bind_user": "svc-coruja"}
+	keep := map[string]any{"enabled": true, "host": "dc1.empresa.local", "security": "starttls", "domain": "empresa.local", "bind_user": "svc-britobackup"}
 	if m := adm.mustOK("POST", "/api/ad/test", keep); m["ok"] != true || fd.lastCfg.Port != 389 {
 		t.Fatalf("senha vazia usa a gravada: %v %+v", m, fd.lastCfg)
 	}
@@ -336,10 +336,10 @@ func TestLoginPeloActiveDirectory(t *testing.T) {
 			t.Errorf("admin mudando %v de usuário do AD: %d", body, code)
 		}
 	}
-	// bloquear no Coruja vale mesmo com o AD liberando
+	// bloquear no BritoBackup vale mesmo com o AD liberando
 	adm.mustOK("PATCH", "/api/users/"+itoa(int(anaID)), map[string]any{"disabled": true})
 	if code, _, _ := login("ana", "senha-ana"); code != 401 {
-		t.Fatalf("bloqueado no Coruja: %d", code)
+		t.Fatalf("bloqueado no BritoBackup: %d", code)
 	}
 	// um administrador do AD não substitui o último administrador local (porta de emergência)
 	var admID float64

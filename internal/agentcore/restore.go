@@ -16,7 +16,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // catalogFor devolve o catálogo do backup ou, se não houver, monta um a partir do próprio .tar.gz (trazendo-o do

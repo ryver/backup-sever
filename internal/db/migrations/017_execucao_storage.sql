@@ -1,4 +1,4 @@
--- Coruja Backup · migração 017: em que storage ficou cada execução (nome do storage e, no SMB/NFS, o compartilhamento).
+-- BritoBackup · migração 017: em que storage ficou cada execução (nome do storage e, no SMB/NFS, o compartilhamento).
 -- É uma foto do momento em que a execução terminou: trocar o storage do job depois não muda o histórico.
 ALTER TABLE runs ADD COLUMN dest_name VARCHAR(255) NOT NULL DEFAULT '';
 -- execuções anteriores: o melhor palpite é o storage que o job usa hoje

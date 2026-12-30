@@ -1,4 +1,4 @@
--- Coruja Backup · migração 023: vários storages por job (0.0.47).
+-- BritoBackup · migração 023: vários storages por job (0.0.47).
 -- Além do storage principal (colunas cloud_* e dest_* de jobs), o job pode mandar o mesmo arquivo a outros storages:
 -- cada cópia tem o storage, o acesso e o local (rede), a pasta e a retenção dela. Jobs com várias etapas guardam as
 -- cópias no principal, e as etapas as herdam. O resultado de cada cópia, em cada execução, fica em run_copies.

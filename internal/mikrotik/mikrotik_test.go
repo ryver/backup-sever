@@ -23,7 +23,7 @@ func TestNormalize(t *testing.T) {
 			t.Errorf("caso %d deveria falhar", i)
 		}
 	}
-	c := Config{Host: " r1.local ", User: "coruja", Password: "p", Export: true, BackupPassword: "ignorada"}
+	c := Config{Host: " r1.local ", User: "britobackup", Password: "p", Export: true, BackupPassword: "ignorada"}
 	if err := c.Normalize(); err != nil || c.Port != 22 || c.Host != "r1.local" || c.BackupPassword != "" {
 		t.Fatalf("%v %+v", err, c)
 	}
@@ -32,22 +32,22 @@ func TestNormalize(t *testing.T) {
 	}
 }
 
-// TestRoteadorReal roda contra um RouterOS de verdade: CORUJA_TEST_MIKROTIK=host, CORUJA_TEST_MIKROTIK_SENHA=senha dos
-// usuários "coruja" (grupo com ssh,ftp,read,write,policy,test,sensitive) e "leitor" (grupo read).
+// TestRoteadorReal roda contra um RouterOS de verdade: BRITOBACKUP_TEST_MIKROTIK=host, BRITOBACKUP_TEST_MIKROTIK_SENHA=senha dos
+// usuários "britobackup" (grupo com ssh,ftp,read,write,policy,test,sensitive) e "leitor" (grupo read).
 func TestRoteadorReal(t *testing.T) {
-	host := os.Getenv("CORUJA_TEST_MIKROTIK")
+	host := os.Getenv("BRITOBACKUP_TEST_MIKROTIK")
 	if host == "" {
-		t.Skip("defina CORUJA_TEST_MIKROTIK")
+		t.Skip("defina BRITOBACKUP_TEST_MIKROTIK")
 	}
-	pw := os.Getenv("CORUJA_TEST_MIKROTIK_SENHA")
+	pw := os.Getenv("BRITOBACKUP_TEST_MIKROTIK_SENHA")
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 	defer cancel()
-	c := Config{Host: host, User: "coruja", Password: pw, Export: true, ExportSensitive: true, Binary: true, BackupPassword: "senha-do-backup-1"}
+	c := Config{Host: host, User: "britobackup", Password: pw, Export: true, ExportSensitive: true, Binary: true, BackupPassword: "senha-do-backup-1"}
 	info, err := Test(ctx, c)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if info.Identity != "CHR-Coruja-Teste" || info.Major() != 7 || !strings.HasPrefix(info.HostKey, "SHA256:") {
+	if info.Identity != "CHR-BritoBackup-Teste" || info.Major() != 7 || !strings.HasPrefix(info.HostKey, "SHA256:") {
 		t.Fatalf("info: %+v", info)
 	}
 	t.Logf("roteador: %+v", info)
@@ -69,7 +69,7 @@ func TestRoteadorReal(t *testing.T) {
 	if !strings.Contains(string(plain), "\r\n/") || strings.Contains(strings.ReplaceAll(string(plain), "\r\n", ""), "\n") {
 		t.Fatal("o export deve usar \\r\\n, como o do RouterOS")
 	}
-	if strings.Contains(string(plain), "SegredoPPP123") || !strings.Contains(string(sens), "SegredoPPP123") || !strings.Contains(string(plain), "teste-coruja") {
+	if strings.Contains(string(plain), "SegredoPPP123") || !strings.Contains(string(sens), "SegredoPPP123") || !strings.Contains(string(plain), "teste-britobackup") {
 		t.Fatal("o export sem dados sensíveis não pode ter a senha do PPP; o com dados sensíveis deve ter")
 	}
 	var buf bytes.Buffer
@@ -80,7 +80,7 @@ func TestRoteadorReal(t *testing.T) {
 	if n < 1000 || int64(buf.Len()) != n {
 		t.Fatalf(".backup pequeno demais: %d", n)
 	}
-	if left, _ := r.run(`/file print terse where name~"coruja-"`); strings.Contains(left, "coruja-") {
+	if left, _ := r.run(`/file print terse where name~"britobackup-"`); strings.Contains(left, "britobackup-") {
 		t.Fatalf("o .backup temporário deveria ter sido apagado do roteador: %s", left)
 	}
 

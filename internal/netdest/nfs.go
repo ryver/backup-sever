@@ -7,7 +7,7 @@ import (
 	"io/fs"
 	"path"
 
-	"github.com/AprendendoLinux/corujabackup/internal/nfs3"
+	"github.com/ryver/BritoBackup/internal/nfs3"
 )
 
 // nfsConn grava numa exportação NFSv3 pelo cliente embutido (sem montar nada na máquina do agente).

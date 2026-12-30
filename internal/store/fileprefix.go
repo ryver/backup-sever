@@ -3,8 +3,8 @@ package store
 import (
 	"context"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/slug"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/slug"
 )
 
 // JobFilePrefix é o prefixo dos arquivos de backup do job (0.0.36): <agente>_<job>, com o nome do agente no painel. Se o

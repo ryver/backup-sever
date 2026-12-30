@@ -1,4 +1,4 @@
-// Package report monta e-mails (HTML e texto), mensagens de Telegram e o PDF A4 dos relatórios do Coruja Backup, a partir
+// Package report monta e-mails (HTML e texto), mensagens de Telegram e o PDF A4 dos relatórios do BritoBackup, a partir
 // de dados já coletados (sem acesso a banco): fácil de testar e de pré-visualizar.
 package report
 
@@ -37,7 +37,7 @@ func (b Brand) Credit() string {
 }
 
 func DefaultBrand() Brand {
-	return Brand{Name: "Coruja Backup", Primary: "#111113", Accent: "#9a7413", Bg: "#f5f5f4", Text: "#0c0c0d", Muted: "#57575c", Border: "#e4e4e7", Ok: "#1a8a4c", Danger: "#c22f2f", Version: "0.0.8",
+	return Brand{Name: "BritoBackup", Primary: "#111113", Accent: "#9a7413", Bg: "#f5f5f4", Text: "#0c0c0d", Muted: "#57575c", Border: "#e4e4e7", Ok: "#1a8a4c", Danger: "#c22f2f", Version: "0.0.8",
 		CreditLabel: DefaultCreditLabel, CreditName: DefaultCreditName, CreditURL: DefaultCreditURL}
 }
 

@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // copiesAgent: as cópias em outros storages chegaram na 0.0.47 do agente.

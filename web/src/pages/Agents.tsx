@@ -336,7 +336,7 @@ function AgentWizard({ teams, me, onChange, onClose }: { teams: Team[]; me: User
             <Spinner className="h-10 w-10 text-primary" />
             <b>Conectando em {created.address}…</b>
             {link?.state === 'error' && <p className="max-w-md rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">Última tentativa: {link.error}</p>}
-            <p className="max-w-md text-sm text-muted">Confira se o agente está no ar (Docker: <code>docker logs corujabackup-agent</code>; Windows: o serviço <b>Coruja Backup - Agente</b> e o log em <code>C:\ProgramData\Coruja Backup\Agente\logs</code>) e se a porta {splitAddress(created.address).port} da máquina do agente aceita conexões vindas do Server. Você pode fechar e voltar depois: o token vale até {fmtDate(created.expires_at)}.</p>
+            <p className="max-w-md text-sm text-muted">Confira se o agente está no ar (Docker: <code>docker logs britobackup-agent</code>; Windows: o serviço <b>BritoBackup - Agente</b> e o log em <code>C:\ProgramData\BritoBackup\Agente\logs</code>) e se a porta {splitAddress(created.address).port} da máquina do agente aceita conexões vindas do Server. Você pode fechar e voltar depois: o token vale até {fmtDate(created.expires_at)}.</p>
           </div>
         )
       )}
@@ -350,10 +350,10 @@ const osLabel = (os = '') => ({ linux: 'Linux', windows: 'Windows', darwin: 'mac
 type Method = 'compose' | 'run' | 'pkg' | 'win'
 
 /** Instalador do agente para Windows (nome fixo na release mais nova). */
-const SETUP_WIN = 'https://github.com/AprendendoLinux/corujabackup/releases/latest/download/coruja-agent-setup.exe'
+const SETUP_WIN = 'https://github.com/ryver/BritoBackup/releases/latest/download/britobackup-agent-setup.exe'
 
 /** Como instalar o pacote .deb/.rpm (repositório APT/YUM): o assistente só configura o token e a porta. */
-const GUIA_PACOTE = 'https://github.com/AprendendoLinux/corujabackup/blob/main/docs/INSTALACAO.md#agente-sem-docker-pacote-deb-ou-rpm'
+const GUIA_PACOTE = 'https://github.com/ryver/BritoBackup/blob/main/docs/INSTALACAO.md#agente-sem-docker-pacote-deb-ou-rpm'
 
 /** Passo de instalação: primeiro pergunta como instalar e só então mostra o comando daquele jeito. */
 function Created({ c }: { c: NewAgent }) {
@@ -362,43 +362,43 @@ function Created({ c }: { c: NewAgent }) {
   const sock = '\n      - /var/run/docker.sock:/var/run/docker.sock   # obrigatório: acesso ao Docker'
   const compose = `services:
   agent:
-    image: ghcr.io/aprendendolinux/corujabackup-agent:latest
-    container_name: corujabackup-agent
+    image: ghcr.io/ryver/britobackup-agent:latest
+    container_name: britobackup-agent
     restart: always
     labels:
       # Watchtower: não atualiza no meio de um backup ou restauração
-      com.centurylinklabs.watchtower.lifecycle.pre-update: "/usr/local/bin/coruja-agent ocupado"
+      com.centurylinklabs.watchtower.lifecycle.pre-update: "/usr/local/bin/britobackup-agent ocupado"
     ports:
       - "${port}:23847"
     environment:
-      CORUJA_TOKEN: "${c.token}"
-      CORUJA_HOST_ROOT: "/host"
+      BRITOBACKUP_TOKEN: "${c.token}"
+      BRITOBACKUP_HOST_ROOT: "/host"
     volumes:
-      - /srv/coruja-agente:/var/lib/coruja-agent
+      - /srv/britobackup-agente:/var/lib/britobackup-agent
       - /:/host:ro
       - /:/host-rw
-      - /srv/coruja-backups:/backups${sock}`
+      - /srv/britobackups:/backups${sock}`
   const run = [
-    'docker run -d --name corujabackup-agent --restart always \\',
-    `  --label com.centurylinklabs.watchtower.lifecycle.pre-update="/usr/local/bin/coruja-agent ocupado" \\`,
+    'docker run -d --name britobackup-agent --restart always \\',
+    `  --label com.centurylinklabs.watchtower.lifecycle.pre-update="/usr/local/bin/britobackup-agent ocupado" \\`,
     `  -p ${port}:23847 \\`,
-    `  -e CORUJA_TOKEN="${c.token}" \\`,
-    '  -e CORUJA_HOST_ROOT=/host \\',
-    '  -v /srv/coruja-agente:/var/lib/coruja-agent \\',
+    `  -e BRITOBACKUP_TOKEN="${c.token}" \\`,
+    '  -e BRITOBACKUP_HOST_ROOT=/host \\',
+    '  -v /srv/britobackup-agente:/var/lib/britobackup-agent \\',
     '  -v /:/host:ro \\',
     '  -v /:/host-rw \\',
-    '  -v /srv/coruja-backups:/backups \\',
+    '  -v /srv/britobackups:/backups \\',
     '  -v /var/run/docker.sock:/var/run/docker.sock \\',
-    '  ghcr.io/aprendendolinux/corujabackup-agent:latest',
+    '  ghcr.io/ryver/britobackup-agent:latest',
   ].join('\n')
-  // pacote (sem Docker): com ele instalado, só o token e a porta no /etc/coruja-agent/coruja-agent.conf e o reinício
-  const pkgCmd = `sudo sed -i -e 's|^TOKEN=.*|TOKEN=${c.token}|' -e 's|^PORTA=.*|PORTA=${port}|' /etc/coruja-agent/coruja-agent.conf
-sudo systemctl restart coruja-agent
+  // pacote (sem Docker): com ele instalado, só o token e a porta no /etc/britobackup-agent/britobackup-agent.conf e o reinício
+  const pkgCmd = `sudo sed -i -e 's|^TOKEN=.*|TOKEN=${c.token}|' -e 's|^PORTA=.*|PORTA=${port}|' /etc/britobackup-agent/britobackup-agent.conf
+sudo systemctl restart britobackup-agent
 # firewall (se a máquina usar firewalld ou ufw): libera a porta do agente
 if sudo firewall-cmd --state >/dev/null 2>&1; then sudo firewall-cmd --permanent --add-port=${port}/tcp && sudo firewall-cmd --reload; elif sudo env LC_ALL=C ufw status 2>/dev/null | grep -q "Status: active"; then sudo ufw allow ${port}/tcp; fi`
   // Windows: o mesmo instalador, sem perguntas (PowerShell como administrador)
-  const winCmd = `Invoke-WebRequest ${SETUP_WIN} -OutFile $env:TEMP\\coruja-agent-setup.exe
-& $env:TEMP\\coruja-agent-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /TOKEN=${c.token} /PORTA=${port}`
+  const winCmd = `Invoke-WebRequest ${SETUP_WIN} -OutFile $env:TEMP\\britobackup-agent-setup.exe
+& $env:TEMP\\britobackup-agent-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /TOKEN=${c.token} /PORTA=${port}`
   const text: Record<Method, string> = { compose, run, pkg: pkgCmd, win: winCmd }
   const pkg = method === 'pkg'
   const win = method === 'win'
@@ -426,7 +426,7 @@ if sudo firewall-cmd --state >/dev/null 2>&1; then sudo firewall-cmd --permanent
       </div>
       {win && (<>
         <ol className="list-decimal space-y-2 pl-5">
-          <li>Na máquina Windows, baixe o instalador: <a className="font-medium text-primary hover:underline" href={SETUP_WIN}>coruja-agent-setup.exe</a> (abra como administrador; se o Windows avisar que o aplicativo não é reconhecido, clique em <b>Mais informações › Executar assim mesmo</b>).</li>
+          <li>Na máquina Windows, baixe o instalador: <a className="font-medium text-primary hover:underline" href={SETUP_WIN}>britobackup-agent-setup.exe</a> (abra como administrador; se o Windows avisar que o aplicativo não é reconhecido, clique em <b>Mais informações › Executar assim mesmo</b>).</li>
           <li>No assistente, cole o <b>token</b> e confira a porta <b>{port}</b>:<div className="mt-1.5"><CopyBox text={c.token} /></div></li>
           <li>Deixe marcada a regra do <b>Firewall do Windows</b>: ela libera a porta <b>{port}</b> para o Server conectar. Se houver outro firewall ou um redirecionamento de porta no caminho, libere a porta nele também.</li>
           <li>Concluído o assistente, o agente já está rodando: avance aqui para conectar.</li>
@@ -438,25 +438,25 @@ if sudo firewall-cmd --state >/dev/null 2>&1; then sudo firewall-cmd --permanent
         </details>
         <ul className="list-disc space-y-1 pl-5 text-muted">
           <li>O agente salva pastas e arquivos (inclusive os abertos, pela <b>cópia de sombra</b> do Windows) e roteadores MikroTik. Bancos de dados no Windows chegam numa versão seguinte.</li>
-          <li>Configuração, backups locais e log ficam em <code>C:\ProgramData\Coruja Backup\Agente</code>. O serviço é o <b>Coruja Backup - Agente</b>.</li>
+          <li>Configuração, backups locais e log ficam em <code>C:\ProgramData\BritoBackup\Agente</code>. O serviço é o <b>BritoBackup - Agente</b>.</li>
         </ul>
       </>)}
       {method && !win && (<>
         <div>
-          <div className="mb-1 font-medium">{method === 'compose' ? 'Cole esta stack no Portainer (ou salve como docker-compose.yml e rode docker compose up -d)' : pkg ? 'Com o pacote coruja-agent instalado, rode na máquina do agente:' : 'Rode este comando na máquina do agente'}</div>
+          <div className="mb-1 font-medium">{method === 'compose' ? 'Cole esta stack no Portainer (ou salve como docker-compose.yml e rode docker compose up -d)' : pkg ? 'Com o pacote britobackup-agent instalado, rode na máquina do agente:' : 'Rode este comando na máquina do agente'}</div>
           <CopyBox text={text[method]} />
         </div>
         {pkg ? (<>
         <p className="rounded-lg border border-accent/50 bg-accent/10 px-3 py-2">⚠ O comando acima já libera a porta <b>{port}/tcp</b> no firewalld ou no ufw. Se houver outro firewall ou um redirecionamento de porta no caminho, libere-a nele também: é por ela que o Server conecta em <span className="font-mono">{c.address}</span>.</p>
         <ul className="list-disc space-y-1 pl-5 text-muted">
-          <li>Ainda não instalou o pacote? Veja como no <a className="text-primary hover:underline" href={GUIA_PACOTE} target="_blank" rel="noopener noreferrer">guia de instalação</a> (repositório APT e YUM: <code>apt-get install coruja-agent</code> / <code>yum install coruja-agent</code>).</li>
-          <li><b>Sem Docker</b>, bancos em contêiner e o teste de restauração real ficam indisponíveis. Bancos <b>pela rede</b> usam os clientes instalados na máquina (<code>mysqldump</code>, <code>pg_dump</code> ou <code>mongodump</code>). Log: <code>sudo journalctl -u coruja-agent -f</code>.</li>
+          <li>Ainda não instalou o pacote? Veja como no <a className="text-primary hover:underline" href={GUIA_PACOTE} target="_blank" rel="noopener noreferrer">guia de instalação</a> (repositório APT e YUM: <code>apt-get install britobackup-agent</code> / <code>yum install britobackup-agent</code>).</li>
+          <li><b>Sem Docker</b>, bancos em contêiner e o teste de restauração real ficam indisponíveis. Bancos <b>pela rede</b> usam os clientes instalados na máquina (<code>mysqldump</code>, <code>pg_dump</code> ou <code>mongodump</code>). Log: <code>sudo journalctl -u britobackup-agent -f</code>.</li>
         </ul>
         </>        ) : (
         <ul className="list-disc space-y-1 pl-5 text-muted">
           <li>Libere a porta <b>{port}</b> desta máquina no firewall (e no redirecionamento de portas, se houver): é por ela que o Server conecta em <span className="font-mono">{c.address}</span>.</li>
           <li>O agente lê os arquivos em <code>/host</code> (somente leitura). <code>/host-rw</code> só é usado para gravar o backup local na pasta escolhida no job.</li>
-          <li>Os backups locais ficam em <code>/srv/coruja-backups</code> (pode trocar a pasta antes de subir).</li>
+          <li>Os backups locais ficam em <code>/srv/britobackups</code> (pode trocar a pasta antes de subir).</li>
           <li>O acesso ao Docker (<code>/var/run/docker.sock</code>) é <b>obrigatório</b>: sem ele o agente não sobe. Ele permite o dump dentro dos contêineres de banco e o teste de restauração.</li>
         </ul>
         )}

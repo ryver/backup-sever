@@ -260,7 +260,7 @@ var fileNameRE = regexp.MustCompile(`name="?([^"\s]+)"?`)
 func (r *Router) Backup(ctx context.Context, password string, w io.Writer) (int64, error) {
 	b := make([]byte, 6)
 	_, _ = rand.Read(b)
-	name := "coruja-" + hex.EncodeToString(b)
+	name := "britobackup-" + hex.EncodeToString(b)
 	out, err := r.run("/system backup save name=" + name + " password=" + quote(password))
 	if err == nil && strings.Contains(strings.ToLower(out), "failed") {
 		err = fmt.Errorf("%s (o usuário precisa das políticas write, policy, sensitive e test)", strings.TrimSpace(out))

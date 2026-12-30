@@ -1,4 +1,4 @@
--- Coruja Backup · migração 019: login pelo Active Directory.
+-- BritoBackup · migração 019: login pelo Active Directory.
 -- Usuários do AD são criados no primeiro login (source='ad'), presos ao objectGUID (não muda se o usuário trocar de OU
 -- ou de nome); o perfil vem das permissões abaixo, recalculado a cada login. A conexão (com a senha da conta de consulta
 -- cifrada) fica na configuração "ad.config".

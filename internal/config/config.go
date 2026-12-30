@@ -21,40 +21,40 @@ type Config struct {
 	DBUser     string
 	DBPassword string
 	// Agente local (o serviço "agent" do compose do Server): o Server o matricula sozinho. LocalAgent vazio = desligado.
-	LocalAgent          string // host:porta do agente na rede interna, ex.: corujabackup-agent:23847
+	LocalAgent          string // host:porta do agente na rede interna, ex.: britobackup-agent:23847
 	LocalAgentName      string
 	LocalAgentTokenFile string
 }
 
-// Load lê o ambiente. Só CORUJA_DB_PASSWORD é obrigatória.
+// Load lê o ambiente. Só BRITOBACKUP_DB_PASSWORD é obrigatória.
 func Load(getenv func(string) string) (Config, error) {
 	c := Config{
-		Listen:     or(getenv("CORUJA_LISTEN"), ":8080"),
-		DataDir:    or(getenv("CORUJA_DATA_DIR"), "/data"),
-		TrustProxy: strings.EqualFold(getenv("CORUJA_TRUST_PROXY"), "true"),
-		TLSCert:    strings.TrimSpace(getenv("CORUJA_TLS_CERT")),
-		TLSKey:     strings.TrimSpace(getenv("CORUJA_TLS_KEY")),
-		DBTLS:      strings.ToLower(strings.TrimSpace(getenv("CORUJA_DB_TLS"))),
-		DBHost:     or(getenv("CORUJA_DB_HOST"), "db"),
-		DBPort:     or(getenv("CORUJA_DB_PORT"), "3306"),
-		DBName:     or(getenv("CORUJA_DB_NAME"), "corujabackup"),
-		DBUser:     or(getenv("CORUJA_DB_USER"), "corujabackup"),
-		DBPassword: getenv("CORUJA_DB_PASSWORD"),
+		Listen:     or(getenv("BRITOBACKUP_LISTEN"), ":8080"),
+		DataDir:    or(getenv("BRITOBACKUP_DATA_DIR"), "/data"),
+		TrustProxy: strings.EqualFold(getenv("BRITOBACKUP_TRUST_PROXY"), "true"),
+		TLSCert:    strings.TrimSpace(getenv("BRITOBACKUP_TLS_CERT")),
+		TLSKey:     strings.TrimSpace(getenv("BRITOBACKUP_TLS_KEY")),
+		DBTLS:      strings.ToLower(strings.TrimSpace(getenv("BRITOBACKUP_DB_TLS"))),
+		DBHost:     or(getenv("BRITOBACKUP_DB_HOST"), "db"),
+		DBPort:     or(getenv("BRITOBACKUP_DB_PORT"), "3306"),
+		DBName:     or(getenv("BRITOBACKUP_DB_NAME"), "britobackup"),
+		DBUser:     or(getenv("BRITOBACKUP_DB_USER"), "britobackup"),
+		DBPassword: getenv("BRITOBACKUP_DB_PASSWORD"),
 
-		LocalAgent:          strings.TrimSpace(getenv("CORUJA_LOCAL_AGENT")),
-		LocalAgentName:      or(strings.TrimSpace(getenv("CORUJA_LOCAL_AGENT_NAME")), "coruja-server"),
-		LocalAgentTokenFile: or(strings.TrimSpace(getenv("CORUJA_LOCAL_AGENT_TOKEN_FILE")), "/matricula/token"),
+		LocalAgent:          strings.TrimSpace(getenv("BRITOBACKUP_LOCAL_AGENT")),
+		LocalAgentName:      or(strings.TrimSpace(getenv("BRITOBACKUP_LOCAL_AGENT_NAME")), "britobackup-server"),
+		LocalAgentTokenFile: or(strings.TrimSpace(getenv("BRITOBACKUP_LOCAL_AGENT_TOKEN_FILE")), "/matricula/token"),
 	}
 	if strings.TrimSpace(c.DBPassword) == "" {
-		return c, fmt.Errorf("a variável CORUJA_DB_PASSWORD é obrigatória")
+		return c, fmt.Errorf("a variável BRITOBACKUP_DB_PASSWORD é obrigatória")
 	}
 	if (c.TLSCert == "") != (c.TLSKey == "") {
-		return c, fmt.Errorf("para HTTPS informe CORUJA_TLS_CERT e CORUJA_TLS_KEY juntas")
+		return c, fmt.Errorf("para HTTPS informe BRITOBACKUP_TLS_CERT e BRITOBACKUP_TLS_KEY juntas")
 	}
 	switch c.DBTLS {
 	case "", "false", "true", "skip-verify", "preferred":
 	default:
-		return c, fmt.Errorf("CORUJA_DB_TLS inválida: use false, true, skip-verify ou preferred")
+		return c, fmt.Errorf("BRITOBACKUP_DB_TLS inválida: use false, true, skip-verify ou preferred")
 	}
 	return c, nil
 }

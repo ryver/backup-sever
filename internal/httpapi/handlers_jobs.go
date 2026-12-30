@@ -11,16 +11,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentcore"
-	"github.com/AprendendoLinux/corujabackup/internal/agentsrv"
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/dbdump"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
-	"github.com/AprendendoLinux/corujabackup/internal/sched"
-	"github.com/AprendendoLinux/corujabackup/internal/slug"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/agentcore"
+	"github.com/ryver/BritoBackup/internal/agentsrv"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/dbdump"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/sched"
+	"github.com/ryver/BritoBackup/internal/slug"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 var (
@@ -221,9 +221,9 @@ func nonNil(v []string) []string {
 
 func slugify(s string) string { return slug.Of(s) }
 
-// autoCloudFolder é a pasta automática de um job no storage: Coruja Backup/<agente>/<job>.
+// autoCloudFolder é a pasta automática de um job no storage: BritoBackup/<agente>/<job>.
 func autoCloudFolder(agentName, jobName string) string {
-	return "Coruja Backup/" + agentName + "/" + slugify(jobName)
+	return "BritoBackup/" + agentName + "/" + slugify(jobName)
 }
 
 func cleanList(in []string, max, maxLen int, requireAbs bool) ([]string, string) {

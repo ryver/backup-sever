@@ -1,4 +1,4 @@
--- Coruja Backup · migração 027: área de Problemas (0.0.61).
+-- BritoBackup · migração 027: área de Problemas (0.0.61).
 -- Um problema é aberto sozinho quando um job falha, termina com aviso ou perde o horário (um problema aberto por job),
 -- ou quando um agente fica fora do ar; é resolvido sozinho quando o job volta a dar certo ou o agente volta. Guarda o
 -- que mudou no meio do caminho (versão do agente e do Server, job alterado) e uma nota opcional da equipe.

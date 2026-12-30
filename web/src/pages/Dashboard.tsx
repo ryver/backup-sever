@@ -88,7 +88,7 @@ export default function Dashboard({ name, canReport }: { name: string; canReport
   // atalhos são recalculados a cada dia; um período personalizado fica como foi escolhido
   const [period, setPeriod] = useState<Period>(() => {
     try {
-      const p = JSON.parse(localStorage.getItem('coruja.painel.periodo') ?? 'null') as Period | null
+      const p = JSON.parse(localStorage.getItem('britobackup.painel.periodo') ?? 'null') as Period | null
       if (p?.preset === 'custom' && p.from && p.to) return p
       if (p?.preset) return presetPeriod(p.preset)
     } catch { /* sem armazenamento */ }
@@ -121,7 +121,7 @@ export default function Dashboard({ name, canReport }: { name: string; canReport
     const t = setInterval(load, 15000)
     return () => { live = false; clearInterval(t) }
   }, [period])
-  function pick(p: Period | null) { if (!p) return; setPeriod(p); try { localStorage.setItem('coruja.painel.periodo', JSON.stringify(p)) } catch { /* sem armazenamento */ } }
+  function pick(p: Period | null) { if (!p) return; setPeriod(p); try { localStorage.setItem('britobackup.painel.periodo', JSON.stringify(p)) } catch { /* sem armazenamento */ } }
   const label = periodShort(period)
 
   const t = ov?.totals, prev = ov?.previous

@@ -18,7 +18,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // FetchStream abre o fluxo que traz um arquivo de backup da nuvem, via Server (nil = sem conexão).
@@ -104,7 +104,7 @@ func (c *Core) fetchFromCloud(ctx context.Context, jobID, copyID int64, name, ds
 	}
 	defer rc.Close()
 	al.logf("info", "trazendo %s da nuvem pelo Server (%s)", name, HumanBytes(size))
-	tmp := dst + ".coruja-baixando"
+	tmp := dst + ".britobackup-baixando"
 	_ = os.Remove(tmp)
 	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_EXCL, 0o600)
 	if err != nil {

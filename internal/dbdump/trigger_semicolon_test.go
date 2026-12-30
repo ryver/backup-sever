@@ -38,8 +38,8 @@ func TestRenameMySQLDumpPontoEVirgulaNoCorpo(t *testing.T) {
 			t.Errorf("faltou %q em:\n%s", want, got)
 		}
 	}
-	// com um dump de verdade (CORUJA_TEST_TRG_DUMP), grava a saída para restaurar num MySQL de teste
-	if p := os.Getenv("CORUJA_TEST_TRG_DUMP"); p != "" {
+	// com um dump de verdade (BRITOBACKUP_TEST_TRG_DUMP), grava a saída para restaurar num MySQL de teste
+	if p := os.Getenv("BRITOBACKUP_TEST_TRG_DUMP"); p != "" {
 		f, err := os.Open(p)
 		if err != nil {
 			t.Fatal(err)

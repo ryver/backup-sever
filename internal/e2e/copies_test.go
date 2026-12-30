@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud/cloudtest"
-	"github.com/AprendendoLinux/corujabackup/internal/cloudmgr"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud/cloudtest"
+	"github.com/ryver/BritoBackup/internal/cloudmgr"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Vários storages por job, de ponta a ponta: o backup vai ao OneDrive (principal) e ao Google Drive (cópia), cada um
@@ -51,7 +51,7 @@ func TestCopiaEmOutraNuvemDePontaAPonta(t *testing.T) {
 		t.Fatalf("resultado da cópia: %+v\n%s", rc, r.logs(run))
 	}
 	names := gd.Names(copyFolder)
-	if len(names) != 2 || !bytes.Equal(gd.Content(copyFolder, run.OutputName), od.Content("Coruja Backup/srv-e2e/duplo", run.OutputName)) {
+	if len(names) != 2 || !bytes.Equal(gd.Content(copyFolder, run.OutputName), od.Content("BritoBackup/srv-e2e/duplo", run.OutputName)) {
 		t.Fatalf("a cópia deveria ter o arquivo novo, igual ao principal, e a retenção dela (2): %v", names)
 	}
 	if lf := localFiles(t, r.bkDir); len(lf) != 0 {
@@ -62,7 +62,7 @@ func TestCopiaEmOutraNuvemDePontaAPonta(t *testing.T) {
 	}
 
 	// some do principal: a extração busca na cópia (o Server lê do Google Drive pelo copy_id)
-	od.Remove("Coruja Backup/srv-e2e/duplo", run.OutputName)
+	od.Remove("BritoBackup/srv-e2e/duplo", run.OutputName)
 	if err := r.srv.Action(r.agent.ID, &pb.AgentAction{Kind: "extract", RunUid: run.UID, JobId: jid, FileName: run.OutputName, Subdir: "e2e", Target: "da-copia", Sha256: run.SHA256}); err != nil {
 		t.Fatal(err)
 	}

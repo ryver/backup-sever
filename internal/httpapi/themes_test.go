@@ -12,8 +12,8 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/notify"
-	"github.com/AprendendoLinux/corujabackup/internal/report"
+	"github.com/ryver/BritoBackup/internal/notify"
+	"github.com/ryver/BritoBackup/internal/report"
 )
 
 var tinyPNG, _ = base64.StdEncoding.DecodeString("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
@@ -80,7 +80,7 @@ func TestPacoteDeTemaImportaAplicaEPreserva(t *testing.T) {
 	}
 	// Temas só entram por pacote: o cliente não cria tema nem altera cores, nome ou metadados de um instalado.
 	forjado := []map[string]any{{"id": "meu", "label": "Meu", "vars": ths[0].(map[string]any)["vars"]}}
-	if code, _ := adm.do("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "coruja", "themes": forjado}); code != 400 {
+	if code, _ := adm.do("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "britobackup", "themes": forjado}); code != 400 {
 		t.Fatalf("tema criado pelo cliente deveria ser recusado: %d", code)
 	}
 	alterado := []map[string]any{{"id": "acme", "label": "Outro nome", "vars": map[string]string{"primary": "#ff0000"}, "pkg": map[string]any{"doc": map[string]string{"primary": "#ff0000"}}}}
@@ -97,31 +97,31 @@ func TestPacoteDeTemaImportaAplicaEPreserva(t *testing.T) {
 		t.Fatal("modo inválido deveria ser recusado")
 	}
 	// excluir o tema apaga o logo do pacote
-	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "coruja", "themes": []any{}})
+	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "britobackup", "themes": []any{}})
 	if c, _, _ := pub.raw("GET", "/api/branding/themes/acme/logo", nil, ""); c != 404 {
 		t.Fatalf("logo do tema removido deveria sumir: %d", c)
 	}
-	// nomes antigos: "noturno" (o escuro da Coruja roxa) vira Ametista no modo escuro; "onix" (o preto) é a Coruja
+	// nomes antigos: "noturno" (o escuro da BritoBackup roxa) vira Ametista no modo escuro; "onix" (o preto) é a BritoBackup
 	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "noturno", "themes": []any{}, "mode": "light"})
 	if _, m2 = pub.do("GET", "/api/branding", nil); m2["theme"] != "ametista" || m2["mode"] != "dark" {
 		t.Fatalf("noturno: %v %v", m2["theme"], m2["mode"])
 	}
 	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "onix", "themes": []any{}, "mode": "dark"})
-	if _, m2 = pub.do("GET", "/api/branding", nil); m2["theme"] != "coruja" {
+	if _, m2 = pub.do("GET", "/api/branding", nil); m2["theme"] != "britobackup" {
 		t.Fatalf("onix: %v", m2["theme"])
 	}
 	for _, t2 := range []string{"preto-verde", "ametista", "terracota"} {
 		adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": t2, "themes": []any{}, "mode": "auto"})
 	}
 
-	// E-mail/PDF: a coruja só no tema Coruja; nos outros temas embutidos, sem logo (o nome do sistema)
+	// E-mail/PDF: o logo padrão só no tema BritoBackup; nos outros temas embutidos, sem logo (o nome do sistema)
 	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "terracota", "themes": []any{}})
 	if b := notify.LoadBrand(context.Background(), e.api.Store); len(b.LogoPNG) != 0 {
-		t.Fatal("terracota não usa a coruja como logo nos documentos")
+		t.Fatal("terracota não usa o logo padrão como logo nos documentos")
 	}
-	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "coruja", "themes": []any{}})
+	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "britobackup", "themes": []any{}})
 	if b := notify.LoadBrand(context.Background(), e.api.Store); !bytes.Equal(b.LogoPNG, report.DefaultLogo) {
-		t.Fatal("o tema Coruja usa a coruja como logo nos documentos")
+		t.Fatal("o tema BritoBackup usa o logo padrão como logo nos documentos")
 	}
 	// E-mail/PDF: cores do documento e logo do pacote.
 	if c, _, _ := adm.raw("POST", "/api/branding/themes/import", pkg, "application/zip"); c != 200 {
@@ -152,24 +152,24 @@ func TestCreditosDoRodapeConfiguraveis(t *testing.T) {
 	if c["label"] != "Desenvolvido por" || c["name"] != "Henrique Fagundes" || c["url"] != "https://henrique.tec.br" {
 		t.Fatalf("padrão: %v", c)
 	}
-	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "coruja", "themes": []any{},
+	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "britobackup", "themes": []any{},
 		"credit": map[string]string{"label": " Feito por ", "name": "TI da Acme", "url": "https://acme.example/ti"}})
 	_, m = pub.do("GET", "/api/branding", nil)
 	if c = m["credit"].(map[string]any); c["label"] != "Feito por" || c["name"] != "TI da Acme" || c["url"] != "https://acme.example/ti" {
 		t.Fatalf("salvo: %v", c)
 	}
 	// sem o campo, os créditos são mantidos
-	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme 2", "theme": "coruja", "themes": []any{}})
+	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme 2", "theme": "britobackup", "themes": []any{}})
 	if _, m = pub.do("GET", "/api/branding", nil); m["credit"].(map[string]any)["name"] != "TI da Acme" {
 		t.Fatalf("perdeu os créditos: %v", m["credit"])
 	}
 	for _, bad := range []map[string]string{{"name": "x", "url": "javascript:alert(1)"}, {"name": "<b>x</b>"}, {"name": "x", "url": "https://a.b/\"onmouseover"}, {"name": "x", "url": "ftp://a.b"}} {
-		if code, _ := adm.do("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "coruja", "themes": []any{}, "credit": bad}); code != 400 {
+		if code, _ := adm.do("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "britobackup", "themes": []any{}, "credit": bad}); code != 400 {
 			t.Errorf("%v deveria ser recusado: %d", bad, code)
 		}
 	}
 	// nome vazio desliga os créditos (e o link)
-	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "coruja", "themes": []any{}, "credit": map[string]string{"label": "x", "name": "", "url": "https://a.b"}})
+	adm.mustOK("PUT", "/api/branding", map[string]any{"name": "Acme", "theme": "britobackup", "themes": []any{}, "credit": map[string]string{"label": "x", "name": "", "url": "https://a.b"}})
 	if _, m = pub.do("GET", "/api/branding", nil); m["credit"].(map[string]any)["url"] != "" {
 		t.Fatalf("%v", m["credit"])
 	}

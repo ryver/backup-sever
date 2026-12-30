@@ -1,4 +1,4 @@
--- Coruja Backup · migração 034: responsáveis e avisos por job (0.0.85).
+-- BritoBackup · migração 034: responsáveis e avisos por job (0.0.85).
 -- job_recipients: quem recebe o aviso de cada execução de um job e em quais eventos (failed, warning, ok).
 -- router_notify: os responsáveis por um roteador MikroTik com backup individual (job MikroTik sem job principal).
 -- agent_notify passa a ser a lista de responsáveis por um agente (offline, "voltou" e o agente nos resumos); a coluna

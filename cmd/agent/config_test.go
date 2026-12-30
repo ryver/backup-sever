@@ -10,13 +10,13 @@ import (
 )
 
 func TestArquivoDeConfiguracao(t *testing.T) {
-	p := filepath.Join(t.TempDir(), "coruja-agent.conf")
-	os.WriteFile(p, []byte("# comentário\n\nTOKEN=\"cb1.abc\"\nPORTA = 24000\nCORUJA_BACKUP_DIR='/srv/bk'\nCORUJA_ALLOWED_PATHS=/etc,/srv\nCHAVE_ESTRANHA=1\n"), 0o600)
-	t.Setenv("CORUJA_LISTEN", "")
-	os.Unsetenv("CORUJA_LISTEN")
-	t.Setenv("CORUJA_BACKUP_DIR", "")
-	os.Unsetenv("CORUJA_BACKUP_DIR")
-	t.Setenv("CORUJA_ALLOWED_PATHS", "/ja/definido") // o ambiente vale mais que o arquivo
+	p := filepath.Join(t.TempDir(), "britobackup-agent.conf")
+	os.WriteFile(p, []byte("# comentário\n\nTOKEN=\"cb1.abc\"\nPORTA = 24000\nBRITOBACKUP_BACKUP_DIR='/srv/bk'\nBRITOBACKUP_ALLOWED_PATHS=/etc,/srv\nCHAVE_ESTRANHA=1\n"), 0o600)
+	t.Setenv("BRITOBACKUP_LISTEN", "")
+	os.Unsetenv("BRITOBACKUP_LISTEN")
+	t.Setenv("BRITOBACKUP_BACKUP_DIR", "")
+	os.Unsetenv("BRITOBACKUP_BACKUP_DIR")
+	t.Setenv("BRITOBACKUP_ALLOWED_PATHS", "/ja/definido") // o ambiente vale mais que o arquivo
 	vals, err := readConfig(p)
 	if err != nil {
 		t.Fatal(err)
@@ -24,8 +24,8 @@ func TestArquivoDeConfiguracao(t *testing.T) {
 	if err := applyConfig(p, vals, slog.New(slog.NewTextHandler(io.Discard, nil))); err != nil {
 		t.Fatal(err)
 	}
-	if os.Getenv("CORUJA_LISTEN") != ":24000" || os.Getenv("CORUJA_BACKUP_DIR") != "/srv/bk" || os.Getenv("CORUJA_ALLOWED_PATHS") != "/ja/definido" {
-		t.Fatalf("ambiente: %q %q %q", os.Getenv("CORUJA_LISTEN"), os.Getenv("CORUJA_BACKUP_DIR"), os.Getenv("CORUJA_ALLOWED_PATHS"))
+	if os.Getenv("BRITOBACKUP_LISTEN") != ":24000" || os.Getenv("BRITOBACKUP_BACKUP_DIR") != "/srv/bk" || os.Getenv("BRITOBACKUP_ALLOWED_PATHS") != "/ja/definido" {
+		t.Fatalf("ambiente: %q %q %q", os.Getenv("BRITOBACKUP_LISTEN"), os.Getenv("BRITOBACKUP_BACKUP_DIR"), os.Getenv("BRITOBACKUP_ALLOWED_PATHS"))
 	}
 	if os.Getenv("TOKEN") != "" || configToken(p) != "cb1.abc" {
 		t.Fatal("o token é lido do arquivo, sem ir para o ambiente")

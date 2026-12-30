@@ -18,10 +18,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Endpoints permite apontar os provedores para servidores falsos nos testes. Vazio = endereços reais.
@@ -540,7 +540,7 @@ var originRE = regexp.MustCompile(`^https?://[A-Za-z0-9.\-]+(:[0-9]{1,5})?$|^htt
 func b64(b []byte) string { return base64.RawURLEncoding.EncodeToString(b) }
 
 // BeginWeb prepara o login por popup: devolve o endereço do provedor (que o navegador abre) e o "state" a conferir na volta.
-// origin é a origem da interface do Coruja (a janela que abriu o popup): só ela recebe o código.
+// origin é a origem da interface do BritoBackup (a janela que abriu o popup): só ela recebe o código.
 func (m *Manager) BeginWeb(ctx context.Context, name, typ, origin string) (loginURL, state string, err error) {
 	return m.beginWeb(ctx, name, typ, origin, 0)
 }

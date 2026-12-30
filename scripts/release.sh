@@ -12,5 +12,5 @@ if [ -n "${GOOGLE_WEB_CLIENT_SECRET_FILE:-}" ]; then SEC+=(--secret "id=google_w
 for t in server agent; do
   docker buildx build "${SEC[@]}" --platform linux/amd64,linux/arm64 --target "$t" --build-arg "VERSION=$V" \
     --provenance=mode=max --sbom=true \
-    -t "ghcr.io/$OWNER/corujabackup-$t:$V" -t "ghcr.io/$OWNER/corujabackup-$t:latest" --push .
+    -t "ghcr.io/$OWNER/britobackup-$t:$V" -t "ghcr.io/$OWNER/britobackup-$t:latest" --push .
 done

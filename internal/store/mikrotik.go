@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/AprendendoLinux/corujabackup/internal/mikrotik"
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/mikrotik"
+	"github.com/ryver/BritoBackup/internal/secrets"
 )
 
 // Num job de MikroTik, a configuração do roteador (com a senha de acesso e a do .backup) fica cifrada na mesma coluna

@@ -4,8 +4,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // IndexState é o andamento da montagem da lista de arquivos de um backup num agente (0.0.69): o agente já mede a

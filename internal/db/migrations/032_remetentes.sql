@@ -1,4 +1,4 @@
--- Coruja Backup · migração 032: vários remetentes (0.0.83).
+-- BritoBackup · migração 032: vários remetentes (0.0.83).
 -- Cada servidor SMTP (kind 'mail') e cada bot do Telegram (kind 'telegram') é um remetente, com a configuração cifrada
 -- (config). Um de cada tipo é o padrão (is_default): é o usado pelos destinatários sem remetente escolhido e pelas
 -- mensagens do sistema (códigos do 2FA por e-mail). O SMTP e o bot de antes (em settings) são copiados para cá na

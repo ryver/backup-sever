@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
 )
 
 const (
@@ -416,7 +416,7 @@ func Run(ctx context.Context, cfg Config, r Runner, dk *dockerapi.Client, workdi
 			h.log("info", "papéis e permissões globais salvos (%s)", humanBytes(df.Bytes))
 		}
 	}
-	m := Manifest{Tool: "Coruja Backup", CreatedAt: time.Now().UTC(), Engine: cfg.Engine, Version: out.Version, Source: r.Where(), Databases: out.Files}
+	m := Manifest{Tool: "BritoBackup", CreatedAt: time.Now().UTC(), Engine: cfg.Engine, Version: out.Version, Source: r.Where(), Databases: out.Files}
 	mb, _ := json.MarshalIndent(m, "", "  ")
 	if err := os.WriteFile(filepath.Join(workdir, "manifest.json"), mb, 0o640); err != nil {
 		return nil, err

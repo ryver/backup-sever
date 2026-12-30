@@ -1,48 +1,51 @@
-﻿; Instalador do agente do Coruja Backup para Windows (0.0.91), feito com o Inno Setup 6.
+﻿; Instalador do agente do BritoBackup para Windows (0.0.91), feito com o Inno Setup 6.
 ;
 ; Compilar (o workflow de release faz isso no windows-latest):
-;   iscc /DAppVersion=0.0.99 /DAgentExe=..\..\dist\windows\coruja-agent.exe packaging\windows\coruja-agent.iss
+;   iscc /DAppVersion=0.0.99 /DAgentExe=..\..\dist\windows\britobackup-agent.exe packaging\windows\britobackup-agent.iss
 ;
 ; Instalação sem perguntas (para instalar em várias máquinas):
-;   coruja-agent-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /TOKEN=cb1.... /PORTA=23847
+;   britobackup-agent-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /TOKEN=cb1.... /PORTA=23847
 ;   /SEMFIREWALL não cria a regra do Firewall do Windows. Numa atualização, basta /VERYSILENT (token e porta ficam).
 ;
-; O agente fica em "C:\Program Files\Coruja Backup\Agente" e roda como o serviço "Coruja Backup - Agente"
-; (CorujaBackupAgente, Sistema Local, início automático, reinício se cair). Configuração, dados, backups locais e log
-; ficam em "C:\ProgramData\Coruja Backup\Agente", só para o Sistema e os Administradores.
+; O agente fica em "C:\Program Files\BritoBackup\Agente" e roda como o serviço "BritoBackup - Agente"
+; (BritoBackupAgente, Sistema Local, início automático, reinício se cair). Configuração, dados, backups locais e log
+; ficam em "C:\ProgramData\BritoBackup\Agente", só para o Sistema e os Administradores.
 
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
 #ifndef AgentExe
-  #define AgentExe "..\..\dist\windows\coruja-agent.exe"
+  #define AgentExe "..\..\dist\windows\britobackup-agent.exe"
 #endif
 #ifndef TrayExe
-  #define TrayExe "..\..\dist\windows\coruja-bandeja.exe"
+  #define TrayExe "..\..\dist\windows\britobackup-bandeja.exe"
+#endif
+#ifndef IdentityExe
+  #define IdentityExe "..\..\dist\windows\britobackup-identidade.exe"
 #endif
 
 [Setup]
 AppId={{6B0C3E52-4C1F-4E8B-9C0D-C0A0B0C0FFEE}
-AppName=Coruja Backup - Agente
+AppName=BritoBackup - Agente
 AppVersion={#AppVersion}
-AppVerName=Coruja Backup - Agente {#AppVersion}
+AppVerName=BritoBackup - Agente {#AppVersion}
 AppPublisher=Henrique Fagundes
-AppPublisherURL=https://corujabackup.com.br
-AppSupportURL=https://corujabackup.com.br/guia
-AppUpdatesURL=https://github.com/AprendendoLinux/corujabackup/releases
+AppPublisherURL=https://britobackup.com.br
+AppSupportURL=https://britobackup.com.br/guia
+AppUpdatesURL=https://github.com/ryver/BritoBackup/releases
 VersionInfoVersion={#AppVersion}.0
-VersionInfoDescription=Instalador do agente do Coruja Backup
-VersionInfoProductName=Coruja Backup
-DefaultDirName={autopf}\Coruja Backup\Agente
+VersionInfoDescription=Instalador do agente do BritoBackup
+VersionInfoProductName=BritoBackup
+DefaultDirName={autopf}\BritoBackup\Agente
 DisableProgramGroupPage=yes
 UsePreviousAppDir=yes
 LicenseFile=licenca.txt
 DisableWelcomePage=no
 OutputDir=..\..\dist
-OutputBaseFilename=coruja-agent-setup
-SetupIconFile=coruja.ico
-UninstallDisplayIcon={app}\coruja-agent.exe
-UninstallDisplayName=Coruja Backup - Agente
+OutputBaseFilename=britobackup-agent-setup
+SetupIconFile=britobackup.ico
+UninstallDisplayIcon={app}\britobackup-agent.exe
+UninstallDisplayName=BritoBackup - Agente
 WizardStyle=modern
 WizardSizePercent=110
 WizardImageFile=wizard-164.bmp,wizard-328.bmp
@@ -61,36 +64,41 @@ SetupLogging=yes
 Name: "ptbr"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 
 [Messages]
-ptbr.WelcomeLabel1=Bem-vindo ao instalador do agente do Coruja Backup
-ptbr.WelcomeLabel2=O agente faz os backups desta máquina para o Coruja Backup: pastas e arquivos (inclusive os que estiverem abertos, pela cópia de sombra do Windows) e roteadores MikroTik da rede.%n%nTenha à mão o token gerado no painel, em Agentes › Novo agente › Windows.%n%nVersão {#AppVersion}.
+ptbr.WelcomeLabel1=Bem-vindo ao instalador do agente do BritoBackup
+ptbr.WelcomeLabel2=O agente faz os backups desta máquina para o BritoBackup: pastas e arquivos (inclusive os que estiverem abertos, pela cópia de sombra do Windows) e roteadores MikroTik da rede.%n%nTenha à mão o token gerado no painel, em Agentes › Novo agente › Windows.%n%nVersão {#AppVersion}.
 ptbr.FinishedHeadingLabel=Agente instalado
-ptbr.FinishedLabelNoIcons=O agente já está rodando como o serviço "Coruja Backup - Agente".%n%nVolte ao painel: ele conecta neste agente sozinho, pela porta informada.
-ptbr.FinishedLabel=O agente já está rodando como o serviço "Coruja Backup - Agente".%n%nVolte ao painel: ele conecta neste agente sozinho, pela porta informada.
+ptbr.FinishedLabelNoIcons=O agente já está rodando como o serviço "BritoBackup - Agente".%n%nVolte ao painel: ele conecta neste agente sozinho, pela porta informada.
+ptbr.FinishedLabel=O agente já está rodando como o serviço "BritoBackup - Agente".%n%nVolte ao painel: ele conecta neste agente sozinho, pela porta informada.
 
 [Files]
-Source: "{#AgentExe}"; DestDir: "{app}"; DestName: "coruja-agent.exe"; Flags: ignoreversion
-Source: "{#TrayExe}"; DestDir: "{app}"; DestName: "coruja-bandeja.exe"; Flags: ignoreversion
+Source: "{#AgentExe}"; DestDir: "{app}"; DestName: "britobackup-agent.exe"; Flags: ignoreversion
+Source: "{#TrayExe}"; DestDir: "{app}"; DestName: "britobackup-bandeja.exe"; Flags: ignoreversion
+Source: "{#IdentityExe}"; DestDir: "{app}"; DestName: "britobackup-identidade.exe"; Flags: ignoreversion
 Source: "licenca.txt"; DestDir: "{app}"; DestName: "LICENCA.txt"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Coruja Backup\Pasta do agente (configuração e log)"; Filename: "{commonappdata}\Coruja Backup\Agente"
+; atalho com o hostname real da máquina (constante {computername}, igual ao retorno de GetComputerName)
+Name: "{commondesktop}\{computername}"; Filename: "{app}\britobackup-identidade.exe"; Comment: "BritoBackup - identificação desta máquina"
+Name: "{commonprograms}\BritoBackup\{computername}"; Filename: "{app}\britobackup-identidade.exe"; Comment: "BritoBackup - identificação desta máquina"
+Name: "{autoprograms}\BritoBackup\Pasta do agente (configuração e log)"; Filename: "{commonappdata}\BritoBackup\Agente"
 
 [Registry]
 ; o ícone da bandeja (perto do relógio) abre no login de todos os usuários
-Root: HKLM; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "CorujaBackupBandeja"; ValueData: """{app}\coruja-bandeja.exe"""; Flags: uninsdeletevalue
+Root: HKLM; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "BritoBackupBandeja"; ValueData: """{app}\britobackup-bandeja.exe"""; Flags: uninsdeletevalue
 
 [Run]
-Filename: "{app}\coruja-agent.exe"; Parameters: "configurar ""{code:TokenValue}"" ""{code:PortValue}"""; StatusMsg: "Gravando a configuração..."; Flags: runhidden waituntilterminated
-Filename: "{app}\coruja-agent.exe"; Parameters: "servico instalar"; StatusMsg: "Registrando o serviço do agente..."; Flags: runhidden waituntilterminated
-Filename: "{app}\coruja-agent.exe"; Parameters: "firewall liberar {code:PortValue}"; StatusMsg: "Liberando a porta no Firewall do Windows..."; Flags: runhidden waituntilterminated; Check: WantFirewall
-Filename: "{app}\coruja-agent.exe"; Parameters: "servico iniciar"; StatusMsg: "Iniciando o agente..."; Flags: runhidden waituntilterminated
-Filename: "{app}\coruja-bandeja.exe"; Flags: nowait runasoriginaluser skipifsilent
-Filename: "https://corujabackup.com.br/guia#agentes"; Description: "Abrir o guia de uso"; Flags: postinstall shellexec skipifsilent unchecked nowait
+Filename: "{app}\britobackup-agent.exe"; Parameters: "configurar ""{code:TokenValue}"" ""{code:PortValue}"""; StatusMsg: "Gravando a configuração..."; Flags: runhidden waituntilterminated
+Filename: "{app}\britobackup-agent.exe"; Parameters: "servico instalar"; StatusMsg: "Registrando o serviço do agente..."; Flags: runhidden waituntilterminated
+Filename: "{app}\britobackup-agent.exe"; Parameters: "firewall liberar {code:PortValue}"; StatusMsg: "Liberando a porta no Firewall do Windows..."; Flags: runhidden waituntilterminated; Check: WantFirewall
+Filename: "{app}\britobackup-agent.exe"; Parameters: "servico iniciar"; StatusMsg: "Iniciando o agente..."; Flags: runhidden waituntilterminated
+Filename: "{app}\britobackup-bandeja.exe"; Flags: nowait runasoriginaluser skipifsilent
+Filename: "https://britobackup.com.br/guia#agentes"; Description: "Abrir o guia de uso"; Flags: postinstall shellexec skipifsilent unchecked nowait
 
 [UninstallRun]
-Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM coruja-bandeja.exe"; Flags: runhidden waituntilterminated; RunOnceId: "FecharBandeja"
-Filename: "{app}\coruja-agent.exe"; Parameters: "servico remover"; Flags: runhidden waituntilterminated; RunOnceId: "RemoverServico"
-Filename: "{app}\coruja-agent.exe"; Parameters: "firewall remover"; Flags: runhidden waituntilterminated; RunOnceId: "RemoverFirewall"
+Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM britobackup-bandeja.exe"; Flags: runhidden waituntilterminated; RunOnceId: "FecharBandeja"
+Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM britobackup-identidade.exe"; Flags: runhidden waituntilterminated; RunOnceId: "FecharIdentidade"
+Filename: "{app}\britobackup-agent.exe"; Parameters: "servico remover"; Flags: runhidden waituntilterminated; RunOnceId: "RemoverServico"
+Filename: "{app}\britobackup-agent.exe"; Parameters: "firewall remover"; Flags: runhidden waituntilterminated; RunOnceId: "RemoverFirewall"
 
 [Code]
 var
@@ -100,7 +108,7 @@ var
 
 function ConfigFile(): String;
 begin
-  Result := ExpandConstant('{commonappdata}\Coruja Backup\Agente\coruja-agent.conf');
+  Result := ExpandConstant('{commonappdata}\BritoBackup\Agente\britobackup-agent.conf');
 end;
 
 function ConfigValue(Key: String): String;
@@ -153,7 +161,7 @@ begin
 
   TokenPage := CreateInputQueryPage(wpLicense, 'Conexão com o painel',
     'Cole o token e confira a porta do agente.',
-    'No painel do Coruja Backup, em Agentes › Novo agente › Windows, copie o token de matrícula (uso único) e cole abaixo. ' +
+    'No painel do BritoBackup, em Agentes › Novo agente › Windows, copie o token de matrícula (uso único) e cole abaixo. ' +
     'A porta é a mesma que você cadastrou lá: é por ela que o Server conecta neste agente.');
   TokenPage.Add('Token de matrícula:', False);
   TokenPage.Add('Porta do agente:', False);
@@ -168,10 +176,10 @@ begin
 
   FirewallPage := CreateInputOptionPage(TokenPage.ID, 'Firewall do Windows',
     'Libere a porta do agente para o Server.',
-    'O Server do Coruja Backup precisa conectar nesta máquina pela porta do agente. A regra libera a porta para ' +
+    'O Server do BritoBackup precisa conectar nesta máquina pela porta do agente. A regra libera a porta para ' +
     'qualquer origem (a conexão é protegida pela matrícula e pela criptografia). Se você usa outro firewall, ' +
     'libere a porta nele também.', False, False);
-  FirewallPage.Add('Criar a regra "Coruja Backup - Agente" no Firewall do Windows');
+  FirewallPage.Add('Criar a regra "BritoBackup - Agente" no Firewall do Windows');
   FirewallPage.Values[0] := not HasSwitch('/SEMFIREWALL');
 end;
 
@@ -221,7 +229,7 @@ begin
   if WizardSilent() and (ExpandConstant('{param:TOKEN|}') = '') and not FileExists(ConfigFile()) then
   begin
     Log('Instalação silenciosa sem /TOKEN= numa máquina sem agente.');
-    SuppressibleMsgBox('Informe o token: coruja-agent-setup.exe /VERYSILENT /TOKEN=cb1....', mbError, MB_OK, IDOK);
+    SuppressibleMsgBox('Informe o token: britobackup-agent-setup.exe /VERYSILENT /TOKEN=cb1....', mbError, MB_OK, IDOK);
     Result := False;
   end;
 end;
@@ -234,8 +242,9 @@ var
 begin
   Result := '';
   // o ícone da bandeja, aberto na sessão de cada usuário, trava o executável dele
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM coruja-bandeja.exe', '', SW_HIDE, ewWaitUntilTerminated, Code);
-  Exe := ExpandConstant('{app}\coruja-agent.exe');
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM britobackup-bandeja.exe', '', SW_HIDE, ewWaitUntilTerminated, Code);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM britobackup-identidade.exe', '', SW_HIDE, ewWaitUntilTerminated, Code);
+  Exe := ExpandConstant('{app}\britobackup-agent.exe');
   if not FileExists(Exe) then exit;
   Waited := 0;
   while Exec(Exe, 'ocupado', '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 75) and (Waited < 7200) do
@@ -260,8 +269,8 @@ begin
     Result := Result + 'sem regra (libere a porta no seu firewall)'
   else
     Result := Result + 'porta ' + PortValue('') + ' liberada para qualquer origem';
-  Result := Result + NewLine + NewLine + 'Serviço:' + NewLine + Space + 'Coruja Backup - Agente (início automático)' + NewLine + NewLine +
-    'Configuração, backups locais e log:' + NewLine + Space + ExpandConstant('{commonappdata}\Coruja Backup\Agente');
+  Result := Result + NewLine + NewLine + 'Serviço:' + NewLine + Space + 'BritoBackup - Agente (início automático)' + NewLine + NewLine +
+    'Configuração, backups locais e log:' + NewLine + Space + ExpandConstant('{commonappdata}\BritoBackup\Agente');
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
@@ -270,7 +279,7 @@ var
 begin
   if CurUninstallStep = usPostUninstall then
   begin
-    Dir := ExpandConstant('{commonappdata}\Coruja Backup\Agente');
+    Dir := ExpandConstant('{commonappdata}\BritoBackup\Agente');
     if DirExists(Dir) and not UninstallSilent() then
       if MsgBox('Apagar também a configuração, a matrícula, o log e os backups locais deste agente?' + #13#10#13#10 +
                 Dir + #13#10#13#10 +

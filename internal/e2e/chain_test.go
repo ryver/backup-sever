@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud/cloudtest"
-	"github.com/AprendendoLinux/corujabackup/internal/cloudmgr"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud/cloudtest"
+	"github.com/ryver/BritoBackup/internal/cloudmgr"
 )
 
 // Job incremental que só guarda na nuvem: o full da cadeia é apagado na nuvem. O Server responde "não está mais na
@@ -40,7 +40,7 @@ func TestFullApagadoDaNuvemViraFull(t *testing.T) {
 		t.Fatalf("segundo deveria ser incremental: %+v\n%s", inc, r.logs(inc))
 	}
 
-	delete(fake.Files, "Coruja Backup/srv-e2e/cadeia/"+full.OutputName) // alguém apagou o full na nuvem
+	delete(fake.Files, "BritoBackup/srv-e2e/cadeia/"+full.OutputName) // alguém apagou o full na nuvem
 	novo := r.runNow(jid)
 	l := r.logs(novo)
 	if novo.Status != "warning" || novo.BackupKind != "full" || !strings.Contains(l, full.OutputName+" da cadeia não foi encontrado em nuvem") {

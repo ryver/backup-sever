@@ -1,9 +1,9 @@
 //go:build windows
 
-// Command coruja-bandeja é o ícone do agente do Coruja Backup na bandeja do Windows, perto do relógio (0.0.91).
+// Command britobackup-bandeja é o ícone do agente do BritoBackup na bandeja do Windows, perto do relógio (0.0.91).
 //
 // Roda na sessão de cada usuário (o instalador o põe para abrir no login) e mostra o estado do serviço do agente, que
-// grava o retrato dele em %ProgramData%\Coruja Backup\Estado\agente.json a cada 3 segundos:
+// grava o retrato dele em %ProgramData%\BritoBackup\Estado\agente.json a cada 3 segundos:
 //
 //	verde     conectado ao Server, sem nada rodando
 //	azul      backup ou restauração em andamento
@@ -41,8 +41,8 @@ var (
 )
 
 const (
-	serviceName = "CorujaBackupAgente"
-	guide       = "https://corujabackup.com.br/guia#agentes"
+	serviceName = "BritoBackupAgente"
+	guide       = "https://britobackup.com.br/guia#agentes"
 )
 
 func programData() string {
@@ -53,8 +53,8 @@ func programData() string {
 }
 
 var (
-	agentHome  = filepath.Join(programData(), "Coruja Backup", "Agente")
-	statusFile = filepath.Join(programData(), "Coruja Backup", "Estado", "agente.json")
+	agentHome  = filepath.Join(programData(), "BritoBackup", "Agente")
+	statusFile = filepath.Join(programData(), "BritoBackup", "Estado", "agente.json")
 )
 
 type status struct {
@@ -121,13 +121,13 @@ func look() (icon []byte, tip, line1, line2 string, running bool) {
 	st, ok := readStatus()
 	switch {
 	case !installed:
-		return iconRed, "Coruja Backup: agente não instalado", "Agente não instalado", "Reinstale o agente do Coruja Backup", false
+		return iconRed, "BritoBackup: agente não instalado", "Agente não instalado", "Reinstale o agente do BritoBackup", false
 	case state == svc.StartPending:
-		return iconYellow, "Coruja Backup: agente iniciando…", "Agente iniciando…", "", false
+		return iconYellow, "BritoBackup: agente iniciando…", "Agente iniciando…", "", false
 	case state != svc.Running:
-		return iconRed, "Coruja Backup: agente parado", "● Agente parado", "Os backups desta máquina não rodam", false
+		return iconRed, "BritoBackup: agente parado", "● Agente parado", "Os backups desta máquina não rodam", false
 	case !ok || time.Since(st.Updated) > 20*time.Second:
-		return iconYellow, "Coruja Backup: agente sem dar sinal", "● Agente rodando, sem dar sinal", "Veja o log do agente", true
+		return iconYellow, "BritoBackup: agente sem dar sinal", "● Agente rodando, sem dar sinal", "Veja o log do agente", true
 	}
 	ver := ""
 	if st.Version != "" {
@@ -146,7 +146,7 @@ func look() (icon []byte, tip, line1, line2 string, running bool) {
 		if len(st.Backups) > 0 && st.Actions > 0 {
 			what += " (e uma restauração)"
 		}
-		tip := "Coruja Backup: " + what
+		tip := "BritoBackup: " + what
 		if len(tip) > 120 {
 			tip = tip[:117] + "…"
 		}
@@ -157,9 +157,9 @@ func look() (icon []byte, tip, line1, line2 string, running bool) {
 		return iconBlue, tip, "● " + what, conn + ver, true
 	}
 	if st.Connected {
-		return iconGreen, "Coruja Backup: agente conectado ao Server", "● Conectado ao Server " + since(st.Since), "Nenhum backup rodando agora" + ver, true
+		return iconGreen, "BritoBackup: agente conectado ao Server", "● Conectado ao Server " + since(st.Since), "Nenhum backup rodando agora" + ver, true
 	}
-	return iconYellow, "Coruja Backup: aguardando o Server", "● Aguardando o Server conectar", "Porta " + st.Port + ver, true
+	return iconYellow, "BritoBackup: aguardando o Server", "● Aguardando o Server conectar", "Porta " + st.Port + ver, true
 }
 
 // elevated roda o próprio agente como administrador (o Windows pede a confirmação).
@@ -186,10 +186,10 @@ func openAsAdmin(app, target string) {
 
 func onReady() {
 	exe, _ := os.Executable()
-	agent := filepath.Join(filepath.Dir(exe), "coruja-agent.exe")
+	agent := filepath.Join(filepath.Dir(exe), "britobackup-agent.exe")
 
-	systray.SetTitle("Coruja Backup")
-	title := systray.AddMenuItem("Coruja Backup · Agente", "")
+	systray.SetTitle("BritoBackup")
+	title := systray.AddMenuItem("BritoBackup · Agente", "")
 	title.Disable()
 	l1 := systray.AddMenuItem("…", "")
 	l1.Disable()
@@ -236,7 +236,7 @@ func onReady() {
 			case <-t.C:
 				refresh()
 			case <-mLog.ClickedCh:
-				openAsAdmin("notepad.exe", filepath.Join(agentHome, "logs", "coruja-agent.log"))
+				openAsAdmin("notepad.exe", filepath.Join(agentHome, "logs", "britobackup-agent.log"))
 			case <-mDir.ClickedCh:
 				openAsAdmin("explorer.exe", agentHome)
 			case <-mRestart.ClickedCh:
@@ -255,7 +255,7 @@ func onReady() {
 
 func main() {
 	// um ícone só por sessão
-	name, _ := windows.UTF16PtrFromString(`Local\CorujaBackupBandeja`)
+	name, _ := windows.UTF16PtrFromString(`Local\BritoBackupBandeja`)
 	h, err := windows.CreateMutex(nil, false, name)
 	if err == windows.ERROR_ALREADY_EXISTS {
 		return

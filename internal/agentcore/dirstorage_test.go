@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // Backup em pasta em storages reais (veja scripts/test-netdest.sh): full, incremental (link físico no NFS e no SFTP,
@@ -23,27 +23,27 @@ import (
 // antiga e cancelamento sem sobra.
 func TestBackupEmPastaNosStorages(t *testing.T) {
 	cfgs := map[string]netdest.Config{}
-	if h := os.Getenv("CORUJA_TEST_SFTP"); h != "" {
-		cfgs["sftp"] = netdest.Config{Type: netdest.TypeSFTP, Host: h, User: "coruja", Password: "s3nh@-forte", BasePath: "upload/base"}
+	if h := os.Getenv("BRITOBACKUP_TEST_SFTP"); h != "" {
+		cfgs["sftp"] = netdest.Config{Type: netdest.TypeSFTP, Host: h, User: "britobackup", Password: "s3nh@-forte", BasePath: "upload/base"}
 	}
-	if h := os.Getenv("CORUJA_TEST_FTP"); h != "" {
-		cfgs["ftp"] = netdest.Config{Type: netdest.TypeFTP, Host: h, User: "coruja", Password: "s3nh@-forte", TLS: netdest.TLSNone}
+	if h := os.Getenv("BRITOBACKUP_TEST_FTP"); h != "" {
+		cfgs["ftp"] = netdest.Config{Type: netdest.TypeFTP, Host: h, User: "britobackup", Password: "s3nh@-forte", TLS: netdest.TLSNone}
 	}
-	if h := os.Getenv("CORUJA_TEST_SMB"); h != "" {
-		cfgs["smb"] = netdest.Config{Type: netdest.TypeSMB, Host: h, User: "coruja", Password: "s3nh@-forte", Share: "backups", BasePath: "base"}
+	if h := os.Getenv("BRITOBACKUP_TEST_SMB"); h != "" {
+		cfgs["smb"] = netdest.Config{Type: netdest.TypeSMB, Host: h, User: "britobackup", Password: "s3nh@-forte", Share: "backups", BasePath: "base"}
 	}
-	if spec := os.Getenv("CORUJA_TEST_NFS"); spec != "" {
+	if spec := os.Getenv("BRITOBACKUP_TEST_NFS"); spec != "" {
 		parts := strings.SplitN(spec, ":", 3)
 		port, _ := strconv.Atoi(parts[1])
-		c := netdest.Config{Type: netdest.TypeNFS, Host: parts[0], Port: port, Export: parts[2], BasePath: os.Getenv("CORUJA_TEST_NFS_BASE")}
-		if v := os.Getenv("CORUJA_TEST_NFS_UID"); v != "" {
+		c := netdest.Config{Type: netdest.TypeNFS, Host: parts[0], Port: port, Export: parts[2], BasePath: os.Getenv("BRITOBACKUP_TEST_NFS_BASE")}
+		if v := os.Getenv("BRITOBACKUP_TEST_NFS_UID"); v != "" {
 			n, _ := strconv.Atoi(v)
 			c.UID, c.GID = &n, &n
 		}
 		cfgs["nfs"] = c
 	}
 	if len(cfgs) == 0 {
-		t.Skip("defina CORUJA_TEST_SFTP/FTP/SMB/NFS (scripts/test-netdest.sh)")
+		t.Skip("defina BRITOBACKUP_TEST_SFTP/FTP/SMB/NFS (scripts/test-netdest.sh)")
 	}
 	for typ, cfg := range cfgs {
 		t.Run(typ, func(t *testing.T) { dirOnStorage(t, typ, cfg) })
@@ -69,7 +69,7 @@ func dirOnStorage(t *testing.T, typ string, cfg netdest.Config) {
 	write(t, filepath.Join(src, "grande.bin"), noise(2<<20, 3))
 	write(t, filepath.Join(src, "sub", "pasta", "c.txt"), "c v1")
 	os.Symlink("a.txt", filepath.Join(src, "atalho"))
-	folder := "Coruja Backup/pasta-" + typ + "-" + time.Now().Format("150405.000")
+	folder := "BritoBackup/pasta-" + typ + "-" + time.Now().Format("150405.000")
 	b, _ := json.Marshal(cfg)
 	c.jobs[1] = &pb.JobSpec{JobId: 1, Name: "Pasta", Kind: "files", Format: FormatDir, Dest: &pb.DestSpec{Type: cfg.Type, Config: b, Folder: folder, Keep: 1}}
 	t0 := time.Date(2026, 11, 28, 3, 0, 0, 0, time.UTC)
@@ -110,7 +110,7 @@ func dirOnStorage(t *testing.T, typ string, cfg netdest.Config) {
 		t.Fatal(err)
 	}
 	// NFS: o servidor de teste em espaço de usuário (go-nfs) não cria links físicos; o agente cai na cópia completa
-	links := typ == "sftp" || (typ == "nfs" && os.Getenv("CORUJA_TEST_NFS_LINKS") == "1")
+	links := typ == "sftp" || (typ == "nfs" && os.Getenv("BRITOBACKUP_TEST_NFS_LINKS") == "1")
 	if links && (r2.Kind != ModeIncremental || r2.BytesSource != int64(len("a v2, maior"))) {
 		t.Fatalf("%s tem link físico: só o alterado deveria ser copiado (%s, %d bytes)", typ, r2.Kind, r2.BytesSource)
 	}

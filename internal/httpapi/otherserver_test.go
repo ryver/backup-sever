@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Restaurar em outro servidor (0.0.65): só administrador, só job com storage, só agente 0.0.65; a ação leva a spec do

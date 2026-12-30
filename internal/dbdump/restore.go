@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
 )
 
 var verRE = regexp.MustCompile(`^(\d+)\.(\d+)`)
@@ -77,7 +77,7 @@ func RestoreTest(ctx context.Context, dk *dockerapi.Client, cfg Config, out *Out
 	case EnginePostgres:
 		env, rc.User, rc.Password = []string{"POSTGRES_PASSWORD=" + pw}, "postgres", pw
 	}
-	id, err := dk.Create(ctx, dockerapi.CreateOptions{Image: image, Env: env, Memory: 2 << 30, Labels: map[string]string{"coruja.restore-test": "1"}})
+	id, err := dk.Create(ctx, dockerapi.CreateOptions{Image: image, Env: env, Memory: 2 << 30, Labels: map[string]string{"britobackup.restore-test": "1"}})
 	if err != nil {
 		return fmt.Errorf("não foi possível criar o servidor descartável: %w", err)
 	}

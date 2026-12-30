@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // run cria uma execução do job do rig começando em "start" (finished=false deixa rodando).

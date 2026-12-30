@@ -1,6 +1,6 @@
 # Storages de rede e pasta local
 
-Além das nuvens (Google Drive, OneDrive e Dropbox), o Coruja Backup grava em **SFTP**, **FTP/FTPS**, **SMB/CIFS**, **NFS** e numa **pasta local** da máquina do agente (outro disco, um volume iSCSI ou um HD USB já montados). Tudo é configurado na tela **Storages**: nada precisa ser montado na stack do agente.
+Além das nuvens (Google Drive, OneDrive e Dropbox), o BritoBackup grava em **SFTP**, **FTP/FTPS**, **SMB/CIFS**, **NFS** e numa **pasta local** da máquina do agente (outro disco, um volume iSCSI ou um HD USB já montados). Tudo é configurado na tela **Storages**: nada precisa ser montado na stack do agente.
 
 ## Equipamento, acessos e compartilhamento (0.0.39)
 
@@ -16,14 +16,14 @@ Um storage de rede é o **equipamento**: o NAS ou servidor (tipo, endereço, por
 Cada job tem uma **pasta no storage** (em **Storage**, o campo **Pasta na exportação**, **Pasta no compartilhamento**, **Pasta no bucket** ou **Pasta no storage**, conforme o tipo). Deixada em branco, ela é preenchida sozinha com:
 
 ```
-Coruja Backup/<agente>/<job>/
+BritoBackup/<agente>/<job>/
 ```
 
 Num job "storage3" do agente "storage3", gravado em pasta aberta num NFS, o caminho fica assim:
 
 ```
 /volume1/backup-storage3/                                   ← a exportação NFS (escolhida no job)
-└── Coruja Backup/                                          ← tudo o que o Coruja grava fica aqui dentro
+└── BritoBackup/                                          ← tudo o que o BritoBackup grava fica aqui dentro
     └── storage3/                                           ← o agente
         └── storage3/                                       ← o job
             ├── storage3_storage3_2026-12-12_20h-53m-51s/   ← um backup (<agente>_<job>_data)
@@ -32,11 +32,11 @@ Num job "storage3" do agente "storage3", gravado em pasta aberta num NFS, o cami
 
 Parece repetitivo quando o agente e o job têm o mesmo nome, mas cada nível tem uma razão:
 
-- **`Coruja Backup/`** separa o que é do Coruja do resto do compartilhamento, que muitas vezes é usado por outras ferramentas e pessoas.
+- **`BritoBackup/`** separa o que é do BritoBackup do resto do compartilhamento, que muitas vezes é usado por outras ferramentas e pessoas.
 - **`<agente>/<job>/`**: um mesmo storage costuma receber backups de várias máquinas e de vários jobs. Cada job ter a **própria pasta** garante que nomes nunca se misturem, e que a **retenção** e a **cadeia de incrementais** (os links físicos para a pasta anterior) só olhem os backups daquele job. Achar o backup de uma máquina no meio de dezenas fica imediato.
 - **`<agente>_<job>_<data>`** no nome de cada backup: um arquivo ou uma pasta copiados para outro lugar, ou anexados a um chamado, continuam dizendo de onde vieram e de quando são.
 
-**Dá para mudar.** Quando a exportação ou o compartilhamento já é exclusivo de uma máquina (por exemplo, `backup-storage3` só para o storage3), a pasta do job pode ser só `Coruja Backup`, ou qualquer outra. Os jobs de **várias etapas** usam a pasta do job principal, e cada etapa tem nomes próprios.
+**Dá para mudar.** Quando a exportação ou o compartilhamento já é exclusivo de uma máquina (por exemplo, `backup-storage3` só para o storage3), a pasta do job pode ser só `BritoBackup`, ou qualquer outra. Os jobs de **várias etapas** usam a pasta do job principal, e cada etapa tem nomes próprios.
 
 **Cuidado ao mudar a pasta de um job que já tem backups.** Os backups antigos **não são movidos**: continuam na pasta anterior. A retenção e os incrementais passam a olhar só a pasta nova: o próximo incremental vira um full, e as cópias antigas deixam de ser apagadas pela retenção. Prefira mudar num dia de full e mover ou apagar a pasta antiga à mão quando não precisar mais dela.
 
@@ -44,7 +44,7 @@ Parece repetitivo quando o agente e o job têm o mesmo nome, mas cada nível tem
 
 Um NAS ou servidor interno normalmente só é alcançado pela rede do agente. Por isso, nesses storages **o agente** grava, confere e aplica a retenção. O Server guarda a configuração **cifrada** e a entrega ao agente pelo canal TLS (no agente ela fica em arquivo com permissão 600). Para testar um storage, escolha o agente que vai acessá-lo.
 
-Cada envio segue a ordem: grava como `nome.coruja-part` → confere → renomeia → **só então** aplica a retenção (que nunca apaga o arquivo mais novo e só mexe nos arquivos do próprio job). Se algo falhar no meio (inclusive um cancelamento), o temporário é apagado e os backups antigos ficam intactos.
+Cada envio segue a ordem: grava como `nome.britobackup-part` → confere → renomeia → **só então** aplica a retenção (que nunca apaga o arquivo mais novo e só mexe nos arquivos do próprio job). Se algo falhar no meio (inclusive um cancelamento), o temporário é apagado e os backups antigos ficam intactos.
 
 | Conferência | O que faz |
 | :--- | :--- |
@@ -75,11 +75,11 @@ Nos storages desta página (não nas nuvens), o job escolhe **como gravar**:
 Nos jobs de pastas e arquivos, **Storage → Formato do backup**:
 
 - **Compactado (.tar.gz)** (padrão): um arquivo por execução, como sempre. Vale também nas nuvens.
-- **Pasta com os arquivos abertos:** cada execução vira uma pasta `<agente>_<job>_AAAA-MM-DD_HHh-MMm-SSs/` com a árvore original, arquivo por arquivo, gravada **direto** no storage (ou na pasta do backup local, num job sem storage). Dá para abrir e copiar sem o Coruja.
-  - A pasta é gravada como `<nome>.coruja-part` e só recebe o nome final com tudo conferido. O **cancelamento** pedido no painel a apaga ou a mantém, conforme a escolha de quem parou ("manter o que já foi copiado", 0.0.98: a execução seguinte continua dela). Uma **falha** com mais de 1 GiB gravado, ou o agente parado no meio (reinício, atualização, desligamento), a **mantém**, e a execução seguinte **continua dela**: aproveita o que já está gravado e não mudou na origem desde o início da interrompida (conferido pelo SHA-256), regrava o resto e retira o que saiu da origem (0.0.72 a 0.0.76).
+- **Pasta com os arquivos abertos:** cada execução vira uma pasta `<agente>_<job>_AAAA-MM-DD_HHh-MMm-SSs/` com a árvore original, arquivo por arquivo, gravada **direto** no storage (ou na pasta do backup local, num job sem storage). Dá para abrir e copiar sem o BritoBackup.
+  - A pasta é gravada como `<nome>.britobackup-part` e só recebe o nome final com tudo conferido. O **cancelamento** pedido no painel a apaga ou a mantém, conforme a escolha de quem parou ("manter o que já foi copiado", 0.0.98: a execução seguinte continua dela). Uma **falha** com mais de 1 GiB gravado, ou o agente parado no meio (reinício, atualização, desligamento), a **mantém**, e a execução seguinte **continua dela**: aproveita o que já está gravado e não mudou na origem desde o início da interrompida (conferido pelo SHA-256), regrava o resto e retira o que saiu da origem (0.0.72 a 0.0.76).
   - Cada arquivo tem o SHA-256 calculado na leitura da origem e é conferido depois de gravado (relido do storage, na conferência completa).
   - **Incrementais:** o que não mudou vira um **link físico** para o arquivo da pasta anterior. Cada pasta continua completa por si. Pasta local, NFS e SFTP (servidor OpenSSH) têm link físico; **SMB e FTP não têm**, então cada pasta é uma cópia completa.
-  - O catálogo `.coruja-catalogo.json.gz`, na raiz da pasta, guarda SHA-256, permissões, dono, data e links simbólicos de cada item (SMB e FTP não guardam esses dados). A restauração pelo Coruja confere cada arquivo e reaplica tudo.
+  - O catálogo `.britobackup-catalogo.json.gz`, na raiz da pasta, guarda SHA-256, permissões, dono, data e links simbólicos de cada item (SMB e FTP não guardam esses dados). A restauração pelo BritoBackup confere cada arquivo e reaplica tudo.
   - A pasta de cada execução fica só com o dono (700) onde o storage permite. Com os arquivos abertos, quem tem acesso ao storage lê o conteúdo diretamente: proteja o storage de acordo.
   - A retenção conta pastas (e `.tar.gz` antigos do mesmo job). Nas nuvens, só `.tar.gz`. Exige agente **0.0.29**.
 
@@ -129,7 +129,7 @@ AWS e qualquer serviço compatível com S3 (Wasabi, Backblaze B2, Cloudflare R2,
 - **Teste:** o teste do acesso lista o bucket; o teste do storage grava, renomeia, relê, lista e apaga um arquivo pequeno. Erros comuns são explicados: chave inexistente, segredo errado, sem permissão, bucket inexistente, região errada (com a região certa) e relógio do agente errado.
 - Exige agente **0.0.45** ou mais novo.
 
-**Na AWS:** crie o bucket (bloqueio de acesso público ligado) e um usuário IAM só para o Coruja, sem acesso ao console, com uma política limitada ao bucket (a primeira linha só serve para listar os nomes dos buckets na hora de escolher; sem ela, digite o nome no job):
+**Na AWS:** crie o bucket (bloqueio de acesso público ligado) e um usuário IAM só para o BritoBackup, sem acesso ao console, com uma política limitada ao bucket (a primeira linha só serve para listar os nomes dos buckets na hora de escolher; sem ela, digite o nome no job):
 
 ```json
 {
@@ -144,14 +144,14 @@ AWS e qualquer serviço compatível com S3 (Wasabi, Backblaze B2, Cloudflare R2,
 }
 ```
 
-Depois gere uma chave de acesso do usuário ("aplicação executando fora da AWS"). Com o **versionamento** ligado no bucket, o que a retenção do Coruja apaga continua guardado como versão antiga: crie uma regra de ciclo de vida que expire as versões antigas depois de alguns dias, ou a conta cresce. Envios em partes interrompidos também ocupam espaço até serem cancelados: o Coruja cancela os que ele mesmo abandona, e uma regra de ciclo de vida que "exclui uploads incompletos" depois de 7 dias cobre o resto.
+Depois gere uma chave de acesso do usuário ("aplicação executando fora da AWS"). Com o **versionamento** ligado no bucket, o que a retenção do BritoBackup apaga continua guardado como versão antiga: crie uma regra de ciclo de vida que expire as versões antigas depois de alguns dias, ou a conta cresce. Envios em partes interrompidos também ocupam espaço até serem cancelados: o BritoBackup cancela os que ele mesmo abandona, e uma regra de ciclo de vida que "exclui uploads incompletos" depois de 7 dias cobre o resto.
 
 **Compatíveis:** informe o endereço (sem `https://`), a porta, se usa o formato `/bucket` (MinIO e servidores próprios) e, numa rede local isolada, se é sem HTTPS.
 
 ## Pasta local
 Qualquer pasta da máquina do agente: outro disco, um volume **iSCSI** ou um **HD USB** já montados no host. Escolha o agente e a pasta no navegador de pastas, que mostra as partições e o espaço livre. Cada job grava numa subpasta dela.
 
-- Usa a mesma montagem gravável da pasta do backup local (`- /:/host-rw`, padrão da stack) e respeita `CORUJA_BACKUP_ROOTS`, quando definido.
+- Usa a mesma montagem gravável da pasta do backup local (`- /:/host-rw`, padrão da stack) e respeita `BRITOBACKUP_BACKUP_ROOTS`, quando definido.
 - O storage guarda o caminho; os jobs que o usarem gravam nesse mesmo caminho na máquina do **seu** agente.
 - **iSCSI:** conecte o alvo no host (`open-iscsi`), formate e monte o dispositivo; depois escolha a pasta.
 - Os backups gravados nessa pasta ficam fora das origens automaticamente (não entram em um backup do `/`).

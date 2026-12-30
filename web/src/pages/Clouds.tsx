@@ -126,7 +126,7 @@ function ProviderGrid({ onPick }: { onPick: (id: string) => void }) {
 // Login por popup: abre a janela já no clique (senão o navegador bloqueia), pede o endereço ao Server, espera o código que
 // a página de retorno entrega por postMessage (só aceita a origem do intermediário) e conclui no Server.
 async function popupLogin(body: Record<string, unknown>, broker: string) {
-  const pop = window.open('', 'coruja-oauth', 'width=520,height=700')
+  const pop = window.open('', 'britobackup-oauth', 'width=520,height=700')
   if (!pop) throw new Error('O navegador bloqueou a janela. Libere pop-ups para este endereço e tente de novo.')
   try {
     const r = await api<{ url: string; state: string }>('POST', '/api/clouds/oauth/begin', { ...body, origin: window.location.origin })
@@ -136,7 +136,7 @@ async function popupLogin(body: Record<string, unknown>, broker: string) {
       let received = false // o código já chegou: a janela pode fechar, só falta o Server concluir
       const end = (fn: () => void) => { if (settled) return; settled = true; window.removeEventListener('message', onMsg); clearInterval(timer); fn() }
       const onMsg = (ev: MessageEvent) => {
-        if (ev.origin !== broker || ev.data?.type !== 'coruja-oauth' || ev.data.state !== r.state) return
+        if (ev.origin !== broker || ev.data?.type !== 'britobackup-oauth' || ev.data.state !== r.state) return
         if (received) return
         received = true
         clearInterval(timer)
@@ -409,14 +409,14 @@ function NewAccount({ type, onBack, onCreated, onConnected, defs }: { type: stri
       <Field label="Nome da conta" hint="Como aparece nos jobs. Ex.: Backups da empresa"><Input autoFocus value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required /></Field>
       {web && (
         <div className="rounded-lg border border-border bg-bg p-3 text-muted">
-          Uma janela {dbx ? 'do Dropbox' : od0 ? 'da Microsoft' : 'do Google'} vai abrir para você entrar e autorizar.{od0 ? '' : dbx ? ' O Coruja só enxerga a própria pasta dentro do seu Dropbox (Aplicativos › Coruja Backup).' : ' O Coruja só enxerga os arquivos que ele mesmo criar.'}{' '}
+          Uma janela {dbx ? 'do Dropbox' : od0 ? 'da Microsoft' : 'do Google'} vai abrir para você entrar e autorizar.{od0 ? '' : dbx ? ' O BritoBackup só enxerga a própria pasta dentro do seu Dropbox (Aplicativos › BritoBackup).' : ' O BritoBackup só enxerga os arquivos que ele mesmo criar.'}{' '}
           {gd && defs.gdrive && <><button type="button" className="text-primary hover:underline" onClick={() => setMode('code')}>Prefiro usar um código</button>{' · '}</>}
           {!dbx && <button type="button" className="text-primary hover:underline" onClick={() => setMode('own')}>Usar o meu próprio aplicativo (avançado)</button>}
         </div>
       )}
       {std && (
         <div className="rounded-lg border border-border bg-bg p-3 text-muted">
-          Vamos mostrar um <b>código</b> e um link do Google. Abra o link, digite o código e autorize a sua conta: não é preciso registrar aplicativo nem colar credenciais. O Coruja só enxerga os arquivos que ele mesmo criar.{' '}
+          Vamos mostrar um <b>código</b> e um link do Google. Abra o link, digite o código e autorize a sua conta: não é preciso registrar aplicativo nem colar credenciais. O BritoBackup só enxerga os arquivos que ele mesmo criar.{' '}
           <button type="button" className="text-primary hover:underline" onClick={() => setMode('own')}>Usar o meu próprio aplicativo (avançado)</button>
         </div>
       )}
@@ -445,7 +445,7 @@ function NewAccount({ type, onBack, onCreated, onConnected, defs }: { type: stri
             <li>No Google Cloud Console, crie um projeto e ative a <b>Google Drive API</b>.</li>
             <li>Em <b>Credenciais › Criar credenciais › ID do cliente OAuth</b>, escolha o tipo <b>“TVs e dispositivos de entrada limitada”</b>.</li>
             <li>Na tela de consentimento, adicione a sua conta como usuária de teste (ou publique o app).</li>
-            <li>Copie o <b>ID do cliente</b> e a <b>chave secreta</b>. O acesso pedido é só <b>drive.file</b>: o Coruja Backup enxerga apenas os arquivos que ele mesmo cria.</li>
+            <li>Copie o <b>ID do cliente</b> e a <b>chave secreta</b>. O acesso pedido é só <b>drive.file</b>: o BritoBackup enxerga apenas os arquivos que ele mesmo cria.</li>
           </ol>
         )}
       </details>}

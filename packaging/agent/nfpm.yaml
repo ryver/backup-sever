@@ -1,7 +1,7 @@
 # Pacotes .deb e .rpm do agente (0.0.36), para máquinas sem Docker. Gerados por scripts/build-packages.sh e pelo
 # workflow Release, a partir do mesmo binário estático (Go, sem dependências) das imagens.
 #   VERSION=0.0.36 ARCH=amd64 nfpm package -f packaging/agent/nfpm.yaml -p deb -t dist/
-name: coruja-agent
+name: britobackup-agent
 arch: ${ARCH}
 platform: linux
 version: ${VERSION}
@@ -9,28 +9,28 @@ release: 1
 section: admin
 priority: optional
 maintainer: Henrique Fagundes <henrique@aprendendolinux.com>
-vendor: Coruja Backup
-homepage: https://github.com/AprendendoLinux/corujabackup
+vendor: BritoBackup
+homepage: https://github.com/ryver/BritoBackup
 license: MIT
 description: |-
-  Agente do Coruja Backup.
+  Agente do BritoBackup.
   Faz backup de pastas, bancos de dados (MySQL, MariaDB, PostgreSQL, MongoDB) e roteadores MikroTik desta máquina,
-  comandado pelo Server do Coruja Backup, que se conecta a ele pela porta 23847.
+  comandado pelo Server do BritoBackup, que se conecta a ele pela porta 23847.
 contents:
-  - src: dist/pkg/coruja-agent # o binário da arquitetura ARCH, copiado aqui antes de empacotar
-    dst: /usr/bin/coruja-agent
+  - src: dist/pkg/britobackup-agent # o binário da arquitetura ARCH, copiado aqui antes de empacotar
+    dst: /usr/bin/britobackup-agent
     file_info: { mode: 0755 }
-  - src: packaging/agent/coruja-agent.service
-    dst: /usr/lib/systemd/system/coruja-agent.service
+  - src: packaging/agent/britobackup-agent.service
+    dst: /usr/lib/systemd/system/britobackup-agent.service
     file_info: { mode: 0644 }
-  - src: packaging/agent/coruja-agent.conf # token e porta (o token fica só na máquina: 600)
-    dst: /etc/coruja-agent/coruja-agent.conf
+  - src: packaging/agent/britobackup-agent.conf # token e porta (o token fica só na máquina: 600)
+    dst: /etc/britobackup-agent/britobackup-agent.conf
     type: config|noreplace
     file_info: { mode: 0600 }
-  - dst: /etc/coruja-agent
+  - dst: /etc/britobackup-agent
     type: dir
     file_info: { mode: 0700 }
-  - dst: /var/lib/coruja-agent
+  - dst: /var/lib/britobackup-agent
     type: dir
     file_info: { mode: 0700 }
 scripts:
@@ -40,8 +40,8 @@ scripts:
 deb:
   compression: gzip # zstd não instala no Debian 10 nem no Ubuntu 18.04
   fields:
-    Bugs: https://github.com/AprendendoLinux/corujabackup/issues
+    Bugs: https://github.com/ryver/BritoBackup/issues
 rpm:
   compression: gzip # zstd não instala no CentOS/Oracle Linux 7
   group: Applications/Archiving
-  summary: Agente do Coruja Backup
+  summary: Agente do BritoBackup

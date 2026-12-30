@@ -1,12 +1,12 @@
 # Operação
 
 ## O que fazer backup do próprio Server
-O Coruja Backup guarda tudo no MySQL e em **uma pasta** (`/data`, no servidor `/srv/coruja-server/data`). Faça backup dos dois — e guarde o segundo **separado**:
+O BritoBackup guarda tudo no MySQL e em **uma pasta** (`/data`, no servidor `/srv/britobackup-server/data`). Faça backup dos dois — e guarde o segundo **separado**:
 
 | O quê | Por quê | Como |
 | :--- | :--- | :--- |
-| **Banco MySQL** (`corujabackup`) | usuários, jobs, histórico, regras | `docker exec corujabackup-db sh -c 'mysqldump -uroot --single-transaction corujabackup' > coruja.sql` (ou o próprio Coruja Backup, num job de banco!) |
-| **Pasta `/data`** (`/srv/coruja-server/data`) | `secret.key` (chave que cifra os tokens de nuvem, as senhas de SMTP, Telegram, bancos e storages e as configurações do Active Directory e do login federado) e o certificado do canal dos agentes | copie `secrets/secret.key` e `tls/` para um local seguro |
+| **Banco MySQL** (`britobackup`) | usuários, jobs, histórico, regras | `docker exec britobackup-db sh -c 'mysqldump -uroot --single-transaction britobackup' > britobackup.sql` (ou o próprio BritoBackup, num job de banco!) |
+| **Pasta `/data`** (`/srv/britobackup-server/data`) | `secret.key` (chave que cifra os tokens de nuvem, as senhas de SMTP, Telegram, bancos e storages e as configurações do Active Directory e do login federado) e o certificado do canal dos agentes | copie `secrets/secret.key` e `tls/` para um local seguro |
 
 > ⚠️ **Sem o `secret.key` os dados cifrados do banco ficam ilegíveis** (nuvens, remetentes, senhas de bancos e storages, a conexão do AD e os provedores do login federado precisariam ser recadastrados).
 > Sem o certificado em `tls/`, os agentes recusam o Server (a impressão digital muda) e precisam ser matriculados de novo (com agentes 0.0.59, basta entregar a cada um o token de um agente novo: ele se matricula sozinho).
@@ -31,7 +31,7 @@ O acesso ao storage é autorizado pelo Server, na memória, só para aquele job 
 Em **Restaurar**, escolha o roteador e o backup. "Restaurar no equipamento…" (só administradores):
 
 - **Carregar o .backup**: `/system backup load`. Volta tudo, com usuários e senhas; só no mesmo modelo; o roteador reinicia. A senha é a do .backup definida no job (ou outra, informada na hora).
-- **Zerar e aplicar o .rsc**: `/system reset-configuration no-defaults=yes run-after-reset=...`. O Coruja envia dois arquivos: um script mínimo, que recria o usuário do job (no grupo `full`), roda o export com `/import` e devolve o usuário ao grupo original; e o export, com cada comando protegido (o que o roteador recusar vai para o log como `coruja-restaurar: comando N falhou` e o resto segue). O usuário do backup normalmente não pode zerar (precisa de `reboot`, `write` e `policy`): informe o admin só para a restauração.
+- **Zerar e aplicar o .rsc**: `/system reset-configuration no-defaults=yes run-after-reset=...`. O BritoBackup envia dois arquivos: um script mínimo, que recria o usuário do job (no grupo `full`), roda o export com `/import` e devolve o usuário ao grupo original; e o export, com cada comando protegido (o que o roteador recusar vai para o log como `britobackup-restaurar: comando N falhou` e o resto segue). O usuário do backup normalmente não pode zerar (precisa de `reboot`, `write` e `policy`): informe o admin só para a restauração.
 - **Importar por cima**: `/import`, para um roteador já zerado.
 
 O agente espera o roteador voltar (até 10 minutos), confere a identidade e lê a chave SSH; se a do roteador do job mudou, o job é atualizado com ela (log da restauração e auditoria `job.mikrotik_key`). Os arquivos enviados ficam em `flash/` quando o modelo tem essa pasta.
@@ -49,7 +49,7 @@ Enquanto a marca do aplicativo não estiver verificada pelo Google, o app aceita
 ## Migração para a 0.0.17 (o Server conecta nos agentes)
 Os agentes já matriculados **não precisam de token novo**: a credencial e o certificado fixado continuam valendo.
 1. Atualize o Server. A porta dos agentes no compose do Server deixa de ser usada (pode remover o `8443`).
-2. Em cada agente: imagem `0.0.17` ou mais nova, troque `CORUJA_SERVER` por `ports: ["23847:23847"]` e recrie o contêiner **mantendo o volume de dados**.
+2. Em cada agente: imagem `0.0.17` ou mais nova, troque `BRITOBACKUP_SERVER` por `ports: ["23847:23847"]` e recrie o contêiner **mantendo o volume de dados**.
 3. Na interface, em **Agentes**, use o ícone de endereço para informar o **IP e a porta** de cada agente. O Server conecta em poucos segundos.
 
 ## Atualização
@@ -58,23 +58,23 @@ docker compose -f docker-compose.server.yml pull && docker compose -f docker-com
 ```
 - Faça o backup do banco antes. As migrações são automáticas e **só avançam**: o Server recusa iniciar com um banco migrado por versão **mais nova** (para voltar, restaure o dump).
 - Atualize o Server **antes** dos agentes. Agentes antigos continuam funcionando com Server mais novo dentro da mesma série `0.0.x`; confira o [CHANGELOG](../CHANGELOG.md).
-- As imagens oferecidas no cadastro e nos modelos de `deploy/` usam a tag `:latest`, que sempre aponta para a versão mais nova: para atualizar, basta baixar a imagem de novo e recriar o contêiner, sem editar a stack. Prefere controlar a versão? Use a tag da versão (`corujabackup-agent:0.0.59`, por exemplo), também publicada a cada release.
+- As imagens oferecidas no cadastro e nos modelos de `deploy/` usam a tag `:latest`, que sempre aponta para a versão mais nova: para atualizar, basta baixar a imagem de novo e recriar o contêiner, sem editar a stack. Prefere controlar a versão? Use a tag da versão (`britobackup-agent:0.0.59`, por exemplo), também publicada a cada release.
 - **Fora do horário dos backups:** um backup que estiver rodando no agente durante a troca é interrompido e fica no histórico como perdido.
-- Agentes em Docker: `docker compose pull && docker compose up -d` na pasta da stack, ou, no Portainer, **Update the stack** com **Re-pull image and redeploy** ligado. Com `docker run`: `docker pull ghcr.io/aprendendolinux/corujabackup-agent:latest`, `docker rm -f corujabackup-agent` e o mesmo `docker run` da instalação (a matrícula fica em `/srv/coruja-agente`; o `CORUJA_TOKEN` antigo pode continuar, o agente sabe que ele já foi usado).
-- **Stack antiga com a versão na tag** (`corujabackup-agent:0.0.57`, por exemplo) fica presa nela: troque por `:latest` uma vez, com `sed -i 's/\(corujabackup-[a-z]*\):[0-9][0-9.]*/\1:latest/' docker-compose.yml` ou no editor da stack do Portainer, e recrie com a imagem baixada de novo.
-- **Conferir a versão:** a página **Agentes** mostra a de cada agente e o rodapé a do Server; `docker exec corujabackup-agent coruja-agent -version` (Docker), `coruja-agent -version` (pacote) e `curl -s http://SEU_IP:8080/api/health` (Server).
-- **Atualizar sem derrubar backup (agente 0.0.72):** com um backup, uma restauração ou outra ação em andamento, o agente mantém o arquivo `ocupado` (com o PID) na pasta de dados, e `coruja-agent ocupado` sai com o código 75. O pacote `.deb`/`.rpm` usa isso: instala a versão nova sem reiniciar o agente ocupado, que passa sozinho para ela quando termina (o journal mostra "versão nova do agente instalada"). Vale também para atualizações automáticas (Ansible, `dnf upgrade`, `unattended-upgrades`). No Docker, as stacks trazem a etiqueta de pré-atualização do Watchtower, que pula a atualização enquanto o agente está ocupado; para ela valer, o Watchtower precisa rodar com `WATCHTOWER_LIFECYCLE_HOOKS=true`. A atualização do pacote **para** a 0.0.72 ainda reinicia na hora (o agente antigo não sabe adiar): faça-a com o agente livre.
-- **Backup em pasta interrompido (agente 0.0.72):** se o agente parar no meio de um backup em pasta (reinício, queda da máquina), a pasta provisória (`….coruja-part`) fica no storage e a execução seguinte **continua dela**: aproveita o que já foi gravado e não mudou na origem desde o início da interrompida (conferido pelo SHA-256), regrava o resto e retira o que saiu da origem. Uma execução que falha com mais de 1 GiB gravado também deixa a pasta para a próxima continuar. Ao parar um backup no painel (0.0.98), você escolhe: **manter** o que já foi copiado (a pasta fica e a próxima execução continua dela) ou **excluir** (a pasta é apagada).
-- **Voltar para uma versão anterior:** use a tag da versão (`corujabackup-agent:0.0.58`) ou o pacote pelo nome (`coruja-agent=0.0.58-1` no apt, `coruja-agent-0.0.58` no yum). O Server só volta junto com o dump do banco feito antes da atualização.
-- **Agente 0.0.49:** o retrato do incremental e os catálogos passam a ser gravados num formato binário compacto. Os gravados antes continuam valendo: a atualização **não** força um backup full e os backups antigos continuam navegáveis. Já **voltar** o agente para uma versão anterior faz o próximo backup de cada job incremental ser full (o agente antigo não lê o formato novo); os backups em pasta não são afetados. Agentes do pacote `.deb`/`.rpm`: `sudo apt update && sudo apt install --only-upgrade coruja-agent` ou `sudo yum clean expire-cache && sudo yum update -y coruja-agent` (o `clean expire-cache` faz o `yum` buscar a lista de pacotes de novo; sem ele, a versão nova pode demorar horas para aparecer).
+- Agentes em Docker: `docker compose pull && docker compose up -d` na pasta da stack, ou, no Portainer, **Update the stack** com **Re-pull image and redeploy** ligado. Com `docker run`: `docker pull ghcr.io/ryver/britobackup-agent:latest`, `docker rm -f britobackup-agent` e o mesmo `docker run` da instalação (a matrícula fica em `/srv/britobackup-agente`; o `BRITOBACKUP_TOKEN` antigo pode continuar, o agente sabe que ele já foi usado).
+- **Stack antiga com a versão na tag** (`britobackup-agent:0.0.57`, por exemplo) fica presa nela: troque por `:latest` uma vez, com `sed -i 's/\(britobackup-[a-z]*\):[0-9][0-9.]*/\1:latest/' docker-compose.yml` ou no editor da stack do Portainer, e recrie com a imagem baixada de novo.
+- **Conferir a versão:** a página **Agentes** mostra a de cada agente e o rodapé a do Server; `docker exec britobackup-agent britobackup-agent -version` (Docker), `britobackup-agent -version` (pacote) e `curl -s http://SEU_IP:8080/api/health` (Server).
+- **Atualizar sem derrubar backup (agente 0.0.72):** com um backup, uma restauração ou outra ação em andamento, o agente mantém o arquivo `ocupado` (com o PID) na pasta de dados, e `britobackup-agent ocupado` sai com o código 75. O pacote `.deb`/`.rpm` usa isso: instala a versão nova sem reiniciar o agente ocupado, que passa sozinho para ela quando termina (o journal mostra "versão nova do agente instalada"). Vale também para atualizações automáticas (Ansible, `dnf upgrade`, `unattended-upgrades`). No Docker, as stacks trazem a etiqueta de pré-atualização do Watchtower, que pula a atualização enquanto o agente está ocupado; para ela valer, o Watchtower precisa rodar com `WATCHTOWER_LIFECYCLE_HOOKS=true`. A atualização do pacote **para** a 0.0.72 ainda reinicia na hora (o agente antigo não sabe adiar): faça-a com o agente livre.
+- **Backup em pasta interrompido (agente 0.0.72):** se o agente parar no meio de um backup em pasta (reinício, queda da máquina), a pasta provisória (`….britobackup-part`) fica no storage e a execução seguinte **continua dela**: aproveita o que já foi gravado e não mudou na origem desde o início da interrompida (conferido pelo SHA-256), regrava o resto e retira o que saiu da origem. Uma execução que falha com mais de 1 GiB gravado também deixa a pasta para a próxima continuar. Ao parar um backup no painel (0.0.98), você escolhe: **manter** o que já foi copiado (a pasta fica e a próxima execução continua dela) ou **excluir** (a pasta é apagada).
+- **Voltar para uma versão anterior:** use a tag da versão (`britobackup-agent:0.0.58`) ou o pacote pelo nome (`britobackup-agent=0.0.58-1` no apt, `britobackup-agent-0.0.58` no yum). O Server só volta junto com o dump do banco feito antes da atualização.
+- **Agente 0.0.49:** o retrato do incremental e os catálogos passam a ser gravados num formato binário compacto. Os gravados antes continuam valendo: a atualização **não** força um backup full e os backups antigos continuam navegáveis. Já **voltar** o agente para uma versão anterior faz o próximo backup de cada job incremental ser full (o agente antigo não lê o formato novo); os backups em pasta não são afetados. Agentes do pacote `.deb`/`.rpm`: `sudo apt update && sudo apt install --only-upgrade britobackup-agent` ou `sudo yum clean expire-cache && sudo yum update -y britobackup-agent` (o `clean expire-cache` faz o `yum` buscar a lista de pacotes de novo; sem ele, a versão nova pode demorar horas para aparecer).
 
 ## Recuperação de acesso (perdi a senha ou o autenticador)
 Com acesso ao servidor onde o Server roda:
 ```bash
-docker exec -it corujabackup-server coruja-server admin reset-password -user henrique -disable-2fa
-docker exec -it corujabackup-server coruja-server admin create-admin -user novo.admin
+docker exec -it britobackup-server britobackup-server admin reset-password -user henrique -disable-2fa
+docker exec -it britobackup-server britobackup-server admin create-admin -user novo.admin
 ```
-A nova senha é lida do terminal (ou de `CORUJA_NEW_PASSWORD`). Todas as sessões do usuário são encerradas e a ação vai para a auditoria.
+A nova senha é lida do terminal (ou de `BRITOBACKUP_NEW_PASSWORD`). Todas as sessões do usuário são encerradas e a ação vai para a auditoria.
 
 ## Jobs com várias etapas
 Um job com várias etapas junta, numa só agenda, o que normalmente seriam vários jobs: pastas e arquivos, bancos de dados (em contêiner ou na rede) e roteadores MikroTik. Crie em **Jobs › Novo job** e escolha **Várias etapas** no tipo.
@@ -89,7 +89,7 @@ O editor de um job com várias etapas tem três passos para isso (desde a 0.0.59
 1. **Storage**: o **storage padrão das etapas**, com pasta e retenção. Vale para toda etapa que não tem storage próprio. Pode ser "Nenhum", se cada etapa tiver o seu.
 2. **Por etapa**: uma linha por etapa, com o seletor **Padrão / Outro / Nenhum** (o botão **Todas no padrão** desfaz as escolhas):
    - **Padrão**: grava no storage padrão, na mesma pasta e com a mesma retenção;
-   - **Outro**: abre, logo abaixo da etapa, os campos do storage da etapa (storage, acesso, compartilhamento ou bucket, pasta e retenção). A pasta automática é a mesma do job (`Coruja Backup/<agente>/<job>`): os arquivos de cada etapa têm nomes próprios e não se misturam;
+   - **Outro**: abre, logo abaixo da etapa, os campos do storage da etapa (storage, acesso, compartilhamento ou bucket, pasta e retenção). A pasta automática é a mesma do job (`BritoBackup/<agente>/<job>`): os arquivos de cada etapa têm nomes próprios e não se misturam;
    - **Nenhum**: o backup da etapa fica só no agente. Nesse caso, no passo **Cópia local**, mantenha pelo menos 1 cópia (com 0, o backup seria apagado logo depois de gerado, e o editor não deixa salvar).
 3. **Outras cópias** (opcional): as cópias em outros storages. Cada cópia tem **Etapas copiadas**. **Todas** vale para todas as etapas que podem ter cópia, inclusive as que forem criadas depois; desmarque **Todas** para escolher etapas específicas.
 
@@ -142,7 +142,7 @@ Os avisos ficam em três lugares, cada um com uma função:
 - **O aviso de cada execução fica no job** (editor do job, etapa **Revisão**, "Avisos de cada execução"): os destinatários que recebem e, para cada um, **Falhas** (inclui backups perdidos), **Avisos** e/ou **Sucessos**, mais os anexos do e-mail. O e-mail é um relatório para o cliente final (0.0.68), sem linhas de log: o resultado, os números, **o que foi garantido** (integridade, bancos salvos, teste de restauração, guardado fora do servidor, cópias), a linha do tempo e a tabela das etapas, **cada banco de dados**, as pastas, o **roteador MikroTik** e os últimos 14 backups do job; numa falha, o motivo e o que fazer. Se marcados, os anexos: o mesmo **relatório em PDF** e o **log completo** (`.log`). As etapas de um job com várias etapas não avisam sozinhas: o aviso é o do job principal. **Aplicar estes avisos a todos os jobs do agente** copia o ajuste para os outros jobs da mesma máquina. Um job novo começa sem destinatário (a tela avisa que ninguém será avisado), e quem é marcado começa com falhas e avisos. **Não avisar** deixa o job sem aviso a cada execução (ele continua nos resumos).
   - **No Telegram (0.0.78)**, o aviso é curto e sem caminhos:
     ```
-    ✅ Coruja Backup: o backup full do job storage3 terminou com sucesso.
+    ✅ BritoBackup: o backup full do job storage3 terminou com sucesso.
     Fim: hoje 04:31 · duração 20h 29min
     Salvo: 764.5 GiB · 547.782 itens · média de 10.6 MiB/s
     ✔ Storage nas-cpd: relido e conferido pelo SHA-256
@@ -192,17 +192,17 @@ Mover um agente de equipe (botão de equipe em **Agentes**) leva junto os jobs e
 
 ## Monitoramento
 - **Métricas Prometheus**: em **Segurança**, gere o token e use o trecho de `prometheus.yml` mostrado. Principais séries:
-  `coruja_agents{state}`, `coruja_job_last_run_ok{job,agent,status}`, `coruja_job_last_run_timestamp_seconds`, `coruja_runs_24h{status}`,
-  `coruja_cloud_quota_bytes`, `coruja_cloud_up`, `coruja_notifications{status}`. Alerta sugerido: `time() - coruja_job_last_run_timestamp_seconds > 90000`.
+  `britobackup_agents{state}`, `britobackup_job_last_run_ok{job,agent,status}`, `britobackup_job_last_run_timestamp_seconds`, `britobackup_runs_24h{status}`,
+  `britobackup_cloud_quota_bytes`, `britobackup_cloud_up`, `britobackup_notifications{status}`. Alerta sugerido: `time() - britobackup_job_last_run_timestamp_seconds > 90000`.
 - **Saúde**: `GET /api/health` (usado pelo `HEALTHCHECK` da imagem).
-- **Logs**: `docker logs corujabackup-server` / `corujabackup-agent` (texto estruturado; nunca contêm senhas ou tokens).
+- **Logs**: `docker logs britobackup-server` / `britobackup-agent` (texto estruturado; nunca contêm senhas ou tokens).
 - **Auditoria**: página Auditoria (exporta CSV). Histórico de execuções: 400 dias; envios de notificação: 90 dias.
 
 ## Dimensionamento
 - Server: ~100 MB de RAM; o MySQL é leve (centenas de jobs). O envio à nuvem **não** passa pelo Server.
 - Agente: ~30 MB de RAM parado; um backup por vez por agente. Espaço local: o tamanho de uma cópia + o que for mantido (`cópias locais`); use `0` com nuvem para apagar após o envio.
 - Durante um backup de arquivos, o agente usa:
-  - **CPU:** metade dos núcleos (de 1 a 8), ajustável com `CORUJA_THREADS`.
+  - **CPU:** metade dos núcleos (de 1 a 8), ajustável com `BRITOBACKUP_THREADS`.
   - **Memória:** ~100 MB, mais ~0,4 KB por arquivo da origem no pico de um incremental (o retrato anterior e o novo; 0.0.49). 1 milhão de arquivos ≈ 450 MB. No envio, conte também até 64 MiB por pedaço para as nuvens ou 128 MiB de partes para o S3.
 
 ## Andamento e falhas (0.0.60)
@@ -216,8 +216,8 @@ Nos jobs de banco, cada banco é independente: um banco que falha não impede qu
 | Sintoma | Causa provável | O que fazer |
 | :--- | :--- | :--- |
 | Agente "offline" com **tempo esgotado** | firewall bloqueando a porta do agente, IP errado ou máquina desligada | libere a porta do agente no firewall da máquina (e no redirecionamento de portas, se houver); confira o endereço em **Agentes** (ícone de endereço) |
-| Agente "offline" com **conexão recusada** | o agente não está rodando ou a porta não foi publicada na stack | `docker ps`, `docker logs corujabackup-agent`; confira o `ports:` da stack |
-| Agente Windows "offline" com **tempo esgotado** | a regra do Firewall do Windows foi desmarcada na instalação, ou falta o redirecionamento da porta no roteador | no agente, como administrador: `& "C:\Program Files\Coruja Backup\Agente\coruja-agent.exe" firewall liberar 23847`; confira o redirecionamento; a coruja perto do relógio fica amarela enquanto o Server não conecta |
+| Agente "offline" com **conexão recusada** | o agente não está rodando ou a porta não foi publicada na stack | `docker ps`, `docker logs britobackup-agent`; confira o `ports:` da stack |
+| Agente Windows "offline" com **tempo esgotado** | a regra do Firewall do Windows foi desmarcada na instalação, ou falta o redirecionamento da porta no roteador | no agente, como administrador: `& "C:\Program Files\BritoBackup\Agente\britobackup-agent.exe" firewall liberar 23847`; confira o redirecionamento; o ícone perto do relógio fica amarela enquanto o Server não conecta |
 | Agente Windows: "não foi possível criar a cópia de sombra (VSS)" | serviço **Cópias de Sombra de Volume** desativado, unidade FAT/exFAT ou sem espaço para a cópia | o backup segue lendo direto do disco (arquivos travados ficam de fora, com o motivo no log); reative o serviço (`services.msc`) ou libere espaço na unidade |
 | Aviso "tipo de arquivo não suportado, ignorado: … (S---------)" ou "(p---------)" | agente anterior à 0.0.93: sockets (`S`) e pipes (`p`), como os do MySQL e do Postfix, viravam aviso | nada se perdeu (não guardam dados); atualize o agente para a 0.0.93: o socket vira uma linha informativa e o pipe entra no backup e volta na restauração. Com `D` (dispositivo), o aviso continua: confira se a pasta devia mesmo estar no backup |
 | "o agente aceitou a conexão, mas não concluiu a autenticação" | token errado ou já usado, ou o certificado do Server mudou (pasta `/data` recriada) | gere um novo agente na interface e entregue o token novo ao agente: na 0.0.59 ele se matricula de novo sozinho; num agente antigo, apague o `agent.json` dele antes ([Matricular o agente de novo](INSTALACAO.md#matricular-o-agente-de-novo)) |
@@ -236,7 +236,7 @@ Nos jobs de banco, cada banco é independente: um banco que falha não impede qu
 | "o agente … não envia cópias para outros storages" | as cópias exigem agente 0.0.47 | atualize o agente (imagem ou pacote) |
 | Nuvem em "Erro" | refresh token revogado/expirado | Nuvem > Reautorizar |
 | O agente não sobe: "o agente precisa de acesso ao Docker" | `docker.sock` não montado (obrigatório no contêiner desde a 0.0.33; o agente do pacote `.deb`/`.rpm` sobe sem ele) | acrescente `- /var/run/docker.sock:/var/run/docker.sock` na stack do agente |
-| Dump de banco falha no modo contêiner | contêiner fora da lista permitida | revise `CORUJA_ALLOWED_CONTAINERS` |
+| Dump de banco falha no modo contêiner | contêiner fora da lista permitida | revise `BRITOBACKUP_ALLOWED_CONTAINERS` |
 | E-mail não sai | SMTP/segurança/porta | Notificações › Remetentes › **Enviar e-mail de teste** mostra o erro explicado (DNS, porta, certificado, autenticação); o histórico de envios traz as tentativas |
 | Telegram não chega | token ou chat | Notificações › Remetentes › **Testar o token**, e no destinatário **Testar os IDs do Telegram** (ou **Enviar teste**): "chat não encontrado" = a pessoa ainda não falou com o bot (ou o bot não está no grupo) |
 | Log ao vivo não aparece atrás de proxy | buffering do proxy | `proxy_buffering off` (veja a instalação) |
@@ -244,7 +244,7 @@ Nos jobs de banco, cada banco é independente: um banco que falha não impede qu
 | Login da empresa pela tela recusado | senha errada, falta o **domínio do login** (o AD FS e o Entra ID esperam `usuario@dominio`), conta com MFA do provedor, ou cliente sem o login por senha liberado (Keycloak: **Direct access grants**) | **Testar login** no provedor mostra o login enviado e o motivo; contas com MFA entram pelo modo botão; a **Auditoria** registra cada recusa com o motivo |
 | Botão do login federado volta com erro | endereço de retorno diferente do cadastrado no provedor, segredo errado ou conta sem permissão | confira o endereço público em **Sistema** e o retorno cadastrado no provedor; **Testar conexão** confere o ID e o segredo do cliente; **Testar login** mostra o que o provedor mandou e o perfil que a conta receberia |
 | Os grupos não chegam no login federado | o provedor não está mandando a declaração de grupos | AD FS: regra "Token-Groups" no tipo `group`; Entra ID: "Adicionar declaração de grupos" (grupos chegam pelo ID); Keycloak: mapeador "Group Membership" com o nome `groups`; o Google não manda grupos (use domínio ou e-mail) |
-| Usuário do login federado sem nome ou com e-mail errado (ex.: `usuario@empresa.intra`) | o provedor não manda o nome nem o e-mail (AD FS, por padrão: só `upn` e `group`) | recomendado: no AD FS, acrescente à aplicação do Coruja a regra "Send LDAP Attributes as Claims" com Display-Name → Name (ou Given-Name → Given Name e Surname → Surname) e E-Mail-Addresses → E-Mail Address; vale no próximo login. Plano B: configure a conexão em **Usuários › Active Directory** (o login pelo AD pode ficar desligado) e o Coruja busca no AD só o que faltar |
+| Usuário do login federado sem nome ou com e-mail errado (ex.: `usuario@empresa.intra`) | o provedor não manda o nome nem o e-mail (AD FS, por padrão: só `upn` e `group`) | recomendado: no AD FS, acrescente à aplicação do BritoBackup a regra "Send LDAP Attributes as Claims" com Display-Name → Name (ou Given-Name → Given Name e Surname → Surname) e E-Mail-Addresses → E-Mail Address; vale no próximo login. Plano B: configure a conexão em **Usuários › Active Directory** (o login pelo AD pode ficar desligado) e o BritoBackup busca no AD só o que faltar |
 | Código do 2FA por e-mail não chega | remetente de e-mail com problema ou o código caiu no spam | **Reenviar o código** (uma vez por minuto); teste o remetente em **Notificações › Remetentes**; em último caso, entre com um código de recuperação |
 | Server não inicia: "banco ... MAIS NOVA" | binário mais antigo que o banco | use a versão correta ou restaure o dump |
 | SQL Server: "sem permissão no SQL Server" ou "sem permissão de backup" | o login do job (ou a conta do agente, com o usuário vazio) não pode fazer backup | dê `sysadmin` ao login; o aviso traz o comando com o nome da conta ([Bancos de dados no Windows](INSTALACAO.md#bancos-de-dados-no-windows-0092)) |
@@ -255,18 +255,18 @@ Nos jobs de banco, cada banco é independente: um banco que falha não impede qu
 
 ## Agente no Windows (0.0.91)
 - **Instalar, atualizar e remover:** veja [Instalação](INSTALACAO.md#agente-no-windows). Atualizar é rodar o instalador novo por cima; com backup ou restauração em andamento, ele espera terminar.
-- **Estado:** a coruja perto do relógio (verde, azul, amarelo ou vermelho) e o serviço **Coruja Backup - Agente** em `services.msc`. Log: `C:\ProgramData\Coruja Backup\Agente\logs\coruja-agent.log` (pelo menu da coruja, com a confirmação de administrador).
+- **Estado:** o ícone perto do relógio (verde, azul, amarelo ou vermelho) e o serviço **BritoBackup - Agente** em `services.msc`. Log: `C:\ProgramData\BritoBackup\Agente\logs\britobackup-agent.log` (pelo menu do ícone, com a confirmação de administrador).
 - **Cópia de sombra:** cada backup de pastas cria e apaga uma cópia de sombra por unidade; ela não aparece em **Versões anteriores** do Explorer e não ocupa espaço depois do backup. Para conferir que nenhuma ficou: `vssadmin list shadows` (como administrador).
-- **Trocar o token:** `.\coruja-agent.exe configurar cb1....` (na pasta do programa, como administrador). O agente usa o token novo na próxima conexão do Server, sem reiniciar.
-- **SQL Server (0.0.92):** o backup é uma cópia avulsa (`COPY_ONLY`): ele não quebra a sequência de backups de log nem os diferenciais de um plano de manutenção da instância. Durante o backup, o `.bak` fica numa pasta temporária do agente, liberada só para a conta do serviço do SQL Server e apagada no fim. Um banco com criptografia TDE gera aviso: para restaurar em outra instância, é preciso o certificado da TDE, que fica no `master` e não vai no backup. Os bancos `coruja_teste_...` são os do teste de restauração; se o agente cair no meio de um teste, apague o que sobrar.
+- **Trocar o token:** `.\britobackup-agent.exe configurar cb1....` (na pasta do programa, como administrador). O agente usa o token novo na próxima conexão do Server, sem reiniciar.
+- **SQL Server (0.0.92):** o backup é uma cópia avulsa (`COPY_ONLY`): ele não quebra a sequência de backups de log nem os diferenciais de um plano de manutenção da instância. Durante o backup, o `.bak` fica numa pasta temporária do agente, liberada só para a conta do serviço do SQL Server e apagada no fim. Um banco com criptografia TDE gera aviso: para restaurar em outra instância, é preciso o certificado da TDE, que fica no `master` e não vai no backup. Os bancos `britobackup_teste_...` são os do teste de restauração; se o agente cair no meio de um teste, apague o que sobrar.
 
 ## Pastas do agente fora do backup
 Os sistemas de arquivos virtuais (`/proc`, `/sys`, `/dev` e semelhantes) entram como pastas vazias, para que o `/` inteiro possa ser selecionado.
 
 Na pasta escolhida para o backup local, que pode ter outros dados, ficam fora **somente os arquivos que o agente gerou**; o restante dela continua sendo salvo.
 
-No seletor de pastas do job (desde a 0.0.60), essas pastas aparecem **trancadas**, com cadeado: não dá para marcá-las, e, ao marcar uma pasta que as contém, elas aparecem como **pasta do agente · fica de fora**. O agente mostra os caminhos como eles são na máquina (ex.: `/srv/coruja-agente`), descobertos pelas montagens do contêiner.
+No seletor de pastas do job (desde a 0.0.60), essas pastas aparecem **trancadas**, com cadeado: não dá para marcá-las, e, ao marcar uma pasta que as contém, elas aparecem como **pasta do agente · fica de fora**. O agente mostra os caminhos como eles são na máquina (ex.: `/srv/britobackup-agente`), descobertos pelas montagens do contêiner.
 
-O que é do próprio agente nunca entra na origem de um backup: a pasta de backups (`/backups`, que desde a 0.0.60 fica de fora em todos os jobs, e não só no que grava nela), a raiz de destinos locais antigos (`/destinos`), as pastas dos storages "pasta local", a pasta de dados (`/var/lib/coruja-agent`, com a credencial e as senhas dos jobs) e o que estiver montado dentro delas. Assim, salvar `/srv` com os backups em `/srv/coruja-backups` não acumula cópias dentro de cópias. A execução registra no log cada pasta deixada de fora. Para guardar uma segunda cópia dos backups, use um **destino** no job, em vez de selecionar essas pastas como origem.
+O que é do próprio agente nunca entra na origem de um backup: a pasta de backups (`/backups`, que desde a 0.0.60 fica de fora em todos os jobs, e não só no que grava nela), a raiz de destinos locais antigos (`/destinos`), as pastas dos storages "pasta local", a pasta de dados (`/var/lib/britobackup-agent`, com a credencial e as senhas dos jobs) e o que estiver montado dentro delas. Assim, salvar `/srv` com os backups em `/srv/britobackups` não acumula cópias dentro de cópias. A execução registra no log cada pasta deixada de fora. Para guardar uma segunda cópia dos backups, use um **destino** no job, em vez de selecionar essas pastas como origem.
 
 > Nos agentes antigos com volumes em `/destinos`: monte ali somente o que for destino, porque o que estiver montado ali fica fora da origem, mesmo que tenha outros arquivos. Desde a 0.0.19, NFS e "pasta local" são configurados só na interface (veja docs/DESTINOS.md).

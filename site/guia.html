@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guia de uso · Coruja Backup</title><meta name="description" content="Guia de uso do Coruja Backup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta name="theme-color" content="#000000">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Coruja Backup"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Guia de uso · Coruja Backup"><meta property="og:description" content="Guia de uso do Coruja Backup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta property="og:url" content="__SITE_URL__/guia"><meta property="og:image" content="__SITE_URL__/card.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Coruja Backup: backups conferidos, do jeito que você precisa."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Guia de uso · Coruja Backup"><meta name="twitter:description" content="Guia de uso do Coruja Backup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta name="twitter:image" content="__SITE_URL__/card.png">
-<link rel="icon" href="/coruja-120.png"><style>:root{--bg:#000;--surface:#0f0f11;--surface2:#151518;--text:#f4f4f5;--muted:#a1a1aa;--border:#27272a;--gold:#e3b341;--gold2:#f5c869;--ok:#4ade80}
+<title>Guia de uso · BritoBackup</title><meta name="description" content="Guia de uso do BritoBackup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BritoBackup"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Guia de uso · BritoBackup"><meta property="og:description" content="Guia de uso do BritoBackup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta property="og:url" content="__SITE_URL__/guia"><meta property="og:image" content="__SITE_URL__/card.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BritoBackup: backups conferidos, do jeito que você precisa."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Guia de uso · BritoBackup"><meta name="twitter:description" content="Guia de uso do BritoBackup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta name="twitter:image" content="__SITE_URL__/card.png">
+<link rel="icon" href="/britobackup-120.png"><style>:root{--bg:#000;--surface:#0f0f11;--surface2:#151518;--text:#f4f4f5;--muted:#a1a1aa;--border:#27272a;--gold:#e3b341;--gold2:#f5c869;--ok:#4ade80}
 *{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:var(--gold2)}
@@ -31,9 +31,9 @@ header.top nav a:hover{color:var(--text);background:var(--surface2)}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid transparent}
 .btn.pri{background:var(--text);color:#000}.btn.pri:hover{background:#fff;color:#000}
 .btn.sec{border-color:var(--border);color:var(--text);background:var(--surface)}.btn.sec:hover{border-color:#3f3f46;color:#fff}
-.coruja{justify-self:center;position:relative;width:min(340px,80vw);aspect-ratio:1}
-.coruja:before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgb(227 179 65 / .35),transparent 65%);filter:blur(10px)}
-.coruja img{position:relative;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
+.britobackup{justify-self:center;position:relative;width:min(340px,80vw);aspect-ratio:1}
+.britobackup:before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgb(227 179 65 / .35),transparent 65%);filter:blur(10px)}
+.britobackup img{position:relative;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
 .numeros{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:14px}
 .numeros b{display:block;color:var(--text);font-size:22px;letter-spacing:-.02em}
 section{padding:72px 0;border-bottom:1px solid var(--border)}
@@ -96,7 +96,7 @@ footer.pe a{color:var(--muted)}footer.pe a:hover{color:var(--text)}
 .lb figcaption{text-align:center;color:var(--muted);font-size:14px}.lb figcaption b{color:var(--text)}
 .lb .x{position:absolute;top:14px;right:18px;z-index:1;color:var(--text);text-decoration:none;font-size:30px;line-height:1;padding:4px 10px;border-radius:8px;background:var(--surface2);border:1px solid var(--border)}
 @media (max-width:900px){.telas-destaque{grid-template-columns:1fr}.telas-destaque .cel{max-width:230px;justify-self:center}.telas-grade{grid-template-columns:1fr}}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.coruja{width:min(240px,60vw);grid-row:1}.grade{grid-template-columns:1fr 1fr}.fluxo{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}.dois{grid-template-columns:1fr}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.britobackup{width:min(240px,60vw);grid-row:1}.grade{grid-template-columns:1fr 1fr}.fluxo{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}.dois{grid-template-columns:1fr}}
 @media (max-width:600px){.grade{grid-template-columns:1fr}.hero{padding:44px 0}section{padding:52px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}.doc pre{margin:12px 0 6px}.doc h3{font-size:16px;margin:22px 0 4px;color:var(--text)}.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.doc th,.doc td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}.doc th{background:var(--surface2);color:var(--text)}.doc td{color:#d4d4d8}.doc .tabela{overflow-x:auto}.doc td:first-child{white-space:nowrap}.indice{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;padding:0;list-style:none}.indice a{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--text)}.indice a:hover{border-color:var(--gold);color:var(--gold)}.dist{color:#d4d4d8;font-size:15px}.bloco{position:relative;margin:12px 0 6px}.bloco pre{margin:0;padding-right:92px}.copiar{position:absolute;top:8px;right:8px;font:600 12.5px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer}.copiar:hover{border-color:var(--gold);color:var(--gold)}.copiar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.copiar.ok{border-color:var(--ok);color:var(--ok)}.gerador{border:1px solid #5c4813;background:linear-gradient(180deg,#1a1505,#0f0f11);border-radius:14px;padding:18px 18px 8px;margin:14px 0 18px}.gerador h3{margin:0 0 4px;color:var(--gold)}.gerador p{margin:4px 0 10px}.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.campos label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:#d4d4d8;min-width:0}.campos .largo{grid-column:1/-1}.campos small{color:var(--muted);font-weight:400}.campos input,.campos select{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);background:#09090b;border:1px solid var(--border);border-radius:9px;padding:9px 10px;width:100%;min-width:0}.campos input:focus,.campos select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}.marcar{display:flex;align-items:center;gap:8px;font-size:14px;color:#d4d4d8;margin:12px 0 2px}.erro{color:#f87171;font-size:14px;min-height:1px;margin:8px 0 0}@media(max-width:640px){.campos{grid-template-columns:1fr}}.gerar{font:600 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1a1505;background:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:11px 18px;cursor:pointer;margin-top:6px}.gerar:hover{background:var(--gold2)}.gerar:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.lembrete{border-left:3px solid var(--gold);background:#1a1505;border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 12px;font-size:14.5px}[id]{scroll-margin-top:84px}
 /* sem rolagem lateral: comandos e endereços longos quebram a linha; itens de grade podem encolher */
@@ -149,11 +149,11 @@ header.top nav a{padding:10px 12px}
 .tela-guia figcaption{color:var(--muted);font-size:14px;margin-top:8px}
 @media (max-width:960px){.guia{grid-template-columns:1fr;gap:20px;padding-top:24px}.sumario{position:static}}
 </style></head><body>
-<header class="top"><div class="wrap"><a class="marca" href="/"><img src="/coruja-120.png" alt="">Coruja Backup</a>
+<header class="top"><div class="wrap"><a class="marca" href="/"><img src="/britobackup-120.png" alt="">BritoBackup</a>
 <input type="checkbox" id="menu-abre" class="menu-chk" aria-label="Abrir o menu"><label for="menu-abre" class="menu-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</label>
-<nav><a href="/#recursos">Recursos</a><a href="/#telas">Telas</a><a href="/#storages">Storages</a><a href="/#como-funciona">Como funciona</a><a href="/instalacao">Instalação</a><a href="/guia">Guia de uso</a><a href="/correcoes">Correções</a><a href="/#estado">Em produção</a><a href="https://github.com/AprendendoLinux/corujabackup" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<nav><a href="/#recursos">Recursos</a><a href="/#telas">Telas</a><a href="/#storages">Storages</a><a href="/#como-funciona">Como funciona</a><a href="/instalacao">Instalação</a><a href="/guia">Guia de uso</a><a href="/correcoes">Correções</a><a href="/#estado">Em produção</a><a href="https://github.com/ryver/BritoBackup" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
 <main class="guia"><aside class="sumario" aria-label="Sumário do guia"><b>Neste guia</b><ol>
-<li><a href="#organizacao">Como o Coruja se organiza</a></li>
+<li><a href="#organizacao">Como o BritoBackup se organiza</a></li>
 <li><a href="#primeiro-acesso">Primeiro acesso</a></li>
 <li><a href="#agentes">Agentes</a></li>
 <li><a href="#storages">Storages</a></li>
@@ -167,10 +167,10 @@ header.top nav a{padding:10px 12px}
 <li><a href="#problemas">Problemas comuns</a></li>
 </ol></aside>
 <div class="conteudo">
-<div class="card"><h1>Guia de uso</h1><p>Do primeiro acesso à restauração: como usar cada parte do Coruja Backup, na ordem em que você vai precisar dela. Ainda não instalou? Comece pela <a href="/instalacao">instalação</a>, que leva poucos minutos.</p>
+<div class="card"><h1>Guia de uso</h1><p>Do primeiro acesso à restauração: como usar cada parte do BritoBackup, na ordem em que você vai precisar dela. Ainda não instalou? Comece pela <a href="/instalacao">instalação</a>, que leva poucos minutos.</p>
 <p class="dica">Os nomes em <b>negrito</b> são os do painel: <b>Jobs › Novo job</b> quer dizer o botão <b>Novo job</b> na página <b>Jobs</b>.</p></div>
 
-<h2 id="organizacao">1. Como o Coruja se organiza</h2>
+<h2 id="organizacao">1. Como o BritoBackup se organiza</h2>
 <p>São quatro peças. Entendê-las torna o resto do guia simples:</p>
 <div class="tabela"><table><tr><th>Peça</th><th>O que é</th></tr>
 <tr><td><b>Server</b></td><td>O painel web. Guarda as configurações, as agendas, o histórico e as credenciais (cifradas), e conecta em cada agente. Já vem com um agente para fazer backup da própria máquina.</td></tr>
@@ -187,7 +187,7 @@ header.top nav a{padding:10px 12px}
 
 <h2 id="primeiro-acesso">2. Primeiro acesso</h2>
 <ol class="passos">
-<li><b>Entre com <code>admin</code> / <code>admin</code></b> em <code>http://SEU_IP:8080</code>. O Coruja pede a troca da senha na hora. Toda senha é digitada duas vezes, e o ícone de olho mostra o que foi digitado.</li>
+<li><b>Entre com <code>admin</code> / <code>admin</code></b> em <code>http://SEU_IP:8080</code>. O BritoBackup pede a troca da senha na hora. Toda senha é digitada duas vezes, e o ícone de olho mostra o que foi digitado.</li>
 <li><b>Ligue a verificação em duas etapas</b> em <b>Minha conta</b> (clique no seu nome): por aplicativo autenticador ou por código no e-mail (este, depois que houver um remetente de e-mail). Guarde os <b>códigos de recuperação</b>. Ao digitar o código, marque <b>Confiar neste dispositivo por 30 dias</b> para não ser perguntado a cada entrada nesse navegador.</li>
 <li><b>Informe o endereço público</b> em <b>Sistema</b> (ex.: <code>https://backup.suaempresa.com.br</code>). Ele vai nos links dos e-mails e no retorno do login da empresa.</li>
 <li><b>Siga a ordem natural:</b> cadastre os <a href="#agentes">agentes</a>, depois os <a href="#storages">storages</a>, depois os <a href="#jobs">jobs</a>, e por fim os <a href="#notificacoes">avisos</a>.</li>
@@ -195,7 +195,7 @@ header.top nav a{padding:10px 12px}
 <p>Em <b>Minha conta</b> também ficam o seu nome, a foto, o e-mail, a troca de senha, as <b>sessões ativas</b> (com <b>Encerrar as outras</b>) e os dispositivos confiáveis (com <b>Esquecer todos</b>).</p>
 
 <h2 id="agentes">3. Agentes</h2>
-<figure class="tela-guia"><a href="/telas/agentes.webp"><img src="/telas/agentes.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Página Agentes do Coruja Backup"></a><figcaption>A página <b>Agentes</b>: estado, versão, endereço e responsáveis de cada máquina.</figcaption></figure>
+<figure class="tela-guia"><a href="/telas/agentes.webp"><img src="/telas/agentes.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Página Agentes do BritoBackup"></a><figcaption>A página <b>Agentes</b>: estado, versão, endereço e responsáveis de cada máquina.</figcaption></figure>
 <h3>Cadastrar uma máquina</h3>
 <ol class="passos">
 <li>Em <b>Agentes › Novo agente</b>, informe o nome, o IP da máquina e a <b>porta</b> do agente (padrão <code>23847</code>). Quem é de várias equipes escolhe a equipe da máquina.</li>
@@ -208,7 +208,7 @@ header.top nav a{padding:10px 12px}
 <ul>
 <li><b>Arquivos abertos:</b> o agente lê cada backup de pastas de uma <b>cópia de sombra</b> do Windows, criada no início e apagada no fim. Planilhas abertas e o arquivo do Outlook entram inteiros.</li>
 <li><b>Caminhos:</b> na árvore de pastas, a raiz são as unidades (<code>C:</code>, <code>D:</code>), e os caminhos aparecem como <code>C:\Users\ana</code>. As exclusões aceitam <code>C:\Users\*\AppData\Local\Temp\</code> e não diferenciam maiúsculas de minúsculas.</li>
-<li><b>A coruja perto do relógio:</b> <b>verde</b>, conectado ao Server; <b>azul</b>, backup ou restauração em andamento; <b>amarela</b>, esperando o Server conectar; <b>vermelha</b>, serviço parado. Clique nela para ver o que está rodando, abrir o log ou reiniciar o agente.</li>
+<li><b>O ícone perto do relógio:</b> <b>verde</b>, conectado ao Server; <b>azul</b>, backup ou restauração em andamento; <b>amarela</b>, esperando o Server conectar; <b>vermelha</b>, serviço parado. Clique nela para ver o que está rodando, abrir o log ou reiniciar o agente.</li>
 <li><b>Bancos de dados:</b> o <b>SQL Server</b> da própria máquina (do 2012 ao 2025, inclusive o Express), pelo login do Windows ou por um login SQL, com o backup nativo do SQL Server; e MySQL, MariaDB, PostgreSQL e MongoDB instalados no Windows, pelo endereço <code>localhost</code>. O agente acha sozinho os programas de cada banco. O teste de restauração restaura cada banco num banco temporário da própria instância e o apaga.</li>
 <li><b>Restaurar entre Windows e Linux:</b> escolha uma pasta do agente de destino; o local original só vale entre máquinas do mesmo sistema.</li>
 </ul>
@@ -219,14 +219,14 @@ header.top nav a{padding:10px 12px}
 <li><b>Responsáveis (o sino):</b> quem recebe o aviso quando a máquina fica offline (depois de 15 minutos sem sinal) e quando volta, e tem essa máquina nos resumos dele. No mesmo sino, desmarque <b>Avisar quando este agente ficar offline</b> numa máquina desligada de propósito. Máquinas sem ninguém aparecem com <b>🔕 sem responsável</b>.</li>
 <li><b>Equipe:</b> o administrador move a máquina de equipe pelo botão de equipe. Os jobs e o histórico dela vão junto; os responsáveis e os avisos da equipe antiga saem (o painel avisa antes de salvar).</li>
 <li><b>Atualizar:</b> no Docker, baixe a imagem de novo e recrie o contêiner (as stacks usam a tag <code>:latest</code>); no pacote, <code>apt</code> ou <code>yum</code>; no Windows, o instalador novo por cima. O agente do pacote nunca é reiniciado no meio de um backup: ele passa para a versão nova quando termina. Atualize sempre o Server antes dos agentes.</li>
-<li><b>Matricular de novo:</b> se o agente foi excluído no painel, ou o Server foi reinstalado, gere um <b>Novo agente</b> e entregue o token novo à máquina (troque o <code>CORUJA_TOKEN</code> da stack ou o <code>TOKEN</code> do <code>/etc/coruja-agent/coruja-agent.conf</code>). O agente se matricula sozinho.</li>
+<li><b>Matricular de novo:</b> se o agente foi excluído no painel, ou o Server foi reinstalado, gere um <b>Novo agente</b> e entregue o token novo à máquina (troque o <code>BRITOBACKUP_TOKEN</code> da stack ou o <code>TOKEN</code> do <code>/etc/britobackup-agent/britobackup-agent.conf</code>). O agente se matricula sozinho.</li>
 </ul>
 
 <h2 id="storages">4. Storages</h2>
 <p>Em <b>Storages › Novo storage</b>, escolha o tipo. O storage nasce na equipe de quem o cadastrou (o administrador escolhe a equipe, ou nenhuma).</p>
 <h3>Nuvens</h3>
 <ul>
-<li><b>Google Drive:</b> escolha o provedor, abra o link e digite o código mostrado (<b>Prefiro usar um código</b>), ou autorize pela janela de login. O Coruja só enxerga os arquivos que ele mesmo cria na sua conta.</li>
+<li><b>Google Drive:</b> escolha o provedor, abra o link e digite o código mostrado (<b>Prefiro usar um código</b>), ou autorize pela janela de login. O BritoBackup só enxerga os arquivos que ele mesmo cria na sua conta.</li>
 <li><b>OneDrive e Dropbox:</b> autorize pela janela de login da Microsoft ou do Dropbox. A tela explica o passo a passo quando é preciso registrar um aplicativo próprio.</li>
 <li><b>Amazon S3 e compatíveis</b> (Wasabi, Backblaze B2, Cloudflare R2, MinIO): informe a chave de acesso. O storage é a conta; o bucket é escolhido em cada job. Cada parte enviada é conferida pelo próprio S3, sem baixar o arquivo de volta.</li>
 </ul>
@@ -260,20 +260,20 @@ header.top nav a{padding:10px 12px}
 <p>Marque as pastas e os arquivos no seletor (dá para marcar o <code>/</code> inteiro) e acrescente exclusões. As pastas do próprio agente aparecem trancadas e ficam de fora sozinhas. Duas escolhas importantes:</p>
 <ul>
 <li><b>Full + incrementais:</b> um backup completo no dia do full e, nos outros dias, só o que mudou. A retenção apaga semanas inteiras, sem deixar um incremental sem o full dele. O agente também faz um full fora do dia marcado se as origens mudarem ou se o último full tiver 7 dias ou mais.</li>
-<li><b>Formato:</b> <b>Compactado (.tar.gz)</b>, que vale em qualquer storage, ou <b>Pasta com os arquivos abertos</b>, em que cada execução é uma pasta com a árvore original, que dá para abrir e copiar sem o Coruja (só em storages de rede e pasta local). Nos incrementais em pasta, o que não mudou vira link físico para a pasta anterior.</li>
+<li><b>Formato:</b> <b>Compactado (.tar.gz)</b>, que vale em qualquer storage, ou <b>Pasta com os arquivos abertos</b>, em que cada execução é uma pasta com a árvore original, que dá para abrir e copiar sem o BritoBackup (só em storages de rede e pasta local). Nos incrementais em pasta, o que não mudou vira link físico para a pasta anterior.</li>
 <li><b>Gravar direto no storage</b> (storages de rede): o <code>.tar.gz</code> vai em fluxo para o storage, sem ocupar espaço no agente.</li>
 </ul>
 <h3>Banco de dados</h3>
 <p>MySQL, MariaDB, PostgreSQL e MongoDB, dentro de um contêiner Docker da máquina ou pela rede, e o <b>SQL Server</b> instalado numa máquina Windows (no agente Windows). Escolha os bancos (ou todos) e informe o usuário. O <b>Teste de restauração</b> vem ligado: a cada backup, o dump é restaurado num servidor de banco descartável, sem rede e apagado em seguida, e o número de tabelas é comparado com a origem (exige Docker na máquina do agente; no Windows, a restauração é feita num banco temporário da própria instância). No SQL Server, se faltar permissão ao login, o <b>Testar conexão</b> mostra o comando para dar a ela. Cada banco é salvo por conta própria: um banco com problema não impede os outros.</p>
 <h3 id="mikrotik">Roteador MikroTik</h3>
 <p>O agente acessa o roteador por SSH. Antes, crie no roteador um usuário só para o backup:</p>
-<pre>/user group add name=coruja-backup policy=ssh,ftp,read,write,policy,test,sensitive
-/user add name=coruja group=coruja-backup password=SENHA-FORTE</pre>
+<pre>/user group add name=britobackup policy=ssh,ftp,read,write,policy,test,sensitive
+/user add name=britobackup group=britobackup password=SENHA-FORTE</pre>
 <p>No job, informe o endereço, a porta SSH, o usuário e a senha (ou a chave), marque o que salvar (export <code>.rsc</code>, export com dados sensíveis e o <code>.backup</code> cifrado) e defina a senha do <code>.backup</code>. <b>Guarde essa senha</b>: sem ela, o <code>.backup</code> não restaura. Clique em <b>Testar conexão com o roteador</b> e confirme a impressão digital.</p>
 <h3>Várias etapas</h3>
 <p>Junta pastas, bancos e roteadores numa só agenda. As etapas rodam em sequência, na ordem da lista; uma etapa que falha não impede as seguintes. Cada etapa tem o seu arquivo, o seu histórico e aparece na página Restaurar como <b>Job - Etapa</b>.</p>
 <h3>Onde os backups ficam no storage</h3>
-<p>Com a pasta do job em branco, os backups vão para <code>Coruja Backup/&lt;agente&gt;/&lt;job&gt;/</code>, com nomes como <code>servidor1_arquivos_2026-12-14_00h-01m-00s</code>. Assim, vários servidores podem usar o mesmo storage sem misturar nada. Mudar a pasta de um job que já tem backups não move os antigos: prefira fazer isso num dia de full.</p>
+<p>Com a pasta do job em branco, os backups vão para <code>BritoBackup/&lt;agente&gt;/&lt;job&gt;/</code>, com nomes como <code>servidor1_arquivos_2026-12-14_00h-01m-00s</code>. Assim, vários servidores podem usar o mesmo storage sem misturar nada. Mudar a pasta de um job que já tem backups não move os antigos: prefira fazer isso num dia de full.</p>
 <h3>Ações na lista de jobs</h3>
 <ul>
 <li><b>Executar agora</b>, escolhendo full ou incremental.</li>
@@ -283,7 +283,7 @@ header.top nav a{padding:10px 12px}
 </ul>
 
 <h2 id="acompanhar">6. Painel e Histórico</h2>
-<figure class="tela-guia"><a href="/telas/painel.webp"><img src="/telas/painel.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Painel do Coruja Backup"></a><figcaption>O <b>Painel</b>: taxa de sucesso, execuções e volume por dia, saúde dos jobs e storages.</figcaption></figure>
+<figure class="tela-guia"><a href="/telas/painel.webp"><img src="/telas/painel.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Painel do BritoBackup"></a><figcaption>O <b>Painel</b>: taxa de sucesso, execuções e volume por dia, saúde dos jobs e storages.</figcaption></figure>
 <p>O <b>Painel</b> mostra a saúde de cada job, o que está rodando e sendo restaurado agora, os gráficos dos últimos dias e a ocupação dos storages.</p>
 <p>O <b>Histórico</b> tem as abas <b>Backups</b> e <b>Restaurações</b>, com filtros por servidor, job, estado e período. Cada execução mostra a fase em curso com barra, velocidade e tempo restante. Os estados:</p>
 <div class="tabela"><table><tr><th>Estado</th><th>O que significa</th></tr>
@@ -301,7 +301,7 @@ header.top nav a{padding:10px 12px}
 </ul>
 
 <h2 id="restaurar">7. Restaurar</h2>
-<figure class="tela-guia"><a href="/telas/restaurar.webp"><img src="/telas/restaurar.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Página Restaurar do Coruja Backup"></a><figcaption>A página <b>Restaurar</b>: o servidor, o que restaurar, a linha do tempo e os arquivos como estavam naquele momento.</figcaption></figure>
+<figure class="tela-guia"><a href="/telas/restaurar.webp"><img src="/telas/restaurar.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Página Restaurar do BritoBackup"></a><figcaption>A página <b>Restaurar</b>: o servidor, o que restaurar, a linha do tempo e os arquivos como estavam naquele momento.</figcaption></figure>
 <p>Na página <b>Restaurar</b> (operadores e administradores), escolha o servidor e o que restaurar. Na <b>Linha do tempo</b>, escolha o backup. Toda restauração fica no Histórico, aba <b>Restaurações</b>, com quem pediu, o quê, de onde, para onde, o andamento e o log.</p>
 <h3>Arquivos</h3>
 <ol class="passos">
@@ -312,7 +312,7 @@ header.top nav a{padding:10px 12px}
 <h3>Bancos de dados</h3>
 <p>Escolha os bancos do backup e como restaurar: por cima do original, com <b>outro nome</b> (ex.: <code>vendas</code> → <code>vendas_rest</code>, para conferir sem tocar no de produção), em <b>outro servidor de banco</b>, ou só gerar o dump (também para baixar).</p>
 <h3>MikroTik</h3>
-<p>Cada arquivo do backup do roteador pode ser baixado. O <code>.backup</code> e os <code>.rsc</code> têm <b>Restaurar no equipamento…</b> (administradores): <b>Carregar o .backup</b> (mesmo modelo; o roteador volta exatamente como estava e reinicia), <b>Zerar e aplicar o .rsc</b> (serve também para outro modelo; o usuário do Coruja é recriado antes) ou <b>Importar por cima</b> (num roteador já zerado). O destino pode ser o roteador do job ou outro, como o equipamento novo.</p>
+<p>Cada arquivo do backup do roteador pode ser baixado. O <code>.backup</code> e os <code>.rsc</code> têm <b>Restaurar no equipamento…</b> (administradores): <b>Carregar o .backup</b> (mesmo modelo; o roteador volta exatamente como estava e reinicia), <b>Zerar e aplicar o .rsc</b> (serve também para outro modelo; o usuário do BritoBackup é recriado antes) ou <b>Importar por cima</b> (num roteador já zerado). O destino pode ser o roteador do job ou outro, como o equipamento novo.</p>
 <h3>O servidor se perdeu</h3>
 <p>Se o job grava num storage, outro servidor restaura os backups dele. Com o servidor perdido desconectado, aparece <b>Restaurar por outro servidor</b>: escolha um agente conectado. Ele busca o backup no storage, confere o SHA-256 e restaura numa pasta, nos mesmos caminhos do original, num servidor de banco existente ou num <b>contêiner de banco novo</b>, criado na hora. Num storage de rede, o outro servidor precisa ter acesso a ele (ex.: a exportação NFS liberada para o IP dele).</p>
 
@@ -340,8 +340,8 @@ header.top nav a{padding:10px 12px}
 <h3>Active Directory</h3>
 <p>Em <b>Active Directory</b>, informe o servidor, o domínio e uma conta de consulta (de preferência uma conta de serviço), clique em <b>Testar conexão</b> e dê os perfis a grupos ou usuários. Em cada permissão, escolha também as equipes. As pessoas entram com <code>usuario</code>, <code>DOMINIO\usuario</code> ou <code>usuario@dominio</code> e a senha do Windows. <b>Conferir o acesso de um usuário</b> mostra o perfil que ele receberia e por quê.</p>
 <h3>Login da empresa (OAuth / OpenID Connect)</h3>
-<p>Há modelos prontos para <b>AD FS</b>, <b>Microsoft Entra ID</b>, <b>Google</b> e <b>Keycloak</b>, e qualquer outro provedor OpenID Connect funciona. A pessoa digita o usuário e a senha da empresa na própria tela de login do Coruja; se a conta usa o MFA do provedor (ou é Google), aparece o botão <b>Entrar com…</b>. Use <b>Testar login</b> para ver os grupos que o provedor manda e dar os perfis e as equipes a eles. A cada login, a pessoa recebe a soma das permissões dos grupos dela.</p>
-<figure class="tela-guia"><a href="/telas/sso.webp"><img src="/telas/sso.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Login da empresa na tela de entrada do Coruja Backup"></a><figcaption>O login da empresa na própria tela de entrada.</figcaption></figure>
+<p>Há modelos prontos para <b>AD FS</b>, <b>Microsoft Entra ID</b>, <b>Google</b> e <b>Keycloak</b>, e qualquer outro provedor OpenID Connect funciona. A pessoa digita o usuário e a senha da empresa na própria tela de login do BritoBackup; se a conta usa o MFA do provedor (ou é Google), aparece o botão <b>Entrar com…</b>. Use <b>Testar login</b> para ver os grupos que o provedor manda e dar os perfis e as equipes a eles. A cada login, a pessoa recebe a soma das permissões dos grupos dela.</p>
+<figure class="tela-guia"><a href="/telas/sso.webp"><img src="/telas/sso.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Login da empresa na tela de entrada do BritoBackup"></a><figcaption>O login da empresa na própria tela de entrada.</figcaption></figure>
 
 <h2 id="administracao">10. Segurança, auditoria e aparência</h2>
 <ul>
@@ -352,24 +352,24 @@ header.top nav a{padding:10px 12px}
 </ul>
 
 <h2 id="manutencao">11. Manutenção do Server</h2>
-<h3>Faça backup do próprio Coruja</h3>
-<p>O Server guarda tudo no banco MySQL e na pasta <code>/srv/coruja-server/data</code>. Faça backup dos dois. O mais fácil é um job do próprio Coruja, com o agente que vem com o Server: uma etapa para o banco <code>corujabackup</code> e outra para a pasta de dados, gravados num storage fora da máquina.</p>
+<h3>Faça backup do próprio BritoBackup</h3>
+<p>O Server guarda tudo no banco MySQL e na pasta <code>/srv/britobackup-server/data</code>. Faça backup dos dois. O mais fácil é um job do próprio BritoBackup, com o agente que vem com o Server: uma etapa para o banco <code>britobackup</code> e outra para a pasta de dados, gravados num storage fora da máquina.</p>
 <p class="alerta-guia"><b>Guarde uma cópia do <code>secrets/secret.key</code> em lugar seguro, separado.</b> Ele cifra as senhas e os tokens guardados no banco. Sem ele, as nuvens, os remetentes e as senhas de bancos e storages precisam ser cadastrados de novo. A pasta <code>tls/</code>, ao lado, tem o certificado que os agentes conhecem.</p>
 <h3>Atualizar</h3>
 <pre>docker compose -f docker-compose.server.yml pull
 docker compose -f docker-compose.server.yml up -d</pre>
-<p>Faça o backup do banco antes e prefira um horário sem backups rodando. As atualizações do banco são automáticas. Depois do Server, atualize os agentes. As novidades de cada versão estão nas <a href="https://github.com/AprendendoLinux/corujabackup/releases" target="_blank" rel="noopener noreferrer">releases</a>.</p>
+<p>Faça o backup do banco antes e prefira um horário sem backups rodando. As atualizações do banco são automáticas. Depois do Server, atualize os agentes. As novidades de cada versão estão nas <a href="https://github.com/ryver/BritoBackup/releases" target="_blank" rel="noopener noreferrer">releases</a>.</p>
 <h3>Perdi a senha do administrador ou o autenticador</h3>
 <p>Na máquina do Server:</p>
-<pre>docker exec -it corujabackup-server coruja-server admin reset-password -user admin -disable-2fa</pre>
-<p>A nova senha é pedida no terminal, as sessões do usuário são encerradas e a ação vai para a auditoria. Para criar outro administrador: <code>coruja-server admin create-admin -user novo.admin</code>.</p>
+<pre>docker exec -it britobackup-server britobackup-server admin reset-password -user admin -disable-2fa</pre>
+<p>A nova senha é pedida no terminal, as sessões do usuário são encerradas e a ação vai para a auditoria. Para criar outro administrador: <code>britobackup-server admin create-admin -user novo.admin</code>.</p>
 <h3>Recuperar o Server inteiro</h3>
 <p>Suba o MySQL e restaure o dump, restaure a pasta de dados (ao menos o <code>secret.key</code> e a pasta <code>tls/</code>) e suba o Server, na mesma versão ou mais nova. Os agentes reconectam sozinhos e entregam os resultados que ficaram guardados neles.</p>
 
 <h2 id="problemas">12. Problemas comuns</h2>
 <div class="tabela"><table><tr><th>O que aparece</th><th>O que fazer</th></tr>
 <tr><td>Agente offline, com <b>tempo esgotado</b></td><td>Libere a porta do agente no firewall da máquina (e no redirecionamento de portas, se houver) e confira o endereço do agente na página Agentes.</td></tr>
-<tr><td>Agente offline, com <b>conexão recusada</b></td><td>O agente não está rodando ou a porta não foi publicada. Veja <code>docker logs corujabackup-agent</code> ou <code>journalctl -u coruja-agent</code>.</td></tr>
+<tr><td>Agente offline, com <b>conexão recusada</b></td><td>O agente não está rodando ou a porta não foi publicada. Veja <code>docker logs britobackup-agent</code> ou <code>journalctl -u britobackup-agent</code>.</td></tr>
 <tr><td>"o certificado do Server não confere" ou "o Server recusou a credencial"</td><td>Gere um <b>Novo agente</b> e entregue o token novo à máquina: ela se matricula de novo sozinha.</td></tr>
 <tr><td>Backup <b>com aviso</b>: "falhou a cópia em …"</td><td>O principal está bom. Corrija o storage da cópia e use <b>Reenviar à cópia</b> no detalhe da execução.</td></tr>
 <tr><td>Nuvem em <b>Erro</b></td><td><b>Reautorizar</b>, na página Storages.</td></tr>
@@ -380,9 +380,9 @@ docker compose -f docker-compose.server.yml up -d</pre>
 <tr><td>Login da empresa recusado</td><td><b>Testar login</b> no provedor mostra o que foi enviado e o motivo. O AD FS e o Entra ID esperam <code>usuario@dominio</code>.</td></tr>
 <tr><td>Um banco com uma view quebrada</td><td>O banco é salvo sem a view, com aviso. O bloco <b>O que fazer</b> diz qual view corrigir na origem.</td></tr>
 <tr><td>Muitas execuções <b>Puladas</b></td><td>Um backup grande atravessa o horário seguinte: espace os horários do job.</td></tr></table></div>
-<p>Não achou? Abra uma <a href="https://github.com/AprendendoLinux/corujabackup/issues" target="_blank" rel="noopener noreferrer">issue no GitHub</a>. Os problemas já encontrados no uso real, com a causa e a correção, estão nas <a href="/correcoes">correções</a>.</p>
+<p>Não achou? Abra uma <a href="https://github.com/ryver/BritoBackup/issues" target="_blank" rel="noopener noreferrer">issue no GitHub</a>. Os problemas já encontrados no uso real, com a causa e a correção, estão nas <a href="/correcoes">correções</a>.</p>
 </div></main>
-<footer class="pe"><div class="wrap"><img src="/coruja-120.png" alt=""><span>Coruja Backup - Versão 0.0.99 - Desenvolvido por <a href="https://henrique.tec.br" target="_blank" rel="noopener noreferrer">Henrique Fagundes</a></span>
-<nav><a href="/guia">Guia de uso</a><a href="/correcoes">Correções</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos de serviço</a><a href="https://github.com/AprendendoLinux/corujabackup" target="_blank" rel="noopener noreferrer">Código-fonte (MIT)</a></nav></div></footer>
+<footer class="pe"><div class="wrap"><img src="/britobackup-120.png" alt=""><span>BritoBackup - Versão 0.0.99 - Desenvolvido por <a href="https://henrique.tec.br" target="_blank" rel="noopener noreferrer">Henrique Fagundes</a></span>
+<nav><a href="/guia">Guia de uso</a><a href="/correcoes">Correções</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos de serviço</a><a href="https://github.com/ryver/BritoBackup" target="_blank" rel="noopener noreferrer">Código-fonte (MIT)</a></nav></div></footer>
 <script src="/site.js" defer></script>
 </body></html>

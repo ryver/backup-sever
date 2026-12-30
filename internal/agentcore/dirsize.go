@@ -55,7 +55,7 @@ func DirSize(ctx context.Context, base string, req SizeRequest, allowed []string
 		return SizeResult{}, errors.New("caminho inválido")
 	}
 	if !leadsToAllowed(allowed, logical) {
-		return SizeResult{}, fmt.Errorf("o caminho %q não é permitido por este agente (CORUJA_ALLOWED_PATHS)", logical)
+		return SizeResult{}, fmt.Errorf("o caminho %q não é permitido por este agente (BRITOBACKUP_ALLOWED_PATHS)", logical)
 	}
 	key := base + "\x00" + logical
 	sizer.mu.Lock()

@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
 )
 
 // NewServerOptions descreve o servidor de banco a criar.
@@ -106,7 +106,7 @@ func NewServer(ctx context.Context, dk *dockerapi.Client, o NewServerOptions, h 
 	}
 	opts := dockerapi.CreateOptions{Image: image, Env: env, Name: o.Name, Network: "bridge", Restart: "unless-stopped",
 		Binds:  []string{o.Name + "-dados:" + dataDir(o.Engine, image)},
-		Labels: map[string]string{"coruja.restored": "1", "coruja.engine": o.Engine}}
+		Labels: map[string]string{"britobackup.restored": "1", "britobackup.engine": o.Engine}}
 	if o.Port > 0 {
 		opts.Ports = map[string]int{defaultPort(o.Engine): o.Port}
 	}

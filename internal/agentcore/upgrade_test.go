@@ -18,7 +18,7 @@ func TestAtualizacaoEsperaOBackupTerminar(t *testing.T) {
 	dir := t.TempDir()
 	st, _ := NewState(t.TempDir())
 	c := New(Config{HostRoot: t.TempDir(), BackupDir: t.TempDir()}, st, slog.New(slog.NewTextHandler(io.Discard, nil)))
-	exe := filepath.Join(t.TempDir(), "coruja-agent")
+	exe := filepath.Join(t.TempDir(), "britobackup-agent")
 	os.WriteFile(exe, []byte("versão 1"), 0o755)
 
 	var restarted atomic.Bool

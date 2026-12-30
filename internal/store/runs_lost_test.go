@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/testutil"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/testutil"
 )
 
 // O caso do tokio em 09/12/2026: o canal caiu durante a etapa de arquivos, o agente reconectou em 2 s listando só o job

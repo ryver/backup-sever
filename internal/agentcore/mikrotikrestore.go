@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/mikrotik"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/mikrotik"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // ArchiveMember é um arquivo de dentro de um backup.
@@ -214,7 +214,7 @@ func (c *Core) restoreMikrotik(ctx context.Context, act *pb.AgentAction, al *act
 			pw = job.BackupPassword
 		}
 		step("enviando " + mr.File)
-		name, err := r.Upload("coruja-restaurar-"+stamp+".backup", data)
+		name, err := r.Upload("britobackup-restaurar-"+stamp+".backup", data)
 		if err != nil {
 			return err
 		}
@@ -227,7 +227,7 @@ func (c *Core) restoreMikrotik(ctx context.Context, act *pb.AgentAction, al *act
 		cleanup = nil // o roteador já está reiniciando: o arquivo fica (é pequeno; o próximo backup não o inclui)
 	case mikrotik.ModeImport:
 		step("enviando " + mr.File)
-		name, err := r.Upload("coruja-restaurar-"+stamp+".rsc", data)
+		name, err := r.Upload("britobackup-restaurar-"+stamp+".rsc", data)
 		if err != nil {
 			return err
 		}
@@ -242,7 +242,7 @@ func (c *Core) restoreMikrotik(ctx context.Context, act *pb.AgentAction, al *act
 		return c.mikrotikDone(al, info, before)
 	case mikrotik.ModeResetApply:
 		step("enviando os scripts")
-		ex, err := r.Upload("coruja-export-"+stamp+".rsc", mikrotik.ExportScript(data))
+		ex, err := r.Upload("britobackup-export-"+stamp+".rsc", mikrotik.ExportScript(data))
 		if err != nil {
 			return err
 		}
@@ -261,12 +261,12 @@ func (c *Core) restoreMikrotik(ctx context.Context, act *pb.AgentAction, al *act
 			if err != nil {
 				return err
 			}
-			if pub, err = r.Upload("coruja-chave-"+stamp+".pub", key); err != nil {
+			if pub, err = r.Upload("britobackup-chave-"+stamp+".pub", key); err != nil {
 				return err
 			}
 			cleanup = append(cleanup, pub)
 		}
-		self := "coruja-restaurar-" + stamp + ".rsc"
+		self := "britobackup-restaurar-" + stamp + ".rsc"
 		sc, err := r.Upload(self, mikrotik.AccessScript(access, group, pub, ex, path.Base(self), conn))
 		if err != nil {
 			return err
@@ -309,7 +309,7 @@ func (c *Core) restoreMikrotik(ctx context.Context, act *pb.AgentAction, al *act
 			return fmt.Errorf("o roteador voltou, mas não foi possível conferir a configuração: %w", err)
 		}
 		defer rr.Close()
-		if err := rr.ScriptDone(ctx, "coruja-restaurar-"+stamp+".rsc", 6*time.Minute); err != nil {
+		if err := rr.ScriptDone(ctx, "britobackup-restaurar-"+stamp+".rsc", 6*time.Minute); err != nil {
 			return err
 		}
 		fails := rr.ScriptFailures()

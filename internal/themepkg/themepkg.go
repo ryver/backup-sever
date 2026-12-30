@@ -1,4 +1,4 @@
-// Package themepkg lê, valida e empacota pacotes de tema (.zip) do Coruja Backup.
+// Package themepkg lê, valida e empacota pacotes de tema (.zip) do BritoBackup.
 //
 // Um pacote é um .zip PLANO (sem pastas) com um theme.json e, opcionalmente, logos e uma pré-visualização.
 // Veja docs/TEMAS.md para o formato completo.
@@ -176,7 +176,7 @@ func Read(data []byte) (*Package, error) {
 		return nil, errors.New("theme.json: \"id\" deve ter 2 a 30 caracteres: letras minúsculas, números e hífen")
 	}
 	switch m.ID {
-	case "coruja", "noturno", "floresta", "floresta-escuro", "oceano", "oceano-escuro", "grafite", "grafite-escuro", "bordo", "bordo-escuro", "terracota", "terracota-escuro", "onix", "ametista", "preto-verde":
+	case "britobackup", "noturno", "floresta", "floresta-escuro", "oceano", "oceano-escuro", "grafite", "grafite-escuro", "bordo", "bordo-escuro", "terracota", "terracota-escuro", "onix", "ametista", "preto-verde":
 		return nil, errors.New("theme.json: esse \"id\" é de um tema embutido")
 	}
 	m.Name = strings.TrimSpace(m.Name)

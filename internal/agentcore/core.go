@@ -15,13 +15,13 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/sched"
-	"github.com/AprendendoLinux/corujabackup/internal/uploader"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/sched"
+	"github.com/ryver/BritoBackup/internal/uploader"
 )
 
 const (
@@ -106,7 +106,7 @@ type UploadFn func(ctx context.Context, spec *pb.JobSpec, runUID string, res Res
 func New(cfg Config, st *State, log *slog.Logger) *Core {
 	c := &Core{cfg: cfg, st: st, log: log, now: time.Now, queue: make(chan runReq, 64),
 		jobs: map[int64]*pb.JobSpec{}, lastFire: st.LoadLastFire(), running: map[string]func(bool){}, preCancel: map[string]bool{}, busyJobs: map[int64]bool{},
-		active: map[string]bool{}, lastProg: map[string]Result{}, actions: map[string]bool{}, docker: dockerapi.New(os.Getenv("CORUJA_DOCKER_SOCKET")), waiters: map[string]chan *pb.ServerMessage{}, httpc: &httpClientHolder{}}
+		active: map[string]bool{}, lastProg: map[string]Result{}, actions: map[string]bool{}, docker: dockerapi.New(os.Getenv("BRITOBACKUP_DOCKER_SOCKET")), waiters: map[string]chan *pb.ServerMessage{}, httpc: &httpClientHolder{}}
 	c.upload = c.uploadToCloud
 	for _, j := range st.LoadJobs() {
 		c.jobs[j.JobId] = j
@@ -1050,13 +1050,13 @@ func ContainerAllowed(patterns []string, name string) bool {
 func (c *Core) policyCheck(spec *pb.JobSpec) error {
 	if spec.Kind == "database" {
 		if spec.Db != nil && spec.Db.Mode == "docker" && !ContainerAllowed(c.cfg.AllowedContainers, spec.Db.Container) {
-			return fmt.Errorf("este agente não tem permissão para acessar o contêiner %q (CORUJA_ALLOWED_CONTAINERS)", spec.Db.Container)
+			return fmt.Errorf("este agente não tem permissão para acessar o contêiner %q (BRITOBACKUP_ALLOWED_CONTAINERS)", spec.Db.Container)
 		}
 		return nil
 	}
 	for _, p := range spec.Paths {
 		if !PathAllowed(c.cfg.AllowedPaths, p) {
-			return fmt.Errorf("o caminho %q não é permitido por este agente (CORUJA_ALLOWED_PATHS)", p)
+			return fmt.Errorf("o caminho %q não é permitido por este agente (BRITOBACKUP_ALLOWED_PATHS)", p)
 		}
 	}
 	return nil

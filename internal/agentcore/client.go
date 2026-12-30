@@ -26,10 +26,10 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
-	"github.com/AprendendoLinux/corujabackup/internal/enroll"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/tlsutil"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/enroll"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/tlsutil"
+	"github.com/ryver/BritoBackup/internal/version"
 )
 
 // Credentials é o que o agente guarda depois de matriculado (arquivo agent.json, permissão 600).
@@ -48,7 +48,7 @@ type ListenConfig struct {
 	Addr      string // ex.: ":23847"
 	Token     string // token de matrícula (só na primeira vez)
 	TokenFile string // arquivo de onde veio o token (agente local do Server): relido a cada conexão até a matrícula
-	// TokenRead, se definido, substitui TokenFile: relê o token (ex.: TOKEN do coruja-agent.conf do pacote); TokenWhere
+	// TokenRead, se definido, substitui TokenFile: relê o token (ex.: TOKEN do britobackup-agent.conf do pacote); TokenWhere
 	// diz de onde, para o log.
 	TokenRead  func() string
 	TokenWhere string
@@ -159,7 +159,7 @@ func Listen(ctx context.Context, log *slog.Logger, cfg ListenConfig, st *Credent
 			if cs := tc.ConnectionState(); len(cs.PeerCertificates) > 0 {
 				peer = tlsutil.FingerprintDER(cs.PeerCertificates[0].Raw)
 			}
-			cc, err := grpc.NewClient("passthrough:///coruja-server",
+			cc, err := grpc.NewClient("passthrough:///britobackup-server",
 				grpc.WithTransportCredentials(insecure.NewCredentials()), // o TLS (com pinning) já foi feito acima, nesta mesma conexão
 				grpc.WithContextDialer(oneShot(tc)),
 				grpc.WithKeepaliveParams(keepalive.ClientParameters{Time: 30 * time.Second, Timeout: 10 * time.Second, PermitWithoutStream: true}))

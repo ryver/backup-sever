@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // streamRun envia, por SSE (Server-Sent Events), o log e o andamento de uma execução ao vivo. Termina sozinho quando a

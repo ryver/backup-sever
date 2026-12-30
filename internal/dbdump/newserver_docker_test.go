@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
 )
 
 // newServerFor cria o servidor novo e garante a limpeza (contêiner e volume de dados).
@@ -48,7 +48,7 @@ func TestServidorNovoMySQL(t *testing.T) {
 	if err != nil {
 		t.Fatalf("%v\n%s", err, strings.Join(lg.lines, "\n"))
 	}
-	name := fmt.Sprintf("coruja-teste-novo-%d", os.Getpid())
+	name := fmt.Sprintf("britobackup-teste-novo-%d", os.Getpid())
 	cfg := newServerFor(t, dk, NewServerOptions{Engine: EngineMySQL, Version: out.Version, Name: name, Password: "senha-forte-do-teste"}, &lg)
 	if cfg.Container != name || cfg.User != "root" {
 		t.Fatalf("configuração do servidor novo: %+v", cfg)
@@ -105,7 +105,7 @@ func TestServidorNovoPostgres(t *testing.T) {
 	if err != nil {
 		t.Fatalf("%v\n%s", err, strings.Join(lg.lines, "\n"))
 	}
-	name := fmt.Sprintf("coruja-teste-pg-%d", os.Getpid())
+	name := fmt.Sprintf("britobackup-teste-pg-%d", os.Getpid())
 	cfg := newServerFor(t, dk, NewServerOptions{Engine: EnginePostgres, Version: out.Version, Name: name, Password: "senha-forte-do-teste"}, &lg)
 	nr := DockerRunner{C: dk, Container: name}
 	for _, f := range out.Files {

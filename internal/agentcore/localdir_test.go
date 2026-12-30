@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 func mk(t *testing.T, root string, paths ...string) {
@@ -70,7 +70,7 @@ func TestEscolhaDaPastaLocalComEspaco(t *testing.T) {
 			t.Errorf("%s deveria ser recusado", p)
 		}
 	}
-	// CORUJA_BACKUP_ROOTS limita onde se pode gravar
+	// BRITOBACKUP_BACKUP_ROOTS limita onde se pode gravar
 	r, err = BrowseDisk(root, "/", []string{"/mnt/dados"})
 	if err != nil || !slices.Equal(names(r), []string{"mnt/"}) {
 		t.Fatalf("%v %v", err, names(r))

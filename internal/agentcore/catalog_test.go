@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // Cadeia full + 2 incrementais com catálogo: navegar, versões de um arquivo e restaurar só o escolhido (numa pasta e
@@ -132,7 +132,7 @@ func TestCatalogoNavegarVersoesERestaurar(t *testing.T) {
 	}
 	ents, _ := os.ReadDir(src)
 	for _, e := range ents {
-		if strings.Contains(e.Name(), "coruja-restaurando") {
+		if strings.Contains(e.Name(), "britobackup-restaurando") {
 			t.Fatal("sobrou temporário da restauração")
 		}
 	}

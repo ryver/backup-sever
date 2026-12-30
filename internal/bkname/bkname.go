@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/slug"
+	"github.com/ryver/BritoBackup/internal/slug"
 )
 
 // IncSuffix e ManualSuffix marcam, no nome novo, um backup incremental e um full pedido à mão ("Executar agora › Full").

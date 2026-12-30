@@ -16,13 +16,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/dbdump"
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
-	"github.com/AprendendoLinux/corujabackup/internal/mikrotik"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
 	"github.com/klauspost/compress/gzip"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/dbdump"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/mikrotik"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -473,7 +473,7 @@ func (c *Core) rpc(ctx context.Context, m *pb.Rpc) ([]byte, error) {
 		}
 		cfg := DBConfigFrom(&d)
 		if cfg.Mode == "docker" && !ContainerAllowed(c.cfg.AllowedContainers, cfg.Container) {
-			return nil, fmt.Errorf("este agente não tem permissão para acessar o contêiner %q (CORUJA_ALLOWED_CONTAINERS)", cfg.Container)
+			return nil, fmt.Errorf("este agente não tem permissão para acessar o contêiner %q (BRITOBACKUP_ALLOWED_CONTAINERS)", cfg.Container)
 		}
 		tctx, cancel := context.WithTimeout(ctx, 60*time.Second)
 		defer cancel()

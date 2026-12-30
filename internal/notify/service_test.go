@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/report"
-	"github.com/AprendendoLinux/corujabackup/internal/secrets"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/testutil"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/report"
+	"github.com/ryver/BritoBackup/internal/secrets"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/testutil"
 )
 
 const tgToken = "123456:ABCDEFGHIJKLMNOPQRSTUVWX"
@@ -310,7 +310,7 @@ func TestAgenteOfflineSemAvisoQuandoDesligadoDeProposito(t *testing.T) {
 	if n := len(srv.Messages()); n != 0 {
 		t.Fatalf("desligado de propósito não avisa: %d", n)
 	}
-	d, err := Collect(ctx, r.st, report.Brand{Name: "Coruja"}, r.now, time.UTC)
+	d, err := Collect(ctx, r.st, report.Brand{Name: "BritoBackup"}, r.now, time.UTC)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -434,7 +434,7 @@ func TestResumoSemExecucaoPulada(t *testing.T) {
 	if n != 1 {
 		t.Fatalf("a pulada devia estar gravada: %d", n)
 	}
-	d, err := Collect(ctx, r.st, report.Brand{Name: "Coruja"}, r.now.Add(time.Minute), time.UTC)
+	d, err := Collect(ctx, r.st, report.Brand{Name: "BritoBackup"}, r.now.Add(time.Minute), time.UTC)
 	if err != nil {
 		t.Fatal(err)
 	}

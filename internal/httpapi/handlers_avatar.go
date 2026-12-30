@@ -9,8 +9,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
-	"github.com/AprendendoLinux/corujabackup/internal/themepkg"
+	"github.com/ryver/BritoBackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/themepkg"
 )
 
 const maxAvatarBytes = 2 << 20 // a foto enviada; a guardada é reduzida para 256×256 em JPEG

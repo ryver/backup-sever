@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud"
 )
 
 const (
@@ -40,7 +40,7 @@ func cleanOrigin(raw string) (string, string) {
 		return "", "endereço inválido: use https://seu-dominio"
 	}
 	if (u.Path != "" && u.Path != "/") || u.RawQuery != "" || u.Fragment != "" {
-		return "", "use só o endereço do site, sem caminho depois do domínio (ex.: https://corujabackup.com.br)"
+		return "", "use só o endereço do site, sem caminho depois do domínio (ex.: https://britobackup.com.br)"
 	}
 	return u.Scheme + "://" + u.Host, ""
 }
@@ -121,7 +121,7 @@ func (s *Server) testBroker(w http.ResponseWriter, r *http.Request, _ *ctxUser) 
 		case resp.StatusCode != 200:
 			problems = append(problems, page+": respondeu "+resp.Status)
 		case !strings.Contains(string(body), "oauth-callback.js"):
-			problems = append(problems, page+": a página não é a de retorno do login do Coruja Backup")
+			problems = append(problems, page+": a página não é a de retorno do login do BritoBackup")
 		}
 	}
 	if len(problems) > 0 {

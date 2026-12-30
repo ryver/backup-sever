@@ -1,32 +1,32 @@
-# Coruja Backup · Agente
+# BritoBackup · Agente
 # Cadastre o agente na interface (Agentes > Novo agente: nome, IP e porta). Ela gera o token (vale uma vez) e esta stack pronta.
 # O Server conecta no agente pela porta publicada abaixo: libere-a no firewall da máquina.
 services:
   agent:
-    image: ghcr.io/aprendendolinux/corujabackup-agent:latest
-    container_name: corujabackup-agent
+    image: ghcr.io/ryver/britobackup-agent:latest
+    container_name: britobackup-agent
     restart: always
     labels:
       # Watchtower (com WATCHTOWER_LIFECYCLE_HOOKS=true): não atualiza o agente no meio de um backup ou restauração
-      com.centurylinklabs.watchtower.lifecycle.pre-update: "/usr/local/bin/coruja-agent ocupado"
+      com.centurylinklabs.watchtower.lifecycle.pre-update: "/usr/local/bin/britobackup-agent ocupado"
     ports:
       - "23847:23847"                        # o Server conecta aqui (a porta da esquerda é a cadastrada na interface)
     environment:
-      CORUJA_TOKEN: "TOKEN_GERADO_NA_INTERFACE"
-      CORUJA_HOST_ROOT: "/host"          # o servidor, como o agente o enxerga (veja o volume abaixo)
+      BRITOBACKUP_TOKEN: "TOKEN_GERADO_NA_INTERFACE"
+      BRITOBACKUP_HOST_ROOT: "/host"          # o servidor, como o agente o enxerga (veja o volume abaixo)
       # Defesa em profundidade (opcional, recomendado): o agente só executa o que estas listas permitirem,
       # mesmo que o Server (ou quem o controle) peça outra coisa. Vazio = sem restrição.
-      # CORUJA_ALLOWED_PATHS: "/etc,/srv,/home"          # pastas que podem ser salvas
-      # CORUJA_ALLOWED_CONTAINERS: "db-*,mongo"          # contêineres de banco em que o dump pode rodar
-      # CORUJA_BACKUP_ROOTS: "/mnt,/srv/backups"         # onde o painel pode mandar gravar o backup local
+      # BRITOBACKUP_ALLOWED_PATHS: "/etc,/srv,/home"          # pastas que podem ser salvas
+      # BRITOBACKUP_ALLOWED_CONTAINERS: "db-*,mongo"          # contêineres de banco em que o dump pode rodar
+      # BRITOBACKUP_BACKUP_ROOTS: "/mnt,/srv/backups"         # onde o painel pode mandar gravar o backup local
     volumes:
-      - /srv/coruja-agente:/var/lib/coruja-agent   # credencial do agente, agenda local e fila de resultados (fica fora dos backups)
+      - /srv/britobackup-agente:/var/lib/britobackup-agent   # credencial do agente, agenda local e fila de resultados (fica fora dos backups)
       - /:/host:ro                         # tudo o que o agente pode salvar, SOMENTE LEITURA (restrinja às pastas necessárias, se preferir)
       # Grava o backup local na pasta escolhida no painel. Atenção: dá ao agente permissão de GRAVAÇÃO no servidor. Para
-      # limitar onde ele pode gravar, use CORUJA_BACKUP_ROOTS; para não conceder a permissão, remova a linha (o backup
+      # limitar onde ele pode gravar, use BRITOBACKUP_BACKUP_ROOTS; para não conceder a permissão, remova a linha (o backup
       # local fica então na pasta padrão abaixo).
       - /:/host-rw
-      - /srv/coruja-backups:/backups       # pasta de backups padrão do agente (o agente a deixa fora da origem)
+      - /srv/britobackups:/backups       # pasta de backups padrão do agente (o agente a deixa fora da origem)
       # Storages NFS, SMB, SFTP, FTP e "pasta local" (outro disco, iSCSI, USB) são configurados só na interface: nada a montar aqui.
       # OBRIGATÓRIO: acesso ao Docker (dumps dentro dos contêineres de banco e teste de restauração em contêineres
       # descartáveis). Dá ao agente controle total do Docker do servidor; sem ele o agente não sobe.

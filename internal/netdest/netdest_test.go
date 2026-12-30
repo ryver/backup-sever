@@ -63,7 +63,7 @@ func exercise(t *testing.T, c Config, env Env) {
 	} else {
 		t.Logf("espaço do %s: %d de %d livres", c.Type, free, total)
 	}
-	folder := "Coruja Backup/servidor ção/job-" + c.Type + "-" + time.Now().Format("150405.000")
+	folder := "BritoBackup/servidor ção/job-" + c.Type + "-" + time.Now().Format("150405.000")
 	var last, lastSHA, lastPath string
 	for i, stamp := range []string{"20260101-010101", "20260102-010101", "20260103-010101"} {
 		src, sha := localFile(t, 3<<20+i*1000)
@@ -99,7 +99,7 @@ func exercise(t *testing.T, c Config, env Env) {
 	if dirs, err := Folders(ctx, c, env, strings.TrimSuffix(parent, "/")); err != nil || !slices.Contains(dirs, leaf) {
 		t.Fatalf("subpastas de %q: %v %v", parent, dirs, err)
 	}
-	if dirs, err := Folders(ctx, c, env, ""); err != nil || !slices.Contains(dirs, "Coruja Backup") {
+	if dirs, err := Folders(ctx, c, env, ""); err != nil || !slices.Contains(dirs, "BritoBackup") {
 		t.Fatalf("subpastas da pasta base: %v %v", dirs, err)
 	}
 	if dirs, err := Folders(ctx, c, env, folder); err != nil || len(dirs) != 0 {
@@ -200,9 +200,9 @@ func TestDestinoPastaEscolhida(t *testing.T) {
 	}
 }
 
-// TestNFSReal: CORUJA_TEST_NFS=host:porta:/exportação (porta vazia = portmapper).
+// TestNFSReal: BRITOBACKUP_TEST_NFS=host:porta:/exportação (porta vazia = portmapper).
 func TestNFSReal(t *testing.T) {
-	parts := strings.SplitN(netHost(t, "CORUJA_TEST_NFS"), ":", 3)
+	parts := strings.SplitN(netHost(t, "BRITOBACKUP_TEST_NFS"), ":", 3)
 	if len(parts) != 3 {
 		t.Fatal("formato: host:porta:/exportação")
 	}
@@ -210,8 +210,8 @@ func TestNFSReal(t *testing.T) {
 	if parts[1] != "" {
 		port, _ = strconv.Atoi(parts[1])
 	}
-	c := Config{Type: TypeNFS, Host: parts[0], Port: port, Export: parts[2], BasePath: path.Join(os.Getenv("CORUJA_TEST_NFS_BASE"), "base")}
-	if v := os.Getenv("CORUJA_TEST_NFS_UID"); v != "" { // com root_squash: o dono da pasta de teste
+	c := Config{Type: TypeNFS, Host: parts[0], Port: port, Export: parts[2], BasePath: path.Join(os.Getenv("BRITOBACKUP_TEST_NFS_BASE"), "base")}
+	if v := os.Getenv("BRITOBACKUP_TEST_NFS_UID"); v != "" { // com root_squash: o dono da pasta de teste
 		n, _ := strconv.Atoi(v)
 		c.UID, c.GID = &n, &n
 	}
@@ -248,24 +248,24 @@ func netHost(t *testing.T, env string) string {
 }
 
 func TestSFTPReal(t *testing.T) {
-	exercise(t, Config{Type: TypeSFTP, Host: netHost(t, "CORUJA_TEST_SFTP"), User: "coruja", Password: "s3nh@-forte", BasePath: "upload/base"}, Env{})
+	exercise(t, Config{Type: TypeSFTP, Host: netHost(t, "BRITOBACKUP_TEST_SFTP"), User: "britobackup", Password: "s3nh@-forte", BasePath: "upload/base"}, Env{})
 }
 
 func TestFTPReal(t *testing.T) {
-	h := netHost(t, "CORUJA_TEST_FTP")
+	h := netHost(t, "BRITOBACKUP_TEST_FTP")
 	t.Run("ftps", func(t *testing.T) {
-		exercise(t, Config{Type: TypeFTP, Host: h, User: "coruja", Password: "s3nh@-forte", TLS: TLSExplicit, SkipVerify: true, BasePath: "base"}, Env{})
-		if _, err := Test(context.Background(), Config{Type: TypeFTP, Host: h, User: "coruja", Password: "s3nh@-forte", TLS: TLSExplicit}, Env{}); err == nil {
+		exercise(t, Config{Type: TypeFTP, Host: h, User: "britobackup", Password: "s3nh@-forte", TLS: TLSExplicit, SkipVerify: true, BasePath: "base"}, Env{})
+		if _, err := Test(context.Background(), Config{Type: TypeFTP, Host: h, User: "britobackup", Password: "s3nh@-forte", TLS: TLSExplicit}, Env{}); err == nil {
 			t.Fatal("certificado autoassinado sem 'ignorar verificação' deveria falhar")
 		}
 	})
 	t.Run("sem-tls", func(t *testing.T) {
-		exercise(t, Config{Type: TypeFTP, Host: h, User: "coruja", Password: "s3nh@-forte", TLS: TLSNone}, Env{})
+		exercise(t, Config{Type: TypeFTP, Host: h, User: "britobackup", Password: "s3nh@-forte", TLS: TLSNone}, Env{})
 	})
 }
 
 func TestSMBReal(t *testing.T) {
-	exercise(t, Config{Type: TypeSMB, Host: netHost(t, "CORUJA_TEST_SMB"), User: "coruja", Password: "s3nh@-forte", Share: "backups", BasePath: "base"}, Env{})
+	exercise(t, Config{Type: TypeSMB, Host: netHost(t, "BRITOBACKUP_TEST_SMB"), User: "britobackup", Password: "s3nh@-forte", Share: "backups", BasePath: "base"}, Env{})
 }
 
 func TestNormalize(t *testing.T) {

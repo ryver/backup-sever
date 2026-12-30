@@ -28,7 +28,7 @@ func TestTamanhoDaPasta(t *testing.T) {
 	if r.Bytes != 4500 || r.Path != "/" {
 		t.Fatalf("raiz: %+v", r)
 	}
-	// CORUJA_ALLOWED_PATHS: o que não é permitido não entra na soma
+	// BRITOBACKUP_ALLOWED_PATHS: o que não é permitido não entra na soma
 	if r, err := DirSize(ctx, root, SizeRequest{Path: "/srv"}, []string{"/srv/outra"}); err != nil || r.Bytes != 500 {
 		t.Fatalf("permitidos: %+v %v", r, err)
 	}

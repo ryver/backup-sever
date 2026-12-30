@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // 0.0.83: o SMTP e o bot de antes viram os remetentes padrão; cada destinatário manda pelo remetente escolhido (ou pelo

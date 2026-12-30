@@ -1,11 +1,11 @@
-// Temas: os embutidos da Coruja e os instalados por pacote (.zip). Todos têm modo claro e escuro; o administrador escolhe
+// Temas: os embutidos da BritoBackup e os instalados por pacote (.zip). Todos têm modo claro e escuro; o administrador escolhe
 // o tema e o modo em Aparência (Automático segue a preferência do sistema operacional de cada pessoa).
 
 export type ThemeMode = 'auto' | 'light' | 'dark'
 
 /** Temas embutidos: id do tema e o bloco de CSS (index.css) de cada modo. dark_only: o tema é sempre escuro. */
 export const THEMES: { id: string; label: string; light: string; dark: string; dark_only?: boolean }[] = [
-  { id: 'coruja', label: 'Coruja', light: 'coruja', dark: 'coruja', dark_only: true },
+  { id: 'britobackup', label: 'BritoBackup', light: 'britobackup', dark: 'britobackup', dark_only: true },
   { id: 'preto-verde', label: 'Preto e Verde', light: 'preto-verde', dark: 'preto-verde', dark_only: true },
   { id: 'ametista', label: 'Ametista', light: 'ametista', dark: 'noturno' },
   { id: 'floresta', label: 'Floresta', light: 'floresta', dark: 'floresta-escuro' },
@@ -26,7 +26,7 @@ export const VAR_KEYS = ['bg', 'surface', 'text', 'muted', 'border', 'primary', 
 
 // Cores dos embutidos (só para as amostras na tela de Aparência; as de verdade estão em index.css).
 export const BUILTIN_SWATCH: Record<string, { light: string[]; dark: string[] }> = {
-  coruja: { light: ['#000000', '#f4f4f5', '#e3b341'], dark: ['#000000', '#f4f4f5', '#e3b341'] },
+  britobackup: { light: ['#000000', '#f4f4f5', '#e3b341'], dark: ['#000000', '#f4f4f5', '#e3b341'] },
   'preto-verde': { light: ['#000000', '#22c55e', '#fbbf24'], dark: ['#000000', '#22c55e', '#fbbf24'] },
   ametista: { light: ['#f6f5fb', '#3b2a6b', '#f5a524'], dark: ['#12101c', '#8b73e8', '#f5a524'] },
   floresta: { light: ['#f1f6f2', '#1f6b45', '#e0a526'], dark: ['#0f1712', '#4fbf86', '#e8b648'] },
@@ -48,7 +48,7 @@ export function effectiveMode(mode: ThemeMode): 'light' | 'dark' {
 export function applyTheme(id: string, custom: CustomTheme[] = [], mode: ThemeMode = 'auto') {
   const ct = custom.find((t) => t.id === id)
   const bt = THEMES.find((t) => t.id === id)
-  const ok = ct || bt ? id : 'coruja'
+  const ok = ct || bt ? id : 'britobackup'
   const m = bt?.dark_only ? 'dark' : effectiveMode(mode)
   const root = document.documentElement
   VAR_KEYS.forEach((k) => root.style.removeProperty(cssName(k)))
@@ -60,7 +60,7 @@ export function applyTheme(id: string, custom: CustomTheme[] = [], mode: ThemeMo
     const vars = m === 'dark' && ct.vars_dark ? ct.vars_dark : ct.vars
     VAR_KEYS.forEach((k) => vars[k] && root.style.setProperty(cssName(k), vars[k]))
   }
-  window.dispatchEvent(new Event('coruja-theme'))
+  window.dispatchEvent(new Event('britobackup-theme'))
   return ok
 }
 
@@ -74,5 +74,5 @@ export function onSystemModeChange(fn: () => void) {
 // O tema é um só para todo o sistema, definido pelo administrador em Aparência. Versões antigas guardavam uma escolha
 // por navegador, que podia sobrepor a do administrador; ela é descartada.
 export function forgetLocalTheme() {
-  try { localStorage.removeItem('coruja.theme') } catch { /* sem armazenamento: tudo bem */ }
+  try { localStorage.removeItem('britobackup.theme') } catch { /* sem armazenamento: tudo bem */ }
 }

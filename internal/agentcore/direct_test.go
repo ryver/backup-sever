@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/netdest"
 )
 
 // storage "pasta local" num diretório temporário, como o agente o enxerga

@@ -1,4 +1,4 @@
--- Coruja Backup · migração 031: execução pulada (0.0.77).
+-- BritoBackup · migração 031: execução pulada (0.0.77).
 -- 'skipped': o agente não rodou a execução agendada porque a anterior do mesmo job ainda estava em andamento (ou a fila de
 -- backups estava cheia). Não é falha: não gera alerta nem entra nas contas de sucesso. As execuções antigas que os
 -- agentes relataram como falha com o motivo "pulado: …" passam a ser puladas.

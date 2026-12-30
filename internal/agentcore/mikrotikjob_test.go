@@ -12,19 +12,19 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/mikrotik"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/mikrotik"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
-// TestJobMikrotikReal: CORUJA_TEST_MIKROTIK=host e CORUJA_TEST_MIKROTIK_SENHA (usuário "coruja"), como em internal/mikrotik.
+// TestJobMikrotikReal: BRITOBACKUP_TEST_MIKROTIK=host e BRITOBACKUP_TEST_MIKROTIK_SENHA (usuário "britobackup"), como em internal/mikrotik.
 func TestJobMikrotikReal(t *testing.T) {
-	host := os.Getenv("CORUJA_TEST_MIKROTIK")
+	host := os.Getenv("BRITOBACKUP_TEST_MIKROTIK")
 	if host == "" {
-		t.Skip("defina CORUJA_TEST_MIKROTIK")
+		t.Skip("defina BRITOBACKUP_TEST_MIKROTIK")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 	defer cancel()
-	spec := &pb.MikrotikSpec{Host: host, User: "coruja", Password: os.Getenv("CORUJA_TEST_MIKROTIK_SENHA"), Export: true, ExportSensitive: true, Binary: true, BackupPassword: "senha-do-backup-1"}
+	spec := &pb.MikrotikSpec{Host: host, User: "britobackup", Password: os.Getenv("BRITOBACKUP_TEST_MIKROTIK_SENHA"), Export: true, ExportSensitive: true, Binary: true, BackupPassword: "senha-do-backup-1"}
 	if _, err := runMikrotik(ctx, "roteador", spec, "rt", t.TempDir(), time.UTC, time.Now(), discard(), nil); err == nil || !strings.Contains(err.Error(), "impressão digital") {
 		t.Fatalf("sem impressão digital confirmada não pode rodar: %v", err)
 	}
@@ -67,7 +67,7 @@ func TestJobMikrotikReal(t *testing.T) {
 		}
 	}
 	sort.Strings(names)
-	if strings.Join(names, ",") != "roteador/chr-coruja-teste.backup,roteador/config-com-dados-sensiveis.rsc,roteador/config.rsc,roteador/info.txt" {
+	if strings.Join(names, ",") != "roteador/chr-britobackup-teste.backup,roteador/config-com-dados-sensiveis.rsc,roteador/config.rsc,roteador/info.txt" {
 		t.Fatalf("conteúdo: %v", names)
 	}
 	if strings.Contains(plain, "SegredoPPP123") || !strings.Contains(sens, "SegredoPPP123") {

@@ -5,12 +5,12 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/AprendendoLinux/corujabackup/internal/themepkg"
+	"github.com/ryver/BritoBackup/internal/themepkg"
 )
 
 const themeHelp = `Uso:
-  coruja-server theme validate ARQUIVO.zip        valida um pacote de tema (não precisa de banco de dados)
-  coruja-server theme pack PASTA SAIDA.zip        valida a pasta e gera o pacote .zip
+  britobackup-server theme validate ARQUIVO.zip        valida um pacote de tema (não precisa de banco de dados)
+  britobackup-server theme pack PASTA SAIDA.zip        valida a pasta e gera o pacote .zip
 Documentação do formato: docs/TEMAS.md
 `
 

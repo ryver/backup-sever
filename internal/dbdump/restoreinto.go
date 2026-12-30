@@ -229,7 +229,7 @@ func DropDatabase(ctx context.Context, r Runner, cfg Config, name string) error 
 }
 
 // RestoreTestSameServer é o teste de restauração real sem Docker (agente Windows, 0.0.92): cada banco é restaurado
-// num banco temporário da própria instância (coruja_teste_xxxx), conferido com a origem e apagado em seguida.
+// num banco temporário da própria instância (britobackup_teste_xxxx), conferido com a origem e apagado em seguida.
 func RestoreTestSameServer(ctx context.Context, r Runner, cfg Config, out *Output, h Hooks) error {
 	total := int64(countDumps(out))
 	var done int64
@@ -237,7 +237,7 @@ func RestoreTestSameServer(ctx context.Context, r Runner, cfg Config, out *Outpu
 		if f.DB == "" {
 			continue
 		}
-		tmp := "coruja_teste_" + randHex(4)
+		tmp := "britobackup_teste_" + randHex(4)
 		th := Hooks{Logf: func(string, string, ...any) {}} // o log do teste é este aqui; o da restauração ficaria repetido
 		h.progress(PhaseRestoreTest, "banco "+f.DB, "items", done, total)
 		n, err := RestoreInto(ctx, r, cfg, f, tmp, false, th)

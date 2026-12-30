@@ -43,19 +43,19 @@ func tarNames(t *testing.T, file string) []string {
 
 func TestBackupNaoIncluiAsPastasDoProprioAgente(t *testing.T) {
 	root := t.TempDir()
-	for _, d := range []string{"srv/app", "srv/coruja-backups/antigo", "srv/destinos/nas"} {
+	for _, d := range []string{"srv/app", "srv/britobackups/antigo", "srv/destinos/nas"} {
 		if err := os.MkdirAll(filepath.Join(root, d), 0o755); err != nil {
 			t.Fatal(err)
 		}
 	}
-	for _, f := range []string{"srv/app/dados.txt", "srv/coruja-backups/antigo/velho.tar.gz", "srv/destinos/nas/copia.tar.gz"} {
+	for _, f := range []string{"srv/app/dados.txt", "srv/britobackups/antigo/velho.tar.gz", "srv/destinos/nas/copia.tar.gz"} {
 		if err := os.WriteFile(filepath.Join(root, f), []byte("x"), 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
 	// o agente grava por outro caminho (como o /backups do contêiner); aqui, um atalho para a mesma pasta
 	alias := filepath.Join(t.TempDir(), "backups")
-	if err := os.Symlink(filepath.Join(root, "srv/coruja-backups"), alias); err != nil {
+	if err := os.Symlink(filepath.Join(root, "srv/britobackups"), alias); err != nil {
 		t.Fatal(err)
 	}
 	var logs []string
@@ -72,7 +72,7 @@ func TestBackupNaoIncluiAsPastasDoProprioAgente(t *testing.T) {
 		}
 	}
 	all := strings.Join(logs, "\n")
-	for _, want := range []string{"info pasta do próprio agente deixada de fora: /srv/coruja-backups", "info pasta do próprio agente deixada de fora: /srv/destinos"} {
+	for _, want := range []string{"info pasta do próprio agente deixada de fora: /srv/britobackups", "info pasta do próprio agente deixada de fora: /srv/destinos"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("faltou no log: %s", want)
 		}
@@ -80,15 +80,15 @@ func TestBackupNaoIncluiAsPastasDoProprioAgente(t *testing.T) {
 
 	// origem escolhida DENTRO da pasta de backups: ignorada com aviso; se não sobrar nada, o job falha
 	logs = nil
-	job.Paths = []string{"/srv/coruja-backups/antigo", "/srv/app"}
+	job.Paths = []string{"/srv/britobackups/antigo", "/srv/app"}
 	res, err := RunFiles(context.Background(), job, root, alias, time.UTC, time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC), h)
 	if err != nil || res.Warnings != 1 || !slices.Equal(tarNames(t, res.OutputPath), []string{"srv/app/", "srv/app/dados.txt"}) {
 		t.Fatalf("%v %+v", err, res)
 	}
-	if !strings.Contains(strings.Join(logs, "\n"), "warn origem ignorada: /srv/coruja-backups/antigo") {
+	if !strings.Contains(strings.Join(logs, "\n"), "warn origem ignorada: /srv/britobackups/antigo") {
 		t.Errorf("faltou o aviso: %v", logs)
 	}
-	job.Paths = []string{"/srv/coruja-backups"}
+	job.Paths = []string{"/srv/britobackups"}
 	if _, err := RunFiles(context.Background(), job, root, alias, time.UTC, time.Date(2026, 1, 3, 0, 0, 0, 0, time.UTC), h); err == nil {
 		t.Fatal("sem nada a salvar, o job deveria falhar")
 	}

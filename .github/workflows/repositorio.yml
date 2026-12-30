@@ -1,7 +1,7 @@
 name: Repositório
-# Repositório APT e YUM do agente (0.0.37), no GitHub Pages: https://aprendendolinux.github.io/corujabackup/
+# Repositório APT e YUM do agente (0.0.37), no GitHub Pages: https://ryver.github.io/BritoBackup/
 # Depois de cada Release (ou à mão), junta os pacotes .deb/.rpm das 3 releases mais novas, assina com a chave do
-# repositório (segredo REPO_GPG_PRIVATE_KEY) e publica. Instalação: apt-get install coruja-agent / yum install coruja-agent.
+# repositório (segredo REPO_GPG_PRIVATE_KEY) e publica. Instalação: apt-get install britobackup-agent / yum install britobackup-agent.
 on:
   workflow_run:
     workflows: ["Release"]
@@ -27,7 +27,7 @@ jobs:
           mkdir -p pkgs
           for tag in $(gh release list --limit 3 --exclude-drafts --exclude-pre-releases --json tagName --jq '.[].tagName'); do
             # só os nomes com versão (as cópias de nome fixo ficam de fora); releases antigas sem pacote são puladas
-            gh release download "$tag" -D pkgs -p 'coruja-agent_*-1_*.deb' -p 'coruja-agent-*-1.*.rpm' || true
+            gh release download "$tag" -D pkgs -p 'britobackup-agent_*-1_*.deb' -p 'britobackup-agent-*-1.*.rpm' || true
           done
           ls -l pkgs
           ls pkgs/*.deb pkgs/*.rpm >/dev/null

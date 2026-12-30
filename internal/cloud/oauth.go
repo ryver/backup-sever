@@ -228,7 +228,7 @@ func (o *OAuth) ExchangeCode(ctx context.Context, code, verifier, redirect strin
 	}
 	t := tokenFrom(m, "", now)
 	if t.Refresh == "" {
-		return nil, errors.New("o provedor não devolveu a renovação de acesso (refresh token): revogue o acesso do Coruja na sua conta e tente de novo")
+		return nil, errors.New("o provedor não devolveu a renovação de acesso (refresh token): revogue o acesso do BritoBackup na sua conta e tente de novo")
 	}
 	return t, nil
 }

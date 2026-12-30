@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentcore"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/agentcore"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Vários storages por job (0.0.47): as cópias são validadas como o storage principal, gravadas com o job, mantidas
@@ -60,7 +60,7 @@ func TestCopiasEmOutrosStorages(t *testing.T) {
 	jid := int64(adm.mustOK("POST", "/api/jobs", job(map[string]any{"copies": []any{cp(od, ""), cp(nfs, "outra")}}))["id"].(float64))
 	j, _ := e.api.Store.GetJob(ctx, jid)
 	list, _ := e.api.Store.JobCopies(ctx, jid)
-	if len(list) != 2 || list[0].CloudAccountID != od || list[0].CloudFolder != "Coruja Backup/srv-copias/site" || list[1].CloudFolder != "outra" || list[1].CloudKeep != 3 {
+	if len(list) != 2 || list[0].CloudAccountID != od || list[0].CloudFolder != "BritoBackup/srv-copias/site" || list[1].CloudFolder != "outra" || list[1].CloudKeep != 3 {
 		t.Fatalf("cópias gravadas: %+v", list)
 	}
 	if j.Keep != 0 {
@@ -94,7 +94,7 @@ func TestCopiasEmOutrosStorages(t *testing.T) {
 	// o resultado das cópias fica na execução (com o storage em que cada uma foi gravada)
 	now := time.Now().UTC()
 	e.api.Store.ApplyReport(ctx, store.Report{UID: "c1", JobID: jid, AgentID: ag.ID, Final: true, Status: "warning", StartedAt: now, FinishedAt: now, OutputName: "site.tar.gz", CloudStatus: "ok",
-		Copies: []store.RunCopy{{CopyID: list[0].ID, Status: "ok", Path: "Coruja Backup/srv-copias/site/site.tar.gz", VerifiedBy: "quickxor"}, {CopyID: list[1].ID, Status: "failed", Error: "sem espaço"}, {CopyID: 999999, Status: "ok"}}})
+		Copies: []store.RunCopy{{CopyID: list[0].ID, Status: "ok", Path: "BritoBackup/srv-copias/site/site.tar.gz", VerifiedBy: "quickxor"}, {CopyID: list[1].ID, Status: "failed", Error: "sem espaço"}, {CopyID: 999999, Status: "ok"}}})
 	run, _ := e.api.Store.RunByUID(ctx, "c1")
 	got := adm.mustOK("GET", "/api/runs/"+itoa(int(run.ID)), nil)["copies"].([]any)
 	if len(got) != 2 {

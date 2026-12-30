@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/AprendendoLinux/corujabackup/internal/diagnose"
+	"github.com/ryver/BritoBackup/internal/diagnose"
 	"slices"
 	"strings"
 	"time"

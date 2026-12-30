@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/auth"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/auth"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 const (
-	cookieName   = "coruja_session"
+	cookieName   = "britobackup_session"
 	sessionTTL   = 12 * time.Hour
 	pendingTTL   = 10 * time.Minute // cabe o código do 2FA por e-mail (vale 10 minutos)
 	roleAny      = 0

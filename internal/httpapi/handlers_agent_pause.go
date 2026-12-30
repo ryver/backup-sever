@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Aviso de offline por agente e pausa do servidor (0.0.70).

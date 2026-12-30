@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/pb"
 )
 
 // Job com várias etapas: o principal dispara pela agenda, as etapas rodam em sequência (mesmo sem agenda própria), cada

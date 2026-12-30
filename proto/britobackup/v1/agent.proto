@@ -1,6 +1,6 @@
 syntax = "proto3";
-package coruja.v1;
-option go_package = "github.com/AprendendoLinux/corujabackup/internal/pb";
+package britobackup.v1;
+option go_package = "github.com/ryver/BritoBackup/internal/pb";
 
 // Canal entre o Agente e o Server. Sempre iniciado pelo agente (funciona atrás de NAT/firewall).
 service AgentService {

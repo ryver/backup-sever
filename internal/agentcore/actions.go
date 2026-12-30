@@ -17,10 +17,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/bkname"
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
 	"github.com/klauspost/compress/gzip"
+	"github.com/ryver/BritoBackup/internal/bkname"
+	"github.com/ryver/BritoBackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/pb"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -497,7 +497,7 @@ func writeEntryOpen(ctx context.Context, root string, h *tar.Header, r io.Reader
 			logf("warn", "item ignorado (pasta aponta para fora do destino): %s", h.Name)
 			return false, 0, nil
 		}
-		tmp := target + ".coruja-restaurando"
+		tmp := target + ".britobackup-restaurando"
 		_ = os.Remove(tmp)
 		out, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_EXCL, os.FileMode(h.Mode)&0o777)
 		if err != nil {

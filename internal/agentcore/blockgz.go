@@ -22,8 +22,8 @@ import (
 const gzChunk = 1 << 20
 
 // Threads é quantos núcleos a compressão e a conferência usam: metade dos núcleos da máquina (de 1 a 8), para o backup não
-// disputar a CPU com os serviços dela. CORUJA_THREADS (no ambiente ou no arquivo de configuração do agente) muda o valor.
-var Threads = threadsFrom(os.Getenv("CORUJA_THREADS"), runtime.NumCPU())
+// disputar a CPU com os serviços dela. BRITOBACKUP_THREADS (no ambiente ou no arquivo de configuração do agente) muda o valor.
+var Threads = threadsFrom(os.Getenv("BRITOBACKUP_THREADS"), runtime.NumCPU())
 
 func threadsFrom(env string, cpus int) int {
 	if n, err := strconv.Atoi(env); err == nil && n > 0 {

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/pb"
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/pb"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // Servidor pausado (0.0.70): a agenda vai ao agente com os jobs desligados, nada é dado como perdido enquanto ele está

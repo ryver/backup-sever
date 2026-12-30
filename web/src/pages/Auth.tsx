@@ -96,7 +96,7 @@ export function Setup({ onDone, footer }: { onDone: () => void; footer: ReactNod
   return (
     <Shell title="Configuração inicial" footer={footer} subtitle="Crie o primeiro administrador. Depois você cadastra agentes, agendamentos e destinos aqui mesmo.">
       <form onSubmit={submit} className="space-y-3">
-        {needsCode && <Field label="Código de configuração" hint="Mostrado nos logs do Server a cada início: docker logs corujabackup-server (procure “CONFIGURAÇÃO INICIAL PENDENTE”). Evita que um estranho crie o administrador antes de você."><Input autoFocus autoComplete="off" value={f.setup_code} onChange={(e) => setF({ ...f, setup_code: e.target.value })} required /></Field>}
+        {needsCode && <Field label="Código de configuração" hint="Mostrado nos logs do Server a cada início: docker logs britobackup-server (procure “CONFIGURAÇÃO INICIAL PENDENTE”). Evita que um estranho crie o administrador antes de você."><Input autoFocus autoComplete="off" value={f.setup_code} onChange={(e) => setF({ ...f, setup_code: e.target.value })} required /></Field>}
         <Field label="Usuário" hint="3 a 64 caracteres: letras minúsculas, números, ponto, hífen ou sublinhado"><Input autoFocus={!needsCode} value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} required /></Field>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Nome"><Input autoComplete="given-name" maxLength={60} value={f.first_name} onChange={(e) => setF({ ...f, first_name: e.target.value })} required /></Field>
@@ -127,7 +127,7 @@ export function Login({ onDone, footer }: { onDone: () => void; footer: ReactNod
   const [going, setGoing] = useState(0)
   useEffect(() => {
     api<{ providers: { id: number; name: string; kind: string }[] }>('GET', '/api/login/providers').then((r) => setSso(r.providers)).catch(() => {})
-    // volta do login da empresa: erro, ou o 2FA do Coruja (sessão pendente já aberta)
+    // volta do login da empresa: erro, ou o 2FA do BritoBackup (sessão pendente já aberta)
     const q = new URLSearchParams(window.location.search)
     if (q.get('sso_erro') || q.get('sso')) {
       if (q.get('sso_erro')) setErr(q.get('sso_erro')!)

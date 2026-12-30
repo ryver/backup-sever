@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
-	"github.com/AprendendoLinux/corujabackup/internal/cloud/cloudtest"
-	"github.com/AprendendoLinux/corujabackup/internal/uploader"
+	"github.com/ryver/BritoBackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud/cloudtest"
+	"github.com/ryver/BritoBackup/internal/uploader"
 )
 
 func TestCleanFolder(t *testing.T) {
@@ -20,7 +20,7 @@ func TestCleanFolder(t *testing.T) {
 			t.Errorf("aceitou %q", bad)
 		}
 	}
-	if f, err := cloud.CleanFolder("/Coruja Backup/srv 1/etc/"); err != nil || f != "Coruja Backup/srv 1/etc" {
+	if f, err := cloud.CleanFolder("/BritoBackup/srv 1/etc/"); err != nil || f != "BritoBackup/srv 1/etc" {
 		t.Fatalf("%q %v", f, err)
 	}
 }
@@ -140,7 +140,7 @@ func TestOneDriveEnvioVerificadoRetencaoERenovacao(t *testing.T) {
 	}
 	// arquivo de ~25 MiB: vários blocos de 10 MiB (o último menor)
 	path, data := writeFile(t, 25*1024*1024+123)
-	sess, err := od.NewUpload(ctx, "Coruja Backup/srv1/etc", "etc-20261126-001000.tar.gz", int64(len(data)))
+	sess, err := od.NewUpload(ctx, "BritoBackup/srv1/etc", "etc-20261126-001000.tar.gz", int64(len(data)))
 	if err != nil || sess.Protocol != "graph" || sess.ChunkSize%327680 != 0 {
 		t.Fatalf("%+v %v", sess, err)
 	}
@@ -153,26 +153,26 @@ func TestOneDriveEnvioVerificadoRetencaoERenovacao(t *testing.T) {
 	if res.VerifiedBy != "quickxor" || res.RemoteQuickXor != res.Digest.QuickXor || lastPct != 100 {
 		t.Fatalf("verificação: %+v pct=%d", res, lastPct)
 	}
-	if !bytes.Equal(fake.Content("Coruja Backup/srv1/etc", "etc-20261126-001000.tar.gz"), data) {
+	if !bytes.Equal(fake.Content("BritoBackup/srv1/etc", "etc-20261126-001000.tar.gz"), data) {
 		t.Fatal("o conteúdo na nuvem difere do enviado")
 	}
 	// o Server confere por conta própria (Stat) e vê o mesmo hash
-	rf, err := od.Stat(ctx, "Coruja Backup/srv1/etc", "etc-20261126-001000.tar.gz")
+	rf, err := od.Stat(ctx, "BritoBackup/srv1/etc", "etc-20261126-001000.tar.gz")
 	if err != nil || rf.QuickXor != res.Digest.QuickXor || rf.Size != int64(len(data)) {
 		t.Fatalf("%+v %v", rf, err)
 	}
-	if _, err := od.Stat(ctx, "Coruja Backup/srv1/etc", "nao-existe.tar.gz"); err != cloud.ErrNotFound {
+	if _, err := od.Stat(ctx, "BritoBackup/srv1/etc", "nao-existe.tar.gz"); err != cloud.ErrNotFound {
 		t.Fatalf("esperava ErrNotFound: %v", err)
 	}
 	// listagem e exclusão definitiva
-	fake.Put("Coruja Backup/srv1/etc", "etc-20261101-001000.tar.gz", []byte("velho"))
-	list, err := od.List(ctx, "Coruja Backup/srv1/etc")
+	fake.Put("BritoBackup/srv1/etc", "etc-20261101-001000.tar.gz", []byte("velho"))
+	list, err := od.List(ctx, "BritoBackup/srv1/etc")
 	if err != nil || len(list) != 2 {
 		t.Fatalf("%v %v", list, err)
 	}
 	for _, f := range list {
 		if f.Name == "etc-20261101-001000.tar.gz" {
-			if err := od.Delete(ctx, "Coruja Backup/srv1/etc", f); err != nil {
+			if err := od.Delete(ctx, "BritoBackup/srv1/etc", f); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -306,7 +306,7 @@ func TestGDriveEnvioVerificadoPorMD5ERetencao(t *testing.T) {
 		t.Fatalf("%+v %v", q, err)
 	}
 	path, data := writeFile(t, 17*1024*1024+7)
-	folder := "Coruja Backup/srv'1/etc"
+	folder := "BritoBackup/srv'1/etc"
 	sess, err := gd.NewUpload(ctx, folder, "etc-20261126-001000.tar.gz", int64(len(data)))
 	if err != nil || sess.Protocol != "gdrive" {
 		t.Fatalf("%+v %v", sess, err)

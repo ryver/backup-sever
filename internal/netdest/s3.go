@@ -65,7 +65,7 @@ func (c *Config) normalizeS3(needLoc bool) error {
 		return errors.New("endereço do serviço inválido: informe só o nome ou IP (ex.: s3.wasabisys.com), sem protocolo nem caminho; para a AWS deixe vazio")
 	}
 	if strings.HasSuffix(c.Host, ".amazonaws.com") && !strings.HasPrefix(c.Host, "s3") {
-		return errors.New("endereço da AWS inválido: deixe o campo vazio (o Coruja monta o endereço pela região)")
+		return errors.New("endereço da AWS inválido: deixe o campo vazio (o BritoBackup monta o endereço pela região)")
 	}
 	// na AWS a região é descoberta sozinha para cada bucket (vazia = automática); nos compatíveis, us-east-1 serve na
 	// maioria (MinIO, SeaweedFS); B2 e Wasabi usam a região do endereço
@@ -85,7 +85,7 @@ func (c *Config) normalizeS3(needLoc bool) error {
 	}
 	switch c.StorageClass {
 	case "GLACIER", "DEEP_ARCHIVE":
-		return errors.New("as classes Glacier e Deep Archive não servem para backups do Coruja (a leitura não é imediata e a restauração não funcionaria); use STANDARD, STANDARD_IA, ONEZONE_IA, INTELLIGENT_TIERING ou GLACIER_IR")
+		return errors.New("as classes Glacier e Deep Archive não servem para backups do BritoBackup (a leitura não é imediata e a restauração não funcionaria); use STANDARD, STANDARD_IA, ONEZONE_IA, INTELLIGENT_TIERING ou GLACIER_IR")
 	}
 	if c.Port < 0 || c.Port > 65535 {
 		return errors.New("porta inválida")

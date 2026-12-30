@@ -6,6 +6,6 @@ docker run --rm -v "$PWD":/src -w /src golang:1.26-alpine sh -c '
   apk add --no-cache protobuf protobuf-dev >/dev/null &&
   go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.6 &&
   go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.5.1 &&
-  protoc -I proto --go_out=internal/pb --go_opt=paths=source_relative --go-grpc_out=internal/pb --go-grpc_opt=paths=source_relative proto/coruja/v1/agent.proto &&
-  mv internal/pb/coruja/v1/*.go internal/pb/ && rm -rf internal/pb/coruja &&
+  protoc -I proto --go_out=internal/pb --go_opt=paths=source_relative --go-grpc_out=internal/pb --go-grpc_opt=paths=source_relative proto/britobackup/v1/agent.proto &&
+  mv internal/pb/britobackup/v1/*.go internal/pb/ && rm -rf internal/pb/britobackup &&
   chown -R '"$(id -u):$(id -g)"' internal/pb'

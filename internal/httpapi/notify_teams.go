@@ -10,7 +10,7 @@ package httpapi
 import (
 	"context"
 
-	"github.com/AprendendoLinux/corujabackup/internal/store"
+	"github.com/ryver/BritoBackup/internal/store"
 )
 
 // seesTeam: o item desta equipe (0 = do sistema) está no escopo.

@@ -11,7 +11,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/AprendendoLinux/corujabackup/internal/cloud"
+	"github.com/ryver/BritoBackup/internal/cloud"
 )
 
 // Dropbox é um Dropbox falso: OAuth (PKCE e renovação com escopo), conta, arquivos e sessões de upload em partes.

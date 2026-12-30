@@ -1,4 +1,4 @@
--- Coruja Backup · migração 003: jobs de backup (arquivos), execuções e logs
+-- BritoBackup · migração 003: jobs de backup (arquivos), execuções e logs
 CREATE TABLE jobs (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,

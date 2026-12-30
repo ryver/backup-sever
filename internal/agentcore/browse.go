@@ -1,7 +1,7 @@
 package agentcore
 
 // Navegação pelas pastas do agente, para a interface web oferecer "clicar e selecionar" em vez de digitar caminhos.
-// Só lista nomes (nunca conteúdo), não segue links simbólicos e, na origem dos backups, respeita CORUJA_ALLOWED_PATHS.
+// Só lista nomes (nunca conteúdo), não segue links simbólicos e, na origem dos backups, respeita BRITOBACKUP_ALLOWED_PATHS.
 
 import (
 	"errors"
@@ -117,7 +117,7 @@ func Browse(base string, req BrowseRequest, allowed []string) (BrowseResult, err
 		allowed = nil
 	}
 	if !leadsToAllowed(allowed, logical) {
-		return res, fmt.Errorf("o caminho %q não é permitido por este agente (CORUJA_ALLOWED_PATHS)", logical)
+		return res, fmt.Errorf("o caminho %q não é permitido por este agente (BRITOBACKUP_ALLOWED_PATHS)", logical)
 	}
 	if IsWindows && machineRoot(base) && logical == "/" { // a raiz do Windows: as unidades
 		for _, d := range listDrives() {

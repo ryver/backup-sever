@@ -1,4 +1,4 @@
-// Coruja Backup · Agente: leve, roda no servidor de destino e fala só com o Server (IP:porta + token).
+// BritoBackup · Agente: leve, roda no servidor de destino e fala só com o Server (IP:porta + token).
 // Matrícula com o token (uma vez), canal permanente gRPC/TLS com batimentos e reconexão automática e, desde a Fase 2,
 // execução dos jobs de arquivos (tar.gz) com agenda própria e fila local de resultados.
 package main
@@ -15,13 +15,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/agentcore"
-	"github.com/AprendendoLinux/corujabackup/internal/dockerapi"
-	"github.com/AprendendoLinux/corujabackup/internal/version"
+	"github.com/ryver/BritoBackup/internal/agentcore"
+	"github.com/ryver/BritoBackup/internal/dockerapi"
+	"github.com/ryver/BritoBackup/internal/version"
 )
 
 func main() {
-	// pacote .deb/.rpm: /etc/coruja-agent/coruja-agent.conf (token, porta e opções); antes dos flags, que leem o ambiente
+	// pacote .deb/.rpm: /etc/britobackup-agent/britobackup-agent.conf (token, porta e opções); antes dos flags, que leem o ambiente
 	cfgFile := configPath()
 	if cfgFile != "" {
 		vals, err := readConfig(cfgFile)
@@ -33,20 +33,20 @@ func main() {
 			os.Exit(2)
 		}
 	}
-	listen := flag.String("listen", envOr("CORUJA_LISTEN", ":23847"), "porta onde o agente espera a conexão do Server")
-	token := flag.String("token", os.Getenv("CORUJA_TOKEN"), "token de matrícula (gerado na interface web; uso único; um token novo matricula o agente de novo)")
-	tokenFile := flag.String("token-file", os.Getenv("CORUJA_TOKEN_FILE"), "arquivo de onde ler o token de matrícula (agente local do Server: ele grava o token ali)")
-	dataDir := flag.String("data", envOr("CORUJA_DATA_DIR", platformDataDir), "pasta onde o agente guarda a própria credencial e a fila local")
-	hostRoot := flag.String("host-root", envOr("CORUJA_HOST_ROOT", "/"), "raiz da máquina vista pelo agente (use /host se montar a máquina nesse caminho)")
-	backupDir := flag.String("backup-dir", envOr("CORUJA_BACKUP_DIR", platformBackupDir), "pasta onde os arquivos de backup são gravados")
-	hostWrite := flag.String("host-write", os.Getenv("CORUJA_HOST_WRITE"), "raiz gravável da máquina, só para a pasta de backup local escolhida na interface (padrão: /host-rw no contêiner)")
+	listen := flag.String("listen", envOr("BRITOBACKUP_LISTEN", ":23847"), "porta onde o agente espera a conexão do Server")
+	token := flag.String("token", os.Getenv("BRITOBACKUP_TOKEN"), "token de matrícula (gerado na interface web; uso único; um token novo matricula o agente de novo)")
+	tokenFile := flag.String("token-file", os.Getenv("BRITOBACKUP_TOKEN_FILE"), "arquivo de onde ler o token de matrícula (agente local do Server: ele grava o token ali)")
+	dataDir := flag.String("data", envOr("BRITOBACKUP_DATA_DIR", platformDataDir), "pasta onde o agente guarda a própria credencial e a fila local")
+	hostRoot := flag.String("host-root", envOr("BRITOBACKUP_HOST_ROOT", "/"), "raiz da máquina vista pelo agente (use /host se montar a máquina nesse caminho)")
+	backupDir := flag.String("backup-dir", envOr("BRITOBACKUP_BACKUP_DIR", platformBackupDir), "pasta onde os arquivos de backup são gravados")
+	hostWrite := flag.String("host-write", os.Getenv("BRITOBACKUP_HOST_WRITE"), "raiz gravável da máquina, só para a pasta de backup local escolhida na interface (padrão: /host-rw no contêiner)")
 	showVersion := flag.Bool("version", false, "mostra a versão e sai")
 	flag.Parse()
 	if *showVersion {
 		fmt.Printf("%s Agente %s\n", version.Name, version.Version)
 		return
 	}
-	// "coruja-agent ocupado" (0.0.72): sai com 75 se o agente em execução tem backup ou restauração em andamento. Usado
+	// "britobackup-agent ocupado" (0.0.72): sai com 75 se o agente em execução tem backup ou restauração em andamento. Usado
 	// pelo pacote .deb/.rpm (não reinicia no meio) e pelo Watchtower (pré-atualização: não atualiza agora).
 	if flag.Arg(0) == "ocupado" {
 		if agentcore.IsBusy(*dataDir) {
@@ -56,7 +56,7 @@ func main() {
 		fmt.Println("livre")
 		return
 	}
-	// Windows: "coruja-agent servico instalar|remover|iniciar|parar" e "coruja-agent firewall ..." (usados pelo instalador)
+	// Windows: "britobackup-agent servico instalar|remover|iniciar|parar" e "britobackup-agent firewall ..." (usados pelo instalador)
 	if done, code := platformCommand(flag.Args()); done {
 		os.Exit(code)
 	}
@@ -78,15 +78,15 @@ func main() {
 func agent(ctx context.Context, stop context.CancelFunc, log *slog.Logger, cfgFile, listenAddr, tokenArg, tokenFileArg, dataDirArg, hostRootArg, backupDirArg, hostWriteArg string) int {
 	listen, token, tokenFile, dataDir, hostRoot, backupDir, hostWrite := &listenAddr, &tokenArg, &tokenFileArg, &dataDirArg, &hostRootArg, &backupDirArg, &hostWriteArg
 	secureDataDir(*dataDir, *backupDir, log) // Windows: só o Sistema e os Administradores acessam a pasta do agente
-	if os.Getenv("CORUJA_SERVER") != "" {
-		log.Warn("CORUJA_SERVER é ignorada: desde a versão 0.0.17 é o Server que conecta no agente (pode remover da stack)")
+	if os.Getenv("BRITOBACKUP_SERVER") != "" {
+		log.Warn("BRITOBACKUP_SERVER é ignorada: desde a versão 0.0.17 é o Server que conecta no agente (pode remover da stack)")
 	}
 
 	// No contêiner, o acesso ao Docker é obrigatório (a stack sempre monta o socket). Instalado direto na máquina (pacote
 	// .deb/.rpm, 0.0.36), é opcional: sem ele, só os bancos em contêiner e o teste de restauração real ficam de fora.
 	if IsWindowsAgent {
 		log.Info("agente para Windows: backups de pastas e arquivos (com cópia de sombra) e de roteadores MikroTik; bancos de dados no Windows chegam numa versão seguinte")
-	} else if err := checkDocker(os.Getenv("CORUJA_DOCKER_SOCKET")); err != nil {
+	} else if err := checkDocker(os.Getenv("BRITOBACKUP_DOCKER_SOCKET")); err != nil {
 		if inContainer() {
 			log.Error(err.Error())
 			return 2
@@ -111,7 +111,7 @@ func agent(ctx context.Context, stop context.CancelFunc, log *slog.Logger, cfgFi
 			*token = waitToken(ctx, log, tokWhere, readTok)
 		}
 		if strings.TrimSpace(*token) == "" {
-			log.Error("agente ainda não matriculado: informe o token gerado na interface (CORUJA_TOKEN, ou TOKEN em " + DefaultConfig + ")")
+			log.Error("agente ainda não matriculado: informe o token gerado na interface (BRITOBACKUP_TOKEN, ou TOKEN em " + DefaultConfig + ")")
 			return 2
 		}
 	}
@@ -128,8 +128,8 @@ func agent(ctx context.Context, stop context.CancelFunc, log *slog.Logger, cfgFi
 			*hostWrite = "/host-rw"
 		}
 	}
-	core := agentcore.New(agentcore.Config{HostRoot: *hostRoot, HostWriteRoot: *hostWrite, BackupRoots: agentcore.HostPaths(splitList(os.Getenv("CORUJA_BACKUP_ROOTS"))), BackupDir: *backupDir,
-		AllowedPaths: agentcore.HostPaths(splitList(os.Getenv("CORUJA_ALLOWED_PATHS"))), AllowedContainers: splitList(os.Getenv("CORUJA_ALLOWED_CONTAINERS")), DestDir: envOr("CORUJA_DEST_DIR", "/destinos")}, local, log)
+	core := agentcore.New(agentcore.Config{HostRoot: *hostRoot, HostWriteRoot: *hostWrite, BackupRoots: agentcore.HostPaths(splitList(os.Getenv("BRITOBACKUP_BACKUP_ROOTS"))), BackupDir: *backupDir,
+		AllowedPaths: agentcore.HostPaths(splitList(os.Getenv("BRITOBACKUP_ALLOWED_PATHS"))), AllowedContainers: splitList(os.Getenv("BRITOBACKUP_ALLOWED_CONTAINERS")), DestDir: envOr("BRITOBACKUP_DEST_DIR", "/destinos")}, local, log)
 	if err := os.MkdirAll(*backupDir, 0o750); err != nil {
 		log.Warn("a pasta de backups não está disponível (monte um volume gravável)", "pasta", *backupDir, "erro", err.Error())
 	}
@@ -173,9 +173,9 @@ func splitList(v string) []string {
 	return out
 }
 
-// inContainer diz se o agente roda num contêiner (a imagem oficial define CORUJA_CONTAINER=1; o Docker cria /.dockerenv).
+// inContainer diz se o agente roda num contêiner (a imagem oficial define BRITOBACKUP_CONTAINER=1; o Docker cria /.dockerenv).
 func inContainer() bool {
-	if os.Getenv("CORUJA_CONTAINER") != "" {
+	if os.Getenv("BRITOBACKUP_CONTAINER") != "" {
 		return true
 	}
 	_, err := os.Stat("/.dockerenv")

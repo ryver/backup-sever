@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/AprendendoLinux/corujabackup/internal/netdest"
+	"github.com/ryver/BritoBackup/internal/netdest"
 )
 
 // Um chmod em massa (como o "chmod -R 777" semanal de um cliente) troca o ctime de todos os arquivos sem mudar o
