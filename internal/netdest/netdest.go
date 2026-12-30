@@ -103,6 +103,20 @@ func CleanAbs(p string) (string, error) {
 	return clean, nil
 }
 
+// LocalPathForOS diz se o caminho absoluto de uma pasta local faz sentido no sistema do agente.
+// No Windows, uma pasta local precisa começar por uma unidade: /C/... ou /D/...
+func LocalPathForOS(p, osName string) error {
+	if p == "" || !strings.EqualFold(strings.TrimSpace(osName), "windows") {
+		return nil
+	}
+	clean := path.Clean("/" + p)
+	first, _, _ := strings.Cut(strings.TrimPrefix(clean, "/"), "/")
+	if len(first) != 1 || !(first[0] >= 'A' && first[0] <= 'Z' || first[0] >= 'a' && first[0] <= 'z') {
+		return fmt.Errorf("a pasta local %s é um caminho do Linux e não existe num agente Windows: use um storage SMB/NFS ou uma pasta com unidade do Windows (ex.: /D/Backups)", p)
+	}
+	return nil
+}
+
 // DefaultPort devolve a porta padrão do protocolo.
 func DefaultPort(c Config) int {
 	switch c.Type {

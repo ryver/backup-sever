@@ -16,9 +16,10 @@ import (
 // montados) ou, nos storages antigos, uma subpasta da raiz de destinos (/destinos). Usa os.Root, que impede que qualquer
 // caminho (inclusive por link simbólico) escape da pasta.
 type localConn struct {
-	root *os.Root
-	dir  string
-	base string
+	root      *os.Root
+	dir       string // caminho real em que o agente grava (pasta gravável do servidor)
+	agentPath string // caminho como o agente enxerga a pasta (para medir o espaço do disco certo)
+	base      string
 }
 
 func openLocal(c Config, env Env) (Conn, error) {
@@ -37,7 +38,7 @@ func openLocal(c Config, env Env) (Conn, error) {
 		if err != nil {
 			return nil, fmt.Errorf("não foi possível abrir a pasta %s: %w", c.Path, err)
 		}
-		return &localConn{root: r, dir: dir, base: c.BasePath}, nil
+		return &localConn{root: r, dir: dir, agentPath: c.Path, base: c.BasePath}, nil
 	}
 	if env.LocalRoot == "" {
 		return nil, errors.New("este agente não tem uma raiz para destinos locais (CORUJA_DEST_DIR)")
@@ -46,12 +47,20 @@ func openLocal(c Config, env Env) (Conn, error) {
 	if err != nil {
 		return nil, fmt.Errorf("a raiz de destinos %s não existe no agente: monte o volume nela (veja a documentação): %w", env.LocalRoot, err)
 	}
-	return &localConn{root: r, dir: env.LocalRoot, base: c.BasePath}, nil
+	return &localConn{root: r, dir: env.LocalRoot, agentPath: env.LocalRoot, base: c.BasePath}, nil
 }
 
 // Space devolve o espaço total e o livre do disco da pasta.
 func (l *localConn) Space() (total, free int64, err error) {
-	u, err := diskspace.Of(l.dir)
+	p := l.agentPath
+	if p == "" {
+		p = l.dir
+	}
+	u, err := diskspace.Of(p)
+	if err != nil && p != l.dir {
+		// a pasta como o agente a enxerga pode não existir neste ambiente (ex.: testes): mede pela pasta gravável
+		u, err = diskspace.Of(l.dir)
+	}
 	if err != nil {
 		return 0, 0, err
 	}

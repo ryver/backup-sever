@@ -3,6 +3,7 @@
 package agentcore
 
 import (
+	"fmt"
 	"io/fs"
 	"path"
 	"path/filepath"
@@ -41,6 +42,14 @@ func rootOf(base, logical string) (dir, prefix string) {
 		return `\\?\nenhuma-unidade`, "/" // "/" não é uma pasta de verdade no Windows: quem chama lista as unidades antes
 	}
 	return rootJoin(base, "/"+d), "/" + d
+}
+
+// hostPathProblem diz se um caminho lógico absoluto não existe nesta máquina.
+func hostPathProblem(logical string) error {
+	if _, _, ok := driveOf(logical); !ok {
+		return fmt.Errorf("o caminho %s não existe neste Windows: use uma unidade (ex.: /C/Backups) ou um storage de rede (SMB/NFS)", logical)
+	}
+	return nil
 }
 
 // rootJoin devolve o caminho real de um caminho lógico: /C/Users/ana → C:\Users\ana (ou, durante um backup com cópia de

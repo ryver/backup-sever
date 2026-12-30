@@ -96,6 +96,9 @@ func (c *Core) localDir(dir string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if err := hostPathProblem(clean); err != nil {
+		return "", err
+	}
 	if systemDir(clean) { // C:\Windows, C:\Program Files...: a restauração no local original pode, o backup não
 		return "", fmt.Errorf("%s é uma pasta do sistema e não pode receber backups", ShowPath(clean))
 	}
@@ -158,7 +161,14 @@ func BrowseDisk(root, p string, allowed []string) (BrowseResult, error) {
 		}
 		existing, res.Exists = path.Dir(existing), false
 	}
-	free, total, used, readOnly, err := diskSpace(rootJoin(root, existing))
+	// o espaço do disco é medido onde a pasta realmente está no agente (a montagem), não pela pasta gravável do servidor, que pode enxergar outro disco
+	spacePath := rootJoin(root, existing)
+	if existing != "/" {
+		if st, err := os.Stat(existing); err == nil && st.IsDir() {
+			spacePath = existing
+		}
+	}
+	free, total, used, readOnly, err := diskSpace(spacePath)
 	if err != nil {
 		return res, fmt.Errorf("não foi possível medir o espaço em %s", existing)
 	}

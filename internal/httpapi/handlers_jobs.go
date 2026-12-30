@@ -342,6 +342,9 @@ func (s *Server) applyJobIn(ctx context.Context, j *store.Job, in jobIn) string 
 		if err != nil {
 			return err.Error()
 		}
+		if err := netdest.LocalPathForOS(clean, a.OS); err != nil {
+			return err.Error()
+		}
 		if len([]rune(clean)) > 255 {
 			return "o caminho da pasta de backup local é longo demais (máximo de 255 caracteres)"
 		}

@@ -288,6 +288,31 @@ func TestNormalize(t *testing.T) {
 	}
 }
 
+func TestLocalPathForOS(t *testing.T) {
+	for _, c := range []struct {
+		p, os string
+		ok    bool
+	}{
+		{"/backups/arquivos", "linux", true},
+		{"/backups/arquivos", "windows", false},
+		{"/backups/arquivos", "Windows", false},
+		{"/C/Backups", " WINDOWS ", true},
+		{"/Users", "windows", false},
+		{"/C/Backups", "windows", true},
+		{"/d/Backups", "windows", true},
+		{"/D", "windows", true},
+		{"", "windows", true},
+	} {
+		err := LocalPathForOS(c.p, c.os)
+		if (err == nil) != c.ok {
+			t.Errorf("LocalPathForOS(%q, %q) = %v, esperado ok=%v", c.p, c.os, err, c.ok)
+		}
+		if err != nil && !strings.Contains(err.Error(), "Windows") {
+			t.Errorf("a mensagem deveria explicar o Windows: %v", err)
+		}
+	}
+}
+
 func TestPartesDoStorage(t *testing.T) {
 	uid := 7
 	for _, c := range []Config{

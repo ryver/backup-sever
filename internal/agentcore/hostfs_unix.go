@@ -13,6 +13,9 @@ const IsWindows = false
 // rootOf: no Linux, a raiz é a própria base.
 func rootOf(base, _ string) (dir, prefix string) { return base, "/" }
 
+// hostPathProblem: no Linux, qualquer caminho absoluto é válido.
+func hostPathProblem(string) error { return nil }
+
 // rootJoin devolve o caminho real, no disco do agente, de um caminho lógico visto de base.
 func rootJoin(base, logical string) string { return filepath.Join(base, logical) }
 

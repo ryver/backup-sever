@@ -31,6 +31,16 @@ func TestWindowsCaminhos(t *testing.T) {
 	if _, _, ok := driveOf("/Users"); ok {
 		t.Fatal("driveOf aceitou um caminho sem unidade")
 	}
+	if err := hostPathProblem("/backups/arquivos"); err == nil || !strings.Contains(err.Error(), "Windows") {
+		t.Fatalf("caminho do Linux deveria ser recusado no Windows: %v", err)
+	}
+	if err := hostPathProblem("/C/Backups"); err != nil {
+		t.Fatalf("caminho com unidade deveria ser aceito: %v", err)
+	}
+	cLocal := &Core{cfg: Config{HostWriteRoot: "/"}}
+	if _, err := cLocal.localDir("/backups/arquivos"); err == nil || !strings.Contains(err.Error(), "não existe neste Windows") {
+		t.Fatalf("localDir deveria dar a mensagem clara: %v", err)
+	}
 	if got := rootJoin("/", "/C/Users/ana/x.txt"); got != `C:\Users\ana\x.txt` {
 		t.Fatalf("rootJoin: %q", got)
 	}
