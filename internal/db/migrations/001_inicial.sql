@@ -5,4 +5,4 @@ CREATE TABLE settings (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-INSERT INTO settings (k, v) VALUES ('brand.name', 'BritoBackup'), ('brand.theme', 'britobackup');
+INSERT INTO settings (k, v) VALUES ('brand.name', 'BritoBackup'), ('brand.theme', 'ryver');
