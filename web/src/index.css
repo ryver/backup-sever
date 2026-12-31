@@ -63,6 +63,17 @@
   --primary: #22c55e; --primary-contrast: #000000; --accent: #fbbf24; --ok: #4ade80; --danger: #f87171;
 }
 
+
+/* Ryver Brito: identidade corporativa (fundo claro). */
+[data-theme="ryver"] {
+  --bg: #F4F7FA; --surface: #FFFFFF; --text: #1E293B; --muted: #64748B; --border: #E2E8F0;
+  --primary: #1D5CE5; --primary-contrast: #FFFFFF; --accent: #00A8E8; --ok: #10B981; --danger: #EF4444;
+}
+[data-theme="ryver-escuro"] {
+  --bg: #0B3B60; --surface: #0F4C75; --text: #F4F7FA; --muted: #CBD5E1; --border: #1D5CE5;
+  --primary: #00A8E8; --primary-contrast: #0B3B60; --accent: #1D5CE5; --ok: #10B981; --danger: #EF4444;
+}
+
 @theme inline {
   --color-bg: var(--bg); --color-surface: var(--surface); --color-text: var(--text); --color-muted: var(--muted);
   --color-border: var(--border); --color-primary: var(--primary); --color-primary-contrast: var(--primary-contrast);

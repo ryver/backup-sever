@@ -6,6 +6,7 @@ export type ThemeMode = 'auto' | 'light' | 'dark'
 /** Temas embutidos: id do tema e o bloco de CSS (index.css) de cada modo. dark_only: o tema é sempre escuro. */
 export const THEMES: { id: string; label: string; light: string; dark: string; dark_only?: boolean }[] = [
   { id: 'britobackup', label: 'BritoBackup', light: 'britobackup', dark: 'britobackup', dark_only: true },
+  { id: 'ryver', label: 'Ryver Brito', light: 'ryver', dark: 'ryver-escuro' },
   { id: 'preto-verde', label: 'Preto e Verde', light: 'preto-verde', dark: 'preto-verde', dark_only: true },
   { id: 'ametista', label: 'Ametista', light: 'ametista', dark: 'noturno' },
   { id: 'floresta', label: 'Floresta', light: 'floresta', dark: 'floresta-escuro' },
@@ -27,6 +28,7 @@ export const VAR_KEYS = ['bg', 'surface', 'text', 'muted', 'border', 'primary', 
 // Cores dos embutidos (só para as amostras na tela de Aparência; as de verdade estão em index.css).
 export const BUILTIN_SWATCH: Record<string, { light: string[]; dark: string[] }> = {
   britobackup: { light: ['#000000', '#f4f4f5', '#e3b341'], dark: ['#000000', '#f4f4f5', '#e3b341'] },
+  ryver: { light: ['#F4F7FA', '#1D5CE5', '#00A8E8'], dark: ['#0B3B60', '#00A8E8', '#1D5CE5'] },
   'preto-verde': { light: ['#000000', '#22c55e', '#fbbf24'], dark: ['#000000', '#22c55e', '#fbbf24'] },
   ametista: { light: ['#f6f5fb', '#3b2a6b', '#f5a524'], dark: ['#12101c', '#8b73e8', '#f5a524'] },
   floresta: { light: ['#f1f6f2', '#1f6b45', '#e0a526'], dark: ['#0f1712', '#4fbf86', '#e8b648'] },
