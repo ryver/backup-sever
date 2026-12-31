@@ -1,5 +1,3 @@
-<p align="center"><a href="https://britobackup.com.br"><img src="docs/img/britobackup-banner.png" alt="BritoBackup: backups conferidos, do jeito que você precisa. Arquivos, bancos de dados, MikroTik, nuvem e rede." width="100%"></a></p>
-
 # BritoBackup
 
 Sistema de backup **centralizado**, em Docker, gerenciado por **interface web**. Um **Server** orquestra tudo; **Agentes** leves rodam
