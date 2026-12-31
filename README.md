@@ -1,3 +1,5 @@
+<p align="center"><img src="web/public/logo-britobackup.png" alt="BritoBackup" width="120"></p>
+
 # BritoBackup
 
 Sistema de backup **centralizado**, em Docker, gerenciado por **interface web**. Um **Server** orquestra tudo; **Agentes** leves rodam
