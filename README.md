@@ -1,4 +1,4 @@
-<p align="center"><img src="web/public/logo-britobackup.png" alt="BritoBackup" width="120"></p>
+<p align="center"><img src="web/public/Banner.png" alt="BritoBackup" width="100%"></p>
 
 # BritoBackup
 
