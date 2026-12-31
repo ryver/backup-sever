@@ -1,0 +1,40 @@
+# BritoBackup · Site de callback OAuth (preparacao local)
+#
+# Construir e testar localmente:
+#   docker compose -f docker-compose.oauth-callback.yml build
+#   docker compose -f docker-compose.oauth-callback.yml up -d
+#   curl http://127.0.0.1:8093/healthz
+#
+# Nao usar a porta 8092 (aplicacao principal).
+
+services:
+  oauth-callback:
+    build:
+      context: ./site
+      dockerfile: Dockerfile
+    image: ghcr.io/ryver/britobackup-site:local
+    container_name: britobackup-oauth-callback
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8093:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz | grep -q ok"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+      - /var/cache/nginx:size=16m
+      - /var/run:size=4m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - echelon
+
+networks:
+  echelon:
+    external: true

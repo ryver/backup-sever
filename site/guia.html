@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guia de uso · BritoBackup</title><meta name="description" content="Guia de uso do BritoBackup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta name="theme-color" content="#000000">
+<title>Guia de uso · BritoBackup</title><meta name="description" content="Guia de uso do BritoBackup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta name="theme-color" content="#1D5CE5">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BritoBackup"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Guia de uso · BritoBackup"><meta property="og:description" content="Guia de uso do BritoBackup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta property="og:url" content="__SITE_URL__/guia"><meta property="og:image" content="__SITE_URL__/card.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BritoBackup: backups conferidos, do jeito que você precisa."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Guia de uso · BritoBackup"><meta name="twitter:description" content="Guia de uso do BritoBackup: agentes, storages, jobs, restauração, avisos, equipes e login da empresa, passo a passo."><meta name="twitter:image" content="__SITE_URL__/card.png">
-<link rel="icon" href="/britobackup-120.png"><style>:root{--bg:#000;--surface:#0f0f11;--surface2:#151518;--text:#f4f4f5;--muted:#a1a1aa;--border:#27272a;--gold:#e3b341;--gold2:#f5c869;--ok:#4ade80}
-*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
+<link rel="icon" href="/bulwark-120.png"><style>:root{--bg:#F4F7FA;--surface:#FFFFFF;--surface2:#F8FAFC;--text:#1E293B;--muted:#64748B;--border:#E2E8F0;--gold:#1D5CE5;--gold2:#1648B8;--ok:#10B981;--accent:#00A8E8;--accent2:#00A8E8;--navy:#0B3B60;--cyan:#00A8E8;--border-input:#CBD5E1}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}a:hover{color:var(--gold2)}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 code{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.05em .4em;font-size:.9em}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.aviso{background:linear-gradient(90deg,#2a2108,#3a2d0b,#2a2108);border-bottom:1px solid #5c4813;color:#f6dd9a;font-size:14px;text-align:center;padding:9px 16px}
-.aviso b{color:#fff3cf}
+.aviso{background:linear-gradient(90deg,#FFFBEB,#FFFBEB,#FFFBEB);border-bottom:1px solid #F59E0B;color:#1E293B;font-size:14px;text-align:center;padding:9px 16px}
+.aviso b{color:#0B3B60}
 header.top{position:sticky;top:0;z-index:10;background:rgb(0 0 0 / .82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
 .marca{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
@@ -18,7 +18,7 @@ header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-w
 header.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
 header.top nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
 header.top nav a:hover{color:var(--text);background:var(--surface2)}
-.selo{display:inline-flex;align-items:center;gap:8px;border:1px solid #5c4813;background:#1d1706;color:var(--gold2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.selo{display:inline-flex;align-items:center;gap:8px;border:1px solid #F59E0B;background:#FFFBEB;color:var(--gold2);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .selo i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgb(227 179 65 / .18)}
 .hero{position:relative;overflow:hidden;padding:72px 0 64px;border-bottom:1px solid var(--border)}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 45%,rgb(227 179 65 / .20),transparent 42%),radial-gradient(circle at 10% 0%,rgb(255 255 255 / .06),transparent 40%);pointer-events:none}
@@ -26,11 +26,11 @@ header.top nav a:hover{color:var(--text);background:var(--surface2)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.03em;margin:18px 0 16px}
 .hero h1 span{color:var(--gold)}
-.hero p.lead{font-size:clamp(17px,2vw,19px);color:#d4d4d8;max-width:560px;margin:0 0 28px}
+.hero p.lead{font-size:clamp(17px,2vw,19px);color:#1E293B;max-width:560px;margin:0 0 28px}
 .botoes{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid transparent}
 .btn.pri{background:var(--text);color:#000}.btn.pri:hover{background:#fff;color:#000}
-.btn.sec{border-color:var(--border);color:var(--text);background:var(--surface)}.btn.sec:hover{border-color:#3f3f46;color:#fff}
+.btn.sec{border-color:var(--border);color:var(--text);background:var(--surface)}.btn.sec:hover{border-color:#CBD5E1;color:#fff}
 .britobackup{justify-self:center;position:relative;width:min(340px,80vw);aspect-ratio:1}
 .britobackup:before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgb(227 179 65 / .35),transparent 65%);filter:blur(10px)}
 .britobackup img{position:relative;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
@@ -42,7 +42,7 @@ section .sub{color:var(--muted);max-width:680px;margin:0 0 36px;font-size:17px}
 .rotulo{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;transition:border-color .2s,transform .2s}
-.card:hover{border-color:#3f3f46;transform:translateY(-2px)}
+.card:hover{border-color:#CBD5E1;transform:translateY(-2px)}
 .card h3{margin:14px 0 6px;font-size:17px;letter-spacing:-.01em}
 .card p{margin:0;color:var(--muted);font-size:15px}
 .ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgb(227 179 65 / .12);border:1px solid rgb(227 179 65 / .28);color:var(--gold)}
@@ -51,23 +51,23 @@ section .sub{color:var(--muted);max-width:680px;margin:0 0 36px;font-size:17px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:9px 16px;font-size:15px}
 .chip small{color:var(--muted)}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.chip.nuvem i{background:#7dd3fc}
+.chip.nuvem i{background:#00A8E8}
 .fluxo{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
 .passo{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
 .passo .n{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--gold);color:#000;font-weight:800;font-size:14px}
 .passo h3{margin:12px 0 6px;font-size:17px}.passo p{margin:0;color:var(--muted);font-size:15px}
 .seta{align-self:center;color:var(--gold);font-size:26px}
-pre{background:#09090b;border:1px solid var(--border);border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:13px;line-height:1.7;color:#e4e4e7;margin:0}
-pre .c{color:#71717a}pre .k{color:var(--gold2)}
+pre{background:#09090b;border:1px solid var(--border);border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:13px;line-height:1.7;color:#1E293B;margin:0}
+pre .c{color:#64748B}pre .k{color:var(--gold2)}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .lista{list-style:none;padding:0;margin:0}
-.lista li{position:relative;padding:8px 0 8px 30px;border-bottom:1px solid #1c1c1f;color:#d4d4d8}
+.lista li{position:relative;padding:8px 0 8px 30px;border-bottom:1px solid #E2E8F0;color:#1E293B}
 .lista li:last-child{border-bottom:0}
 .lista li:before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%}
 .lista.feito li:before{background:var(--ok);box-shadow:0 0 0 4px rgb(74 222 128 / .15)}
 .lista.falta li:before{background:transparent;border:2px solid var(--gold)}
-.alerta{display:flex;gap:16px;align-items:flex-start;background:#140f02;border:1px solid #5c4813;border-radius:16px;padding:20px 22px;color:#f6dd9a;margin-bottom:24px}
-.alerta b{color:#fff3cf}.alerta svg{flex:none;width:26px;height:26px;color:var(--gold);margin-top:2px}
+.alerta{display:flex;gap:16px;align-items:flex-start;background:#140f02;border:1px solid #F59E0B;border-radius:16px;padding:20px 22px;color:#1E293B;margin-bottom:24px}
+.alerta b{color:#0B3B60}.alerta svg{flex:none;width:26px;height:26px;color:var(--gold);margin-top:2px}
 footer.pe{padding:36px 0 44px;color:var(--muted);font-size:14px}
 footer.pe .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 footer.pe img{width:28px;height:28px}footer.pe nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
@@ -76,14 +76,14 @@ footer.pe a{color:var(--muted)}footer.pe a:hover{color:var(--text)}
 .doc .card:hover{transform:none}
 .doc h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;margin:10px 0 6px}
 .doc h2{font-size:20px;margin:30px 0 6px;color:var(--gold)}
-.doc p,.doc li{color:#d4d4d8}.doc i{color:var(--muted)}
+.doc p,.doc li{color:#1E293B}.doc i{color:var(--muted)}
 .telas-destaque{display:grid;grid-template-columns:1fr 210px;gap:28px;align-items:end;margin-top:34px}
 .tela{display:block;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);text-decoration:none;color:inherit;box-shadow:0 18px 50px rgb(0 0 0 / .55);transition:border-color .2s,transform .2s}
-.tela:hover{border-color:#5c4813;transform:translateY(-3px)}
+.tela:hover{border-color:#F59E0B;transform:translateY(-3px)}
 .tela .barra{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--surface2)}
-.tela .barra i{width:9px;height:9px;border-radius:50%;background:#3f3f46}.tela .barra i:first-child{background:#7a5f1a}
+.tela .barra i{width:9px;height:9px;border-radius:50%;background:#CBD5E1}.tela .barra i:first-child{background:#1D5CE5}
 .tela img{display:block;width:100%;height:auto}
-.celular{border:1px solid #3f3f46;border-radius:30px;padding:9px;background:#0a0a0b;box-shadow:0 18px 50px rgb(0 0 0 / .6)}
+.celular{border:1px solid #CBD5E1;border-radius:30px;padding:9px;background:#F8FAFC;box-shadow:0 18px 50px rgb(0 0 0 / .6)}
 .celular .tela{border-radius:22px;box-shadow:none}
 .legenda{margin:12px 2px 0}.legenda b{display:block;font-size:16px}.legenda span{color:var(--muted);font-size:14px}
 .ancora{scroll-margin-top:90px}
@@ -98,7 +98,7 @@ footer.pe a{color:var(--muted)}footer.pe a:hover{color:var(--text)}
 @media (max-width:900px){.telas-destaque{grid-template-columns:1fr}.telas-destaque .cel{max-width:230px;justify-self:center}.telas-grade{grid-template-columns:1fr}}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.britobackup{width:min(240px,60vw);grid-row:1}.grade{grid-template-columns:1fr 1fr}.fluxo{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}.dois{grid-template-columns:1fr}}
 @media (max-width:600px){.grade{grid-template-columns:1fr}.hero{padding:44px 0}section{padding:52px 0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}.doc pre{margin:12px 0 6px}.doc h3{font-size:16px;margin:22px 0 4px;color:var(--text)}.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.doc th,.doc td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}.doc th{background:var(--surface2);color:var(--text)}.doc td{color:#d4d4d8}.doc .tabela{overflow-x:auto}.doc td:first-child{white-space:nowrap}.indice{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;padding:0;list-style:none}.indice a{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--text)}.indice a:hover{border-color:var(--gold);color:var(--gold)}.dist{color:#d4d4d8;font-size:15px}.bloco{position:relative;margin:12px 0 6px}.bloco pre{margin:0;padding-right:92px}.copiar{position:absolute;top:8px;right:8px;font:600 12.5px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer}.copiar:hover{border-color:var(--gold);color:var(--gold)}.copiar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.copiar.ok{border-color:var(--ok);color:var(--ok)}.gerador{border:1px solid #5c4813;background:linear-gradient(180deg,#1a1505,#0f0f11);border-radius:14px;padding:18px 18px 8px;margin:14px 0 18px}.gerador h3{margin:0 0 4px;color:var(--gold)}.gerador p{margin:4px 0 10px}.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.campos label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:#d4d4d8;min-width:0}.campos .largo{grid-column:1/-1}.campos small{color:var(--muted);font-weight:400}.campos input,.campos select{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);background:#09090b;border:1px solid var(--border);border-radius:9px;padding:9px 10px;width:100%;min-width:0}.campos input:focus,.campos select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}.marcar{display:flex;align-items:center;gap:8px;font-size:14px;color:#d4d4d8;margin:12px 0 2px}.erro{color:#f87171;font-size:14px;min-height:1px;margin:8px 0 0}@media(max-width:640px){.campos{grid-template-columns:1fr}}.gerar{font:600 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1a1505;background:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:11px 18px;cursor:pointer;margin-top:6px}.gerar:hover{background:var(--gold2)}.gerar:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.lembrete{border-left:3px solid var(--gold);background:#1a1505;border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 12px;font-size:14.5px}[id]{scroll-margin-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}.doc pre{margin:12px 0 6px}.doc h3{font-size:16px;margin:22px 0 4px;color:var(--text)}.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.doc th,.doc td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}.doc th{background:var(--surface2);color:var(--text)}.doc td{color:#1E293B}.doc .tabela{overflow-x:auto}.doc td:first-child{white-space:nowrap}.indice{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;padding:0;list-style:none}.indice a{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--text)}.indice a:hover{border-color:var(--gold);color:var(--gold)}.dist{color:#1E293B;font-size:15px}.bloco{position:relative;margin:12px 0 6px}.bloco pre{margin:0;padding-right:92px}.copiar{position:absolute;top:8px;right:8px;font:600 12.5px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer}.copiar:hover{border-color:var(--gold);color:var(--gold)}.copiar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.copiar.ok{border-color:var(--ok);color:var(--ok)}.gerador{border:1px solid #F59E0B;background:linear-gradient(180deg,#FFFBEB,#F8FAFC);border-radius:14px;padding:18px 18px 8px;margin:14px 0 18px}.gerador h3{margin:0 0 4px;color:var(--gold)}.gerador p{margin:4px 0 10px}.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.campos label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:#1E293B;min-width:0}.campos .largo{grid-column:1/-1}.campos small{color:var(--muted);font-weight:400}.campos input,.campos select{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);background:#09090b;border:1px solid var(--border);border-radius:9px;padding:9px 10px;width:100%;min-width:0}.campos input:focus,.campos select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}.marcar{display:flex;align-items:center;gap:8px;font-size:14px;color:#1E293B;margin:12px 0 2px}.erro{color:#DC2626;font-size:14px;min-height:1px;margin:8px 0 0}@media(max-width:640px){.campos{grid-template-columns:1fr}}.gerar{font:600 15px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#FFFBEB;background:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:11px 18px;cursor:pointer;margin-top:6px}.gerar:hover{background:var(--gold2)}.gerar:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.lembrete{border-left:3px solid var(--gold);background:#FFFBEB;border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 12px;font-size:14.5px}[id]{scroll-margin-top:84px}
 /* sem rolagem lateral: comandos e endereços longos quebram a linha; itens de grade podem encolher */
 pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
 code{overflow-wrap:anywhere}
@@ -132,26 +132,84 @@ header.top nav a{padding:10px 12px}
 .conteudo h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;margin:4px 0 6px}
 .conteudo h2{font-size:24px;letter-spacing:-.01em;margin:46px 0 10px;padding-top:18px;border-top:1px solid var(--border);color:var(--gold)}
 .conteudo h3{font-size:17px;margin:26px 0 6px;color:var(--text)}
-.conteudo p,.conteudo li{color:#d4d4d8}
+.conteudo p,.conteudo li{color:#1E293B}
 .conteudo ul,.conteudo ol{padding-left:22px}.conteudo li{margin:6px 0}
 .conteudo pre{margin:12px 0 6px}
 .conteudo table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
 .conteudo th,.conteudo td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
-.conteudo th{background:var(--surface2);color:var(--text)}.conteudo td{color:#d4d4d8}
+.conteudo th{background:var(--surface2);color:var(--text)}.conteudo td{color:#1E293B}
 .conteudo .tabela{overflow-x:auto}
 .dica{font-size:14px;color:var(--muted)!important;margin-bottom:0}
-.alerta-guia{background:#140f02;border:1px solid #5c4813;border-radius:12px;padding:14px 16px;color:#f6dd9a!important}
-.alerta-guia b{color:#fff3cf}
+.alerta-guia{background:#140f02;border:1px solid #F59E0B;border-radius:12px;padding:14px 16px;color:#1E293B!important}
+.alerta-guia b{color:#0B3B60}
 .tela-guia{margin:18px 0 10px}
 .tela-guia a{display:block;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgb(0 0 0 / .5)}
-.tela-guia a:hover{border-color:#5c4813}
+.tela-guia a:hover{border-color:#F59E0B}
 .tela-guia img{display:block;width:100%;height:auto}
 .tela-guia figcaption{color:var(--muted);font-size:14px;margin-top:8px}
 @media (max-width:960px){.guia{grid-template-columns:1fr;gap:20px;padding-top:24px}.sumario{position:static}}
-</style></head><body>
-<header class="top"><div class="wrap"><a class="marca" href="/"><img src="/britobackup-120.png" alt="">BritoBackup</a>
+</style><style>
+body{font-family:'Inter','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#F4F7FA;color:#1E293B}
+a{color:#1D5CE5}a:hover{color:#1648B8}
+header.top{background:#FFFFFF;border-bottom:1px solid #E2E8F0}
+header.top nav a{color:#64748B}
+header.top nav a:hover{color:#1E293B;background:#F8FAFC}
+.hero{background:#FFFFFF;border-bottom:1px solid #E2E8F0}
+.hero:before,.hero:after{display:none}
+.hero h1{color:#0B3B60}
+.hero p.lead{color:#64748B}
+.hero .selo{border-color:#CBD5E1;background:#F8FAFC;color:#1D5CE5}
+.hero .selo i{background:#1D5CE5;box-shadow:0 0 0 4px rgba(29,92,229,.18)}
+.btn.pri{background:#1D5CE5;color:#FFFFFF;font-weight:600}
+.btn.pri:hover{background:#1648B8;color:#FFFFFF}
+.btn.sec{border-color:#CBD5E1;color:#1E293B;background:#FFFFFF}
+.btn.sec:hover{border-color:#1D5CE5;color:#1D5CE5;background:#F8FAFC}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 10px 25px rgba(11,59,96,.06)}
+.card:hover{border-color:#CBD5E1;transform:none;box-shadow:0 10px 25px rgba(11,59,96,.08)}
+.ico{background:rgba(29,92,229,.08);border-color:rgba(29,92,229,.15);color:#1D5CE5}
+.chip{background:#FFFFFF;border-color:#E2E8F0}
+.chip i{background:#1D5CE5}
+.chip.nuvem i{background:#00A8E8}
+.passo{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 10px 25px rgba(11,59,96,.06)}
+.passo .n{background:#1D5CE5;color:#FFFFFF}
+section h2{color:#0B3B60}
+.rotulo{color:#00A8E8}
+pre{background:#F8FAFC;border:1px solid #E2E8F0;color:#1E293B}
+.lista li{border-bottom:1px solid #E2E8F0;color:#1E293B}
+.lista.feito li:before{background:#10B981;box-shadow:0 0 0 4px rgba(16,185,129,.15)}
+.lista.falta li:before{border-color:#1D5CE5}
+.alerta{background:#FFFBEB;border-color:#F59E0B;color:#1E293B}
+.alerta b{color:#0B3B60}
+footer.pe{background:#FFFFFF;border-top:1px solid #E2E8F0;color:#64748B}
+footer.pe a{color:#64748B}footer.pe a:hover{color:#1E293B}
+.doc h2{color:#1D5CE5}
+.doc p,.doc li{color:#1E293B}
+.tela{border-color:#E2E8F0;background:#FFFFFF;box-shadow:0 10px 25px rgba(11,59,96,.08)}
+.tela:hover{border-color:#1D5CE5}
+.tela .barra{background:#F8FAFC;border-bottom:1px solid #E2E8F0}
+.tela .barra i{background:#CBD5E1}
+.tela .barra i:first-child{background:#1D5CE5}
+.celular{border-color:#E2E8F0;background:#F8FAFC;box-shadow:0 10px 25px rgba(11,59,96,.08)}
+.video-tela{border-color:#E2E8F0;box-shadow:0 10px 25px rgba(11,59,96,.12)}
+.lb{background:rgba(0,0,0,.8)}
+.lb img{border-color:#E2E8F0}
+.copiar{background:#F8FAFC;border-color:#E2E8F0;color:#1E293B}
+.copiar:hover{border-color:#1D5CE5;color:#1D5CE5}
+.menu-btn{border-color:#E2E8F0;background:#FFFFFF;color:#1E293B}
+.menu-chk:focus-visible+.menu-btn{outline-color:#1D5CE5}
+.aviso{background:#FFFBEB;border-bottom:1px solid #F59E0B;color:#1E293B}
+.aviso b{color:#0B3B60}
+.numeros{color:#64748B}
+.numeros b{color:#1E293B}
+.britobackup img{-webkit-mask-image:none;mask-image:none}
+@media(max-width:600px){body{background:#F4F7FA}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head><body>
+<header class="top"><div class="wrap"><a class="marca" href="/"><img src="/bulwark-120.png" alt="">BritoBackup</a>
 <input type="checkbox" id="menu-abre" class="menu-chk" aria-label="Abrir o menu"><label for="menu-abre" class="menu-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</label>
-<nav><a href="/#recursos">Recursos</a><a href="/#telas">Telas</a><a href="/#storages">Storages</a><a href="/#como-funciona">Como funciona</a><a href="/instalacao">Instalação</a><a href="/guia">Guia de uso</a><a href="/correcoes">Correções</a><a href="/#estado">Em produção</a><a href="https://github.com/ryver/BritoBackup" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<nav><a href="/#recursos">Recursos</a><a href="/#storages">Storages</a><a href="/#como-funciona">Como funciona</a><a href="/instalacao">Instalação</a><a href="/guia">Guia de uso</a><a href="https://backup.britotech.com.br" target="_blank" rel="noopener noreferrer">Console</a><a href="https://github.com/ryver/BritoBackup" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
 <main class="guia"><aside class="sumario" aria-label="Sumário do guia"><b>Neste guia</b><ol>
 <li><a href="#organizacao">Como o BritoBackup se organiza</a></li>
 <li><a href="#primeiro-acesso">Primeiro acesso</a></li>
@@ -380,9 +438,9 @@ docker compose -f docker-compose.server.yml up -d</pre>
 <tr><td>Login da empresa recusado</td><td><b>Testar login</b> no provedor mostra o que foi enviado e o motivo. O AD FS e o Entra ID esperam <code>usuario@dominio</code>.</td></tr>
 <tr><td>Um banco com uma view quebrada</td><td>O banco é salvo sem a view, com aviso. O bloco <b>O que fazer</b> diz qual view corrigir na origem.</td></tr>
 <tr><td>Muitas execuções <b>Puladas</b></td><td>Um backup grande atravessa o horário seguinte: espace os horários do job.</td></tr></table></div>
-<p>Não achou? Abra uma <a href="https://github.com/ryver/BritoBackup/issues" target="_blank" rel="noopener noreferrer">issue no GitHub</a>. Os problemas já encontrados no uso real, com a causa e a correção, estão nas <a href="/correcoes">correções</a>.</p>
+<p>Não achou? Abra uma <a href="https://github.com/ryver/BritoBackup/issues" target="_blank" rel="noopener noreferrer">issue no GitHub</a>. </p>
 </div></main>
-<footer class="pe"><div class="wrap"><img src="/britobackup-120.png" alt=""><span>BritoBackup - Versão 0.0.99 - Desenvolvido por <a href="https://henrique.tec.br" target="_blank" rel="noopener noreferrer">Henrique Fagundes</a></span>
-<nav><a href="/guia">Guia de uso</a><a href="/correcoes">Correções</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos de serviço</a><a href="https://github.com/ryver/BritoBackup" target="_blank" rel="noopener noreferrer">Código-fonte (MIT)</a></nav></div></footer>
+<footer class="pe"><div class="wrap"><img src="/bulwark-120.png" alt=""><span>BritoBackup - Versão 1.0 - Desenvolvido por <a href="https://henrique.tec.br" target="_blank" rel="noopener noreferrer">Henrique Fagundes</a></span>
+<nav><a href="/guia">Guia de uso</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos de serviço</a><a href="https://github.com/ryver/BritoBackup" target="_blank" rel="noopener noreferrer">Código-fonte (MIT)</a></nav></div></footer>
 <script src="/site.js" defer></script>
 </body></html>
