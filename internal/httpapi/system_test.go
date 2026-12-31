@@ -16,7 +16,7 @@ func TestSistemaEnderecoDeRetorno(t *testing.T) {
 	defer cloud.SetBrokerURL(old)
 	e := newEnv(t)
 	adm := setupAdmin(e)
-	if m := adm.mustOK("GET", "/api/system/settings", nil); m["oauth_broker_url"] != "https://britobackup.com.br" {
+	if m := adm.mustOK("GET", "/api/system/settings", nil); m["oauth_broker_url"] != "https://backup.britotech.com.br" {
 		t.Fatalf("a instalação nasce com o endereço do projeto: %v", m)
 	}
 	for _, bad := range []string{"britobackup.com.br", "ftp://x.com", "https://x.com/oauth", "https://x.com/?a=1", "https://user@x.com"} {

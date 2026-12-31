@@ -47,7 +47,7 @@ export default function System() {
         <p className="mb-4 max-w-3xl text-sm text-muted">
           Ao conectar o Google Drive, o OneDrive ou o Dropbox pelo botão “Entrar com…”, o provedor devolve a pessoa para uma página pública de retorno,
           que entrega a autorização a esta janela. O endereço precisa ser exatamente o cadastrado nos aplicativos de login do BritoBackup:
-          o do projeto é <button type="button" className="font-mono text-primary hover:underline" onClick={() => { setCfg({ ...cfg, oauth_broker_url: 'https://britobackup.com.br' }); setTest(null) }}>https://britobackup.com.br</button>.
+          o do projeto é <button type="button" className="font-mono text-primary hover:underline" onClick={() => { setCfg({ ...cfg, oauth_broker_url: 'https://backup.britotech.com.br' }); setTest(null) }}>https://backup.britotech.com.br</button>.
           As contas já conectadas não dependem dele.
         </p>
         <div className="max-w-2xl space-y-3">
